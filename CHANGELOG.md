@@ -446,3 +446,10 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 
 - Al abrir el link de una encuesta que ya cerró (por ejemplo, desde un mensaje viejo de WhatsApp), Mi Cuenta ahora muestra "Esta encuesta ya cerró" con la fecha en que terminó el plazo y un botón para volver. Antes aparecía una pantalla de error 404, y dos familias creyeron que la app estaba rota.
 - La pantalla 404 de toda la app (links incompletos, páginas que no existen) ahora está en español, con el logo de Azimut y un botón "Volver al inicio", en lugar de la pantalla en inglés que trae Next.js.
+
+## 2026-12-01 — Bitácora de SanMa: base de datos (sin pantallas todavía)
+
+- Primera parte de la sección nueva "Bitácora de SanMa". Todavía no hay pantallas: nada cambia para las familias ni para Administración, y la sección queda apagada.
+- Migraciones 040 y 041 (ya ejecutadas en Supabase): tarjetas, desafíos, puntos, premios por categoría y favoritos, con dos depósitos privados para los PDF y las portadas.
+- Reglas que controla la propia base: solo un miembro activo puede leer la sección (no alcanza con haber iniciado sesión); las respuestas correctas no llegan al celular antes de acertar; los puntos solo los suma la corrección (10 al primer intento, 5 en un reintento desde el día siguiente); una tarjeta con respuestas se puede ocultar pero no eliminar; y una clave mal cargada se corrige sumando puntos, sin quitarlos.
+- Probado con cuentas temporales que se borraron al terminar (121 comprobaciones).
