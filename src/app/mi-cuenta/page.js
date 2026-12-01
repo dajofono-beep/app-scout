@@ -11,6 +11,7 @@ import EncuestasLista from "./encuestas-lista";
 import CuentaNav from "./cuenta-nav";
 import TarjetaSaldo from "./tarjeta-saldo";
 import { calcularVencimientos } from "./proximo-vencimiento";
+import { resumenPuntaje } from "@/lib/bitacora/puntaje";
 
 export default async function MiCuentaPage() {
   const supabase = await createClient();
@@ -41,6 +42,7 @@ export default async function MiCuentaPage() {
     { data: config },
     { data: encuestas },
     { data: respuestasPropias },
+    { data: datosPuntaje },
   ] = await Promise.all([
     supabase
       .from("miembros")
@@ -96,6 +98,9 @@ export default async function MiCuentaPage() {
       .select("id, titulo, created_at, alcance_respuesta")
       .order("created_at", { ascending: false }),
     supabase.from("encuesta_respuestas").select("encuesta_id, miembro_id, familia_id"),
+    // Puntaje propio para la franja de insignias. Si falla, la franja no se
+    // muestra y el resto de la pantalla sigue igual.
+    supabase.rpc("bitacora_mi_puntaje"),
   ]);
   if (!miembro) redirect("/");
 
@@ -320,6 +325,7 @@ export default async function MiCuentaPage() {
       panelMensajes={panelMensajes}
       panelEncuestas={panelEncuestas}
       bitacoraVisible={config?.bitacora_visible ?? false}
+      franja={resumenPuntaje(datosPuntaje)}
     />
   );
 }

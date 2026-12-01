@@ -8,6 +8,7 @@ import Consultas from "./consultas";
 import TituloSeccion from "./titulo-seccion";
 import BarraCuenta from "./barra-cuenta";
 import FotoPerfilZoom from "./foto-perfil-zoom";
+import FranjaInsignias from "./franja-insignias";
 
 const ITEMS = [
   { id: "principal", texto: "Principal", icono: "/Barra Lateral Familias/Principal.png" },
@@ -27,6 +28,7 @@ export default function CuentaNav({
   panelMensajes,
   panelEncuestas,
   bitacoraVisible = false,
+  franja = null,
 }) {
   const [activa, setActiva] = useState("principal");
   const [avisoSalir, setAvisoSalir] = useState(false);
@@ -138,6 +140,7 @@ export default function CuentaNav({
           activa={activa}
           onSeleccionar={setActiva}
           bitacoraVisible={bitacoraVisible}
+          franja={franja}
         />
       )}
       {avisoSalir && (
@@ -158,6 +161,11 @@ export default function CuentaNav({
             <p className="text-sm text-slate-400">{ramaNombre}</p>
           </div>
         </div>
+        {franja && (
+          <div className="hidden md:block">
+            <FranjaInsignias resumen={franja} alineacion="izquierda" tamano="h-7 w-7" />
+          </div>
+        )}
 
         <div className="hidden md:flex md:flex-col gap-1 flex-1">
           {ITEMS.slice(0, 4).map(renderItemDesktop)}

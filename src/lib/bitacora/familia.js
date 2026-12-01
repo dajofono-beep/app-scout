@@ -43,3 +43,15 @@ export async function idsFavoritos(supabase, miembroId) {
   const { data } = await supabase.from("bitacora_favoritos").select("tarjeta_id").eq("miembro_id", miembroId);
   return new Set((data ?? []).map((f) => f.tarjeta_id));
 }
+
+// Puntaje propio. Si la consulta falla, se devuelve null y las pantallas
+// siguen funcionando sin esa parte.
+export async function miPuntaje(supabase) {
+  const { data, error } = await supabase.rpc("bitacora_mi_puntaje");
+  return error ? null : data;
+}
+
+export async function miRegistro(supabase) {
+  const { data, error } = await supabase.rpc("bitacora_mi_registro");
+  return error ? [] : data;
+}

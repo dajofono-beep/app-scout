@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nombreCategoria } from "@/lib/bitacora/categorias";
-import { sesionBitacora, tarjetasVisibles } from "@/lib/bitacora/familia";
+import { miPuntaje, sesionBitacora, tarjetasVisibles } from "@/lib/bitacora/familia";
+import { estadoDeTarjeta } from "@/lib/bitacora/puntaje";
 import { ES_ID } from "@/lib/bitacora/reglas";
 import TituloSeccion from "../../../titulo-seccion";
 import { TarjetaCompacta, Vacio } from "../../tarjetas";
@@ -33,10 +34,12 @@ export default async function TarjetaPage({ params }) {
     .maybeSingle();
   if (!tarjeta) return <NoDisponible />;
 
-  const [deLaSeccion, { data: favorito }] = await Promise.all([
+  const [deLaSeccion, { data: favorito }, puntaje] = await Promise.all([
     tarjetasVisibles(supabase, { categoria: tarjeta.categoria }),
     supabase.from("bitacora_favoritos").select("tarjeta_id").eq("miembro_id", miembro.id).eq("tarjeta_id", id).maybeSingle(),
+    miPuntaje(supabase),
   ]);
+  const desafio = estadoDeTarjeta(puntaje, id);
   const otras = deLaSeccion.filter((t) => t.id !== id).slice(0, 2);
 
   return (
@@ -54,6 +57,24 @@ export default async function TarjetaPage({ params }) {
         }}
         favoritaInicial={Boolean(favorito)}
       />
+      {desafio && (
+        <section className="mt-5 rounded-2xl bg-white p-4 shadow-sm">
+          <h2 className="font-bold">Desafío</h2>
+          <p className="mt-1 text-sm font-medium text-slate-600">
+            {desafio.completa
+              ? "Completaste este desafío: 30 de 30 pts."
+              : desafio.puntos > 0
+                ? `Llevás ${desafio.puntos} de 30 pts. Seguí donde lo dejaste.`
+                : "Respondé 3 preguntas sobre esta tarjeta y sumá hasta 30 puntos."}
+          </p>
+          <Link
+            href={`/mi-cuenta/bitacora/tarjeta/${id}/desafio`}
+            className="mt-3 inline-block rounded-full bg-sky-600 px-5 py-2.5 text-sm font-bold text-white"
+          >
+            {desafio.completa ? "Repasar el desafío" : desafio.empezada ? "Seguir el desafío" : "Hacer el desafío"}
+          </Link>
+        </section>
+      )}
       {otras.length > 0 && (
         <section className="mt-5 space-y-2">
           <h2 className="px-1 font-bold">En esta sección</h2>

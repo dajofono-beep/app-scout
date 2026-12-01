@@ -28,3 +28,18 @@ export async function cambiarFavorito(tarjetaId, guardar) {
   revalidatePath("/mi-cuenta/bitacora", "layout");
   return { ok: true };
 }
+
+// Responde una pregunta de un desafío. La base comprueba la respuesta, calcula
+// los puntos y guarda el intento en una sola operación; repetir el mismo envío
+// el mismo día no suma dos veces. Quién responde sale de la sesión.
+export async function responderPregunta(preguntaId, opcionId) {
+  if (typeof preguntaId !== "string" || !ES_ID.test(preguntaId) || typeof opcionId !== "string" || !ES_ID.test(opcionId)) {
+    return { ok: false, error: "Respuesta no válida" };
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("bitacora_responder", { p_pregunta: preguntaId, p_opcion: opcionId });
+  if (error || !data?.estado) return { ok: false, error: "No pudimos guardar tu respuesta. Probá de nuevo." };
+
+  revalidatePath("/mi-cuenta/bitacora", "layout");
+  return { ok: true, ...data };
+}

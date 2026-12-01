@@ -87,6 +87,13 @@ Una biblioteca de consejos scout en tarjetas (PDF) para leer desde el celular: c
 4. Marcá con el marcador (la cinta de la parte superior) las tarjetas que quieras volver a ver: quedan en **Mis favoritos**.
 5. Para volver, usá la flecha de arriba a la izquierda.
 
+**Desafíos, puntos e insignias**
+
+- Las tarjetas con desafío tienen un botón **Hacer el desafío**: son 3 preguntas, de a una. Elegí una respuesta y tocá **Responder**.
+- Acertar a la primera suma **10 puntos**. Si te equivocás, podés volver a intentarlo **desde el día siguiente** y acertar suma 5. Nunca se restan puntos. Cada desafío vale hasta 30. Si salís a la mitad, lo que respondiste queda guardado.
+- Al completar todos los desafíos de una sección ganás su **insignia**, que no se pierde aunque se sumen tarjetas nuevas.
+- **El desafío del Libertador** (en el inicio de la Bitácora, o tocando la franja de insignias de Principal) muestra tus puntos, las cuatro Insignias y un Registro de lo que fuiste sumando. Cada integrante de la familia ve solo lo suyo.
+
 ## 11. Consultas (SanMa)
 
 Un chat con **SanMa**, el asistente del Grupo. Le podés preguntar dudas sobre el Proyecto Educativo, las reuniones de padres, la historia del Grupo o la vida scout en general (campamentos, especialidades, progresión), y responde en base a esa información.

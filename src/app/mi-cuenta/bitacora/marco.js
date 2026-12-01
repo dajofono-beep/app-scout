@@ -2,13 +2,14 @@ import Link from "next/link";
 import { ITEMS } from "../items-cuenta";
 import FotoPerfilZoom from "../foto-perfil-zoom";
 import LogoutButton from "../logout-button";
+import FranjaInsignias from "../franja-insignias";
 
 // Marco de Mi Cuenta para las secciones con rutas propias (hoy la
 // Bitácora). Se comporta como las demás secciones: barra lateral en
 // escritorio; en el celular no hay barra superior (esa es solo de
 // Principal) y se vuelve con la flecha. Los ítems llevan a la sección
 // elegida (/mi-cuenta?tab=...).
-export default function MarcoBitacora({ nombreCompleto, ramaNombre, fotoUrl, children }) {
+export default function MarcoBitacora({ nombreCompleto, ramaNombre, fotoUrl, franja = null, children }) {
   const enlace = "flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-sky-600";
   const itemMenu = (item) => (
     <Link key={item.id} href={`/mi-cuenta?tab=${item.id}`} className={enlace}>
@@ -31,6 +32,7 @@ export default function MarcoBitacora({ nombreCompleto, ramaNombre, fotoUrl, chi
             <p className="text-sm text-slate-400">{ramaNombre}</p>
           </div>
         </div>
+        <FranjaInsignias resumen={franja} alineacion="izquierda" tamano="h-7 w-7" />
 
         <div className="flex flex-col gap-1 flex-1">
           {ITEMS.slice(0, 4).map(itemMenu)}

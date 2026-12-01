@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import LogoutButton from "./logout-button";
 import FotoPerfilZoom from "./foto-perfil-zoom";
 import { ITEMS } from "./items-cuenta";
+import FranjaInsignias from "./franja-insignias";
 
 
 function IconoMenu({ className }) {
@@ -37,8 +38,38 @@ export default function BarraCuenta({
   activa,
   onSeleccionar,
   bitacoraVisible = false,
+  franja = null,
 }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
+
+  // La franja de insignias va entre el menú y el nombre. Si el nombre necesita
+  // más de dos líneas, pasa a un renglón propio. Solo se mide con la franja
+  // al costado; al cambiar el ancho de la pantalla se vuelve a probar.
+  const [franjaAparte, setFranjaAparte] = useState(false);
+  const nombreRef = useRef(null);
+  const medir = useCallback(() => {
+    const el = nombreRef.current;
+    if (!el) return;
+    const alto = parseFloat(getComputedStyle(el).lineHeight) || 20;
+    if (el.scrollHeight / alto > 2.4) setFranjaAparte(true);
+  }, []);
+  useLayoutEffect(() => {
+    if (franja) medir();
+  }, [franja, nombreCompleto, medir]);
+  useEffect(() => {
+    if (!franja) return;
+    let cuadro = 0;
+    const probar = () => {
+      setFranjaAparte(false);
+      cancelAnimationFrame(cuadro);
+      cuadro = requestAnimationFrame(() => requestAnimationFrame(medir));
+    };
+    window.addEventListener("resize", probar);
+    return () => {
+      window.removeEventListener("resize", probar);
+      cancelAnimationFrame(cuadro);
+    };
+  }, [franja, medir]);
 
   function elegir(id) {
     onSeleccionar?.(id);
@@ -73,7 +104,7 @@ export default function BarraCuenta({
 
   return (
     <div className="md:hidden bg-white border-b border-sky-100">
-      <div className="flex items-center justify-between p-4">
+      <div className="flex items-center justify-between gap-2 p-4">
         <button
           type="button"
           onClick={() => setMenuAbierto((v) => !v)}
@@ -82,9 +113,10 @@ export default function BarraCuenta({
         >
           <IconoMenu className="w-6 h-6" />
         </button>
-        <div className="flex items-center gap-3">
-          <div className="text-right">
-            <p className="font-bold text-slate-800 leading-tight">{nombreCompleto}</p>
+        {franja && !franjaAparte && <FranjaInsignias resumen={franja} />}
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="min-w-0 text-right">
+            <p ref={nombreRef} className="break-words font-bold text-slate-800 leading-tight">{nombreCompleto}</p>
             <p className="text-sm text-slate-400 leading-tight">{ramaNombre}</p>
           </div>
           <FotoPerfilZoom
@@ -94,6 +126,11 @@ export default function BarraCuenta({
           />
         </div>
       </div>
+      {franja && franjaAparte && (
+        <div className="flex justify-center px-4 pb-3">
+          <FranjaInsignias resumen={franja} />
+        </div>
+      )}
 
       <div
         aria-hidden={!menuAbierto}

@@ -6,10 +6,11 @@ import { useSearchParams } from "next/navigation";
 import { CATEGORIAS } from "@/lib/bitacora/categorias";
 import { buscarTarjetas } from "@/lib/bitacora/buscar";
 import { TarjetaCompacta, Vacio } from "./tarjetas";
+import { Insignia } from "./insignias";
 
 // Inicio: el buscador, las cuatro categorías y los favoritos. Las tarjetas se
 // ven recién al entrar a una categoría (o al buscar).
-export default function Inicio({ tarjetas, cantidadFavoritos }) {
+export default function Inicio({ tarjetas, cantidadFavoritos, resumen = null }) {
   // La búsqueda queda en la dirección: al volver de una tarjeta, sigue ahí.
   const parametros = useSearchParams();
   const [consulta, setConsulta] = useState(parametros.get("q") ?? "");
@@ -80,6 +81,7 @@ export default function Inicio({ tarjetas, cantidadFavoritos }) {
             <ul className="grid grid-cols-2 gap-3">
               {CATEGORIAS.map((c) => {
                 const cuantas = tarjetas.filter((t) => t.categoria === c.id).length;
+                const completas = resumen?.insignias.find((i) => i.id === c.id)?.completas ?? 0;
                 return (
                   <li key={c.id}>
                     <Link href={`/mi-cuenta/bitacora/categoria/${c.id}`} className="flex h-full flex-col gap-1.5 rounded-2xl bg-white p-3.5 shadow-sm">
@@ -88,6 +90,7 @@ export default function Inicio({ tarjetas, cantidadFavoritos }) {
                       <span className="text-xs font-semibold leading-snug text-slate-500">{c.corto}</span>
                       <span className="mt-auto pt-1 text-xs font-bold text-sky-700">
                         {cuantas} {cuantas === 1 ? "tarjeta" : "tarjetas"}
+                        {resumen && completas > 0 && ` · ${completas} ${completas === 1 ? "completada" : "completadas"}`}
                       </span>
                     </Link>
                   </li>
@@ -102,6 +105,23 @@ export default function Inicio({ tarjetas, cantidadFavoritos }) {
             <span className="flex-1 text-sm font-bold">Mis favoritos</span>
             <span className="text-sm font-bold text-slate-500">{cantidadFavoritos}</span>
           </Link>
+          {resumen && (
+            <Link href="/mi-cuenta/bitacora/puntos" className="block rounded-2xl bg-[#0b3a6b] p-4 text-white shadow-sm">
+              <span className="flex items-center justify-between">
+                <span className="text-lg font-bold text-amber-300">El desafío del Libertador</span>
+                <span aria-hidden="true" className="text-xl">›</span>
+              </span>
+              <span className="mt-3 flex items-center gap-3 border-t border-white/20 pt-3">
+                <span className="text-center">
+                  <span className="block text-3xl font-bold leading-none">{resumen.puntos}</span>
+                  <span className="text-xs font-semibold text-sky-100">de {resumen.total}</span>
+                </span>
+                <span className="flex flex-1 justify-end gap-1.5" aria-hidden="true">
+                  {resumen.insignias.map((i) => <Insignia key={i.id} insignia={i} tamano="h-9 w-9" />)}
+                </span>
+              </span>
+            </Link>
+          )}
         </>
       )}
     </div>
