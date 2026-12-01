@@ -26,6 +26,7 @@ export default function CuentaNav({
   panelSocial,
   panelMensajes,
   panelEncuestas,
+  bitacoraVisible = false,
 }) {
   const [activa, setActiva] = useState("principal");
   const [avisoSalir, setAvisoSalir] = useState(false);
@@ -136,6 +137,7 @@ export default function CuentaNav({
           fotoUrl={fotoUrl}
           activa={activa}
           onSeleccionar={setActiva}
+          bitacoraVisible={bitacoraVisible}
         />
       )}
       {avisoSalir && (
@@ -158,7 +160,17 @@ export default function CuentaNav({
         </div>
 
         <div className="hidden md:flex md:flex-col gap-1 flex-1">
-          {ITEMS.map(renderItemDesktop)}
+          {ITEMS.slice(0, 4).map(renderItemDesktop)}
+          {bitacoraVisible && (
+            <Link
+              href="/mi-cuenta/bitacora"
+              className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-sky-600"
+            >
+              <img src="/bitacora/menu.svg" alt="" className="w-[17px] h-[17px] shrink-0" />
+              Bitácora
+            </Link>
+          )}
+          {ITEMS.slice(4).map(renderItemDesktop)}
         </div>
 
         <div className="hidden md:flex md:flex-col gap-2 items-start">

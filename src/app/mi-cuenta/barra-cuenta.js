@@ -4,15 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import LogoutButton from "./logout-button";
 import FotoPerfilZoom from "./foto-perfil-zoom";
+import { ITEMS } from "./items-cuenta";
 
-const ITEMS = [
-  { id: "principal", texto: "Principal", icono: "/Barra Lateral Familias/Principal.png" },
-  { id: "social", texto: "Social", icono: "/Barra Lateral Familias/Social.png" },
-  { id: "mensajes", texto: "Mensajes", icono: "/Barra Lateral Familias/Mensajes.png" },
-  { id: "encuestas", texto: "Encuestas", icono: "/Barra Lateral Familias/Encuestas.png" },
-  { id: "descargas", texto: "Descargas", icono: "/Barra Lateral Familias/Descargas.png" },
-  { id: "consultas", texto: "Consultas", icono: "/Barra Lateral Familias/Consultas III.png" },
-];
 
 function IconoMenu({ className }) {
   return (
@@ -43,6 +36,7 @@ export default function BarraCuenta({
   fotoUrl,
   activa,
   onSeleccionar,
+  bitacoraVisible = false,
 }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
 
@@ -122,7 +116,18 @@ export default function BarraCuenta({
         }`}
       >
         <div className="flex flex-col gap-[18px] p-4">
-          {ITEMS.map(renderItem)}
+          {ITEMS.slice(0, 4).map(renderItem)}
+          {bitacoraVisible && (
+            <Link
+              href="/mi-cuenta/bitacora"
+              onClick={() => setMenuAbierto(false)}
+              className="flex items-center gap-2.5 text-[17px] font-semibold text-slate-600 hover:text-sky-600"
+            >
+              <img src="/bitacora/menu.svg" alt="" className="w-[22px] h-[22px] shrink-0" />
+              Bitácora
+            </Link>
+          )}
+          {ITEMS.slice(4).map(renderItem)}
           <Link
             href="/mi-cuenta/perfil"
             onClick={() => setMenuAbierto(false)}

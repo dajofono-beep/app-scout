@@ -453,3 +453,12 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Migraciones 040 y 041 (ya ejecutadas en Supabase): tarjetas, desafíos, puntos, premios por categoría y favoritos, con dos depósitos privados para los PDF y las portadas.
 - Reglas que controla la propia base: solo un miembro activo puede leer la sección (no alcanza con haber iniciado sesión); las respuestas correctas no llegan al celular antes de acertar; los puntos solo los suma la corrección (10 al primer intento, 5 en un reintento desde el día siguiente); una tarjeta con respuestas se puede ocultar pero no eliminar; y una clave mal cargada se corrige sumando puntos, sin quitarlos.
 - Probado con cuentas temporales que se borraron al terminar (121 comprobaciones).
+
+## 2026-12-01 — Bitácora de SanMa: panel de Administración y pantallas de las familias (en prueba, sin publicar)
+
+- Rama `bitacora`, solo para probar en un preview: **no está en producción**. Falta la parte de desafíos y puntos para las familias; la sección sigue apagada hasta que se active a mano.
+- **Administración → Comunicación → Bitácora**: listado de tarjetas con buscador y estado del desafío, interruptor para mostrar u ocultar toda la sección, y alta/edición de tarjetas. Al subir un PDF la app lo revisa sola (título, categoría, cantidad de páginas y portada) y muestra cómo lo van a ver las familias (tarjeta, documento y desafío). El PDF se sube directo a Supabase, no pasa por el servidor.
+- **Desafío por tarjeta** (migración 042, ya ejecutada): tres preguntas con tres respuestas cada una, una correcta y una explicación. Una tarjeta no se puede mostrar con el desafío a medias. Si ya hay respuestas, no se puede cambiar la correcta ni borrar preguntas: se usa "Corregir y recalcular", que antes muestra qué cambia y nunca quita puntos. Probado con cuentas temporales (73 comprobaciones).
+- **Mi Cuenta → Bitácora**: buscador, las cuatro secciones, tarjetas por categoría, Mis favoritos y lector del PDF dentro de la app (con letra ampliable y botón de compartir cuando la tarjeta lo permite). Se ve con el mismo marco que el resto de Mi Cuenta: barra lateral en la computadora y solo la flecha de volver en el celular.
+- **Principal más rápido**: la pantalla Principal de Mi Cuenta pedía unas 17 cosas a la base una atrás de la otra; ahora las pide juntas. En una prueba con un miembro temporal pasó de ~1,6 s a ~0,5 s, con el mismo contenido. Mientras carga muestra una silueta de la pantalla en lugar del círculo giratorio.
+

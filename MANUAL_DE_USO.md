@@ -77,21 +77,31 @@ Tocando la foto de perfil de cualquier miembro (acá, en Perfil, o en la barra s
 
 Documentos y autorizaciones en PDF que el Grupo deja disponibles, agrupados por tema.
 
-## 10. Consultas (SanMa)
+## 10. Bitácora de SanMa
+
+Una biblioteca de consejos scout en tarjetas (PDF) para leer desde el celular: cómo elegir una bolsa de dormir, el calzado para caminatas, qué llevar en un botiquín, etc. Aparece en el menú como **Bitácora** cuando el Grupo la activa.
+
+1. Entrá a **Bitácora** desde el menú.
+2. Usá el **Buscador** (por ejemplo: nudo, mochila, lluvia) o elegí una de las cuatro secciones: Equipamiento y preparación, Técnicas y habilidades, Seguridad y cuidado y Espíritu Scout.
+3. Tocá **Ver consejo** (o **Ver tarjeta**) para leerla. Podés ampliar la letra con la lupa y, si la tarjeta lo permite, compartirla.
+4. Marcá con el marcador (la cinta de la parte superior) las tarjetas que quieras volver a ver: quedan en **Mis favoritos**.
+5. Para volver, usá la flecha de arriba a la izquierda.
+
+## 11. Consultas (SanMa)
 
 Un chat con **SanMa**, el asistente del Grupo. Le podés preguntar dudas sobre el Proyecto Educativo, las reuniones de padres, la historia del Grupo o la vida scout en general (campamentos, especialidades, progresión), y responde en base a esa información.
 - Escribí tu pregunta y tocá "Enviar".
 - En el celular, también podés tocar el ícono de micrófono y dictarla en vez de escribirla.
 - SanMa puede cometer errores — para algo importante, confirmalo con el Consejo de Grupo.
 
-## 11. Perfil
+## 12. Perfil
 
 Desde el menú, entrás a tu ficha personal:
 - Datos de contacto (teléfono, redes sociales) y foto.
 - Un check para elegir si querés que tu teléfono y redes se vean en el directorio de Social (sección 8) al resto de las familias del grupo, o preferís que no se muestren. Por defecto queda visible.
 - Cambiar tu contraseña.
 
-## 12. Salir
+## 13. Salir
 
 Tocá "Salir" en el menú. La app te va a preguntar si estás seguro antes de cerrar la sesión.
 

@@ -105,6 +105,16 @@ Calendario de campamentos, salidas, reuniones y efemérides que las familias ven
 
 - **+ Nueva fecha**: nombre, tipo (Efeméride o Fecha scout), fecha de inicio y fin (puede ser un solo día), y si está activa.
 
+### 8.5 Bitácora de SanMa
+
+Biblioteca de tarjetas (PDF) con consejos scout, organizadas en cuatro secciones: Equipamiento y preparación, Técnicas y habilidades, Seguridad y cuidado, y Espíritu Scout. Cada tarjeta puede tener un **desafío** de tres preguntas que suma puntos.
+
+- **Interruptor de la sección** (arriba del listado): muestra u oculta toda la Bitácora en Mi Cuenta. Mientras esté apagado, las familias no ven el ítem en el menú.
+- **+ Nueva tarjeta**: se elige el PDF y la app lo revisa sola (título, categoría, páginas y portada); se puede corregir cualquier dato. La portada puede salir de la primera página del documento o subirse aparte. Opciones de la tarjeta: **Destacada** (aparece primero en su categoría), **Se puede compartir** (muestra el botón Compartir al leer) y **Visible para las familias** (si no se tilda, queda guardada pero oculta). Las etiquetas ayudan al buscador.
+- **Desafío**: tres preguntas con tres respuestas cada una, se marca la correcta y se escribe una explicación que se muestra tras acertar (hasta 200 caracteres la pregunta, 120 cada respuesta y 300 la explicación). Es opcional, pero **una tarjeta con el desafío a medias no se puede mostrar**. A la derecha, la vista previa muestra tarjeta, documento y desafío tal como los ven las familias.
+- **Si ya hay respuestas**: la tarjeta se puede ocultar, pero no eliminar, y no se puede cambiar la respuesta correcta, borrar preguntas ni vaciar el desafío. Para corregir una respuesta mal cargada, usá **Corregir y recalcular**: elegí la correcta, tocá **Ver qué cambia** y confirmá. A quienes ya la habían elegido se les suman los puntos; a nadie se le quitan.
+- Los puntos y premios para las familias se activan en una próxima etapa.
+
 ## 9. Administración
 
 Sección colapsable con la configuración más de fondo del Grupo.

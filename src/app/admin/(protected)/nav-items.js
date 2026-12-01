@@ -12,6 +12,7 @@ export const ITEMS_COMUNICACION = [
   { href: "/admin/encuestas", label: "Encuestas" },
   { href: "/admin/grupos-padres", label: "Grupos de Padres" },
   { href: "/admin/fechas-importantes", label: "Fechas importantes" },
+  { href: "/admin/bitacora", label: "Bitácora" },
 ];
 
 export const ITEMS_ADMINISTRACION = [

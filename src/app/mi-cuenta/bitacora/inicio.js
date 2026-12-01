@@ -1,0 +1,109 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { CATEGORIAS } from "@/lib/bitacora/categorias";
+import { buscarTarjetas } from "@/lib/bitacora/buscar";
+import { TarjetaCompacta, Vacio } from "./tarjetas";
+
+// Inicio: el buscador, las cuatro categorías y los favoritos. Las tarjetas se
+// ven recién al entrar a una categoría (o al buscar).
+export default function Inicio({ tarjetas, cantidadFavoritos }) {
+  // La búsqueda queda en la dirección: al volver de una tarjeta, sigue ahí.
+  const parametros = useSearchParams();
+  const [consulta, setConsulta] = useState(parametros.get("q") ?? "");
+
+  function buscar(valor) {
+    setConsulta(valor);
+    const url = new URL(window.location.href);
+    if (valor.trim()) url.searchParams.set("q", valor);
+    else url.searchParams.delete("q");
+    window.history.replaceState(null, "", url);
+  }
+
+  const buscando = consulta.trim() !== "";
+  const resultados = buscando ? buscarTarjetas(tarjetas, consulta) : [];
+
+  return (
+    <div className="space-y-4">
+      <section
+        className="rounded-2xl bg-sky-700 p-5 shadow-sm"
+        style={{ backgroundImage: "url('/TarjetaSaldo.png')", backgroundSize: "cover", backgroundPosition: "center" }}
+      >
+        <h2 className="text-xl font-bold text-white">Buscador</h2>
+        <div className="mt-3 flex items-center gap-2 rounded-full bg-white px-4 shadow-sm">
+          <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-sky-600" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.8-3.8" />
+          </svg>
+          <input
+            type="search"
+            value={consulta}
+            onChange={(e) => buscar(e.target.value)}
+            placeholder="Buscá: nudo, mochila, lluvia…"
+            aria-label="Buscar en la bitácora"
+            autoComplete="off"
+            className="min-w-0 flex-1 bg-transparent py-3 text-base font-medium outline-none"
+          />
+        </div>
+      </section>
+
+      {buscando ? (
+        <section className="space-y-2">
+          <div className="flex items-baseline justify-between px-1">
+            <h2 className="font-bold">Resultados</h2>
+            <p role="status" className="text-xs font-semibold text-slate-500">
+              {resultados.length} {resultados.length === 1 ? "tarjeta" : "tarjetas"}
+            </p>
+          </div>
+          {resultados.length > 0 ? (
+            resultados.map((t) => <TarjetaCompacta key={t.id} tarjeta={t} conCategoria />)
+          ) : (
+            <Vacio titulo="No encontramos nada">
+              <p>Probá con otra palabra, por ejemplo “nudo”, “mochila” o “lluvia”.</p>
+              <button type="button" onClick={() => buscar("")} className="mt-3 rounded-full bg-sky-600 px-5 py-2 text-sm font-bold text-white">
+                Volver a las secciones
+              </button>
+            </Vacio>
+          )}
+        </section>
+      ) : (
+        <>
+          {tarjetas.length === 0 && (
+            <Vacio titulo="Todavía no hay tarjetas">
+              <p>Muy pronto vas a encontrar acá consejos para campamentos y caminatas.</p>
+            </Vacio>
+          )}
+          <section>
+            <h2 className="mb-2 px-1 font-bold">Secciones</h2>
+            <ul className="grid grid-cols-2 gap-3">
+              {CATEGORIAS.map((c) => {
+                const cuantas = tarjetas.filter((t) => t.categoria === c.id).length;
+                return (
+                  <li key={c.id}>
+                    <Link href={`/mi-cuenta/bitacora/categoria/${c.id}`} className="flex h-full flex-col gap-1.5 rounded-2xl bg-white p-3.5 shadow-sm">
+                      <img src={c.icono} alt="" className="h-12 w-12" />
+                      <span className="text-[15px] font-bold leading-tight">{c.nombre}</span>
+                      <span className="text-xs font-semibold leading-snug text-slate-500">{c.corto}</span>
+                      <span className="mt-auto pt-1 text-xs font-bold text-sky-700">
+                        {cuantas} {cuantas === 1 ? "tarjeta" : "tarjetas"}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <Link href="/mi-cuenta/bitacora/favoritos" className="flex items-center gap-3 rounded-full bg-white px-5 py-3.5 shadow-sm">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 text-sky-600" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 3.5h12v17l-6-4.2-6 4.2z" />
+            </svg>
+            <span className="flex-1 text-sm font-bold">Mis favoritos</span>
+            <span className="text-sm font-bold text-slate-500">{cantidadFavoritos}</span>
+          </Link>
+        </>
+      )}
+    </div>
+  );
+}
