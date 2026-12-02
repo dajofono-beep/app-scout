@@ -38,6 +38,11 @@ export default function Visor({ tarjeta, favoritaInicial }) {
   }
   useEffect(() => () => clearTimeout(relojAviso.current), []);
 
+  // Al estar en la tarjeta ya no hay un desafío "abierto desde acá" pendiente.
+  useEffect(() => {
+    origen.desafioDesde = null;
+  }, []);
+
   useEffect(() => {
     let activo = true;
     let dibujo = null;

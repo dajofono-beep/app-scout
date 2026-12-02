@@ -5,6 +5,7 @@ import { estadoDeTarjeta } from "@/lib/bitacora/puntaje";
 import { ES_ID } from "@/lib/bitacora/reglas";
 import TituloSeccion from "../../../titulo-seccion";
 import { TarjetaCompacta, Vacio } from "../../tarjetas";
+import { EnlaceDesafio } from "../../enlace-tarjeta";
 import Visor from "./visor";
 
 function NoDisponible() {
@@ -67,12 +68,12 @@ export default async function TarjetaPage({ params }) {
                 ? `Llevás ${desafio.puntos} de 30 pts. Seguí donde lo dejaste.`
                 : "Respondé 3 preguntas sobre esta tarjeta y sumá hasta 30 puntos."}
           </p>
-          <Link
-            href={`/mi-cuenta/bitacora/tarjeta/${id}/desafio`}
+          <EnlaceDesafio
+            id={id}
             className="mt-3 inline-block rounded-full bg-sky-600 px-5 py-2.5 text-sm font-bold text-white"
           >
             {desafio.completa ? "Repasar el desafío" : desafio.empezada ? "Seguir el desafío" : "Hacer el desafío"}
-          </Link>
+          </EnlaceDesafio>
         </section>
       )}
       {otras.length > 0 && (

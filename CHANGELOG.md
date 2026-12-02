@@ -500,3 +500,8 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Se quitó la franja con las cuatro insignias que aparecía en Principal. En su lugar hay un solo ícono (la montaña con bandera) ubicado entre la foto de perfil y el nombre, con los puntos obtenidos sobre una esquina. Al tocarlo se abre El desafío del Libertador, donde siguen estando las insignias.
 - Ya no hace falta medir el nombre para pasar la franja a otro renglón: el ícono es chico y el nombre se acomoda a su lado. Se ve igual en la barra del celular, en la barra lateral de la computadora y en la de la Bitácora.
 - Nuevo archivo `public/Barra Lateral Familias/Desafio.png`. Como la sección sigue apagada, las familias no lo ven todavía.
+
+## 2026-12-02 — Bitácora: se corrigió el círculo entre la tarjeta y el desafío
+
+- Al abrir el desafío de una tarjeta y volver con la flecha del desafío, se abría la tarjeta como una pantalla nueva. El historial quedaba tarjeta → desafío → tarjeta, y la flecha (o el botón Atrás) de esa tarjeta llevaba otra vez al desafío, sin poder salir de ahí.
+- Ahora la flecha del desafío y el botón "Volver a la tarjeta" retroceden una pantalla, igual que el botón Atrás del celular. Si el desafío se abrió por otro camino (por ejemplo, tras recargar la página), la tarjeta reemplaza al desafío en el historial en lugar de sumarse.

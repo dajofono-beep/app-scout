@@ -5,6 +5,7 @@ import { ES_ID } from "@/lib/bitacora/reglas";
 import TituloSeccion from "../../../../titulo-seccion";
 import { Vacio } from "../../../tarjetas";
 import Desafio from "./desafio";
+import TituloDesafio from "./titulo-desafio";
 
 export const metadata = { title: "Desafío · Bitácora de SanMa" };
 
@@ -40,12 +41,7 @@ export default async function DesafioPage({ params }) {
 
   return (
     <>
-      <TituloSeccion
-        icono="/Brujula.png"
-        nombre="Desafío"
-        hrefVolver={`/mi-cuenta/bitacora/tarjeta/${tarjeta.id}`}
-        etiquetaVolver="Volver a la tarjeta"
-      />
+      <TituloDesafio idTarjeta={tarjeta.id} />
       <Desafio
         key={tarjeta.id}
         tarjeta={{ id: tarjeta.id, titulo: tarjeta.titulo, categoria: tarjeta.categoria, nombreCategoria: nombreCategoria(tarjeta.categoria) }}

@@ -2,9 +2,11 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { CATEGORIAS } from "@/lib/bitacora/categorias";
 import { PREGUNTAS_POR_TARJETA, PUNTOS_POR_PREGUNTA } from "@/lib/bitacora/puntaje";
 import { responderPregunta } from "../../../actions";
+import { volverALaTarjeta } from "../../../enlace-tarjeta";
 
 const TOTAL = PREGUNTAS_POR_TARJETA * PUNTOS_POR_PREGUNTA;
 const ABIERTAS = new Set(["pendiente", "reintento"]);
@@ -17,6 +19,7 @@ const SECUNDARIO = `${BOTON} bg-white text-sky-700 shadow-sm`;
 // respuesta y calcula los puntos; esta pantalla solo muestra lo que devuelve.
 // Si se sale a mitad, lo respondido ya está guardado.
 export default function Desafio({ tarjeta, preguntasIniciales }) {
+  const router = useRouter();
   // Los datos del servidor se leen una vez: responder vuelve a pedirlos y no
   // tiene que pisar lo que se está viendo.
   const [preguntas, setPreguntas] = useState(preguntasIniciales);
@@ -206,7 +209,9 @@ export default function Desafio({ tarjeta, preguntasIniciales }) {
                 : `Te quedan ${paraManana} preguntas para intentar mañana.`}
           </p>
           <div className="mt-4 flex flex-col gap-2">
-            <Link href={`/mi-cuenta/bitacora/tarjeta/${tarjeta.id}`} className={SECUNDARIO}>Volver a la tarjeta</Link>
+            <button type="button" onClick={() => volverALaTarjeta(router, tarjeta.id)} className={SECUNDARIO}>
+              Volver a la tarjeta
+            </button>
             <Link href="/mi-cuenta/bitacora/puntos" className={PRIMARIO}>Ver El desafío del Libertador</Link>
           </div>
           <p className="mt-3 text-xs font-medium text-slate-500">Tocá una pregunta de arriba para repasarla.</p>
