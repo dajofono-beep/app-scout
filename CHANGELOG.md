@@ -511,3 +511,11 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - El inicio de la Bitácora es más compacto (Buscador, secciones, favoritos y tarjeta de El desafío del Libertador con menos relleno y espacios más chicos; en las secciones el ícono va al costado del nombre), para que la tarjeta del desafío se vea completa sin scrollear en celulares de 360×740 y 411×800.
 - La pantalla de preguntas del desafío ahora se titula "Desafío del Libertador" en lugar de "Desafío".
 - Las barras de título usan los íconos nuevos: el cuaderno para la Bitácora (inicio, Mis favoritos y tarjeta no disponible) y la montaña con bandera para el desafío (preguntas y pantalla de puntos), en `public/Barra Lateral Familias/2D/` (versiones de 128 px). Las pantallas de cada sección siguen con el ícono de su categoría.
+
+## 2026-12-02 — El desafío del Libertador: la flecha vuelve a donde estabas
+
+- La flecha de la pantalla de puntos llevaba siempre a la Bitácora, aunque se hubiera entrado desde Principal (tocando el ícono de la montaña junto a la foto). Ahora retrocede una pantalla, como el botón Atrás del celular: vuelve a Principal si se entró desde ahí, a la Bitácora si se entró desde la Bitácora, y al final del desafío si se entró desde el botón "Ver El desafío del Libertador". Si la pantalla se abre por recarga o enlace directo, la flecha lleva a la Bitácora.
+
+## 2026-12-02 — Bitácora: recuadro del desafío en cada tarjeta
+
+- El recuadro "Desafío" que aparece al final de cada tarjeta ahora se titula "Desafío del Libertador", lleva a la izquierda el ícono de la sección (el mismo de la barra de título) y su botón ("Hacer el desafío", "Seguir el desafío" o "Repasar el desafío") ocupa todo el ancho del recuadro.

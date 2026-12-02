@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { CATEGORIAS } from "@/lib/bitacora/categorias";
 import { buscarTarjetas } from "@/lib/bitacora/buscar";
 import { TarjetaCompacta, Vacio } from "./tarjetas";
+import { marcarEntradaAPuntos } from "./enlace-tarjeta";
 import { Insignia } from "./insignias";
 
 // Inicio: el buscador, las cuatro categorías y los favoritos. Las tarjetas se
@@ -107,6 +108,7 @@ export default function Inicio({ tarjetas, cantidadFavoritos, resumen = null }) 
           {resumen && (
             <Link
               href="/mi-cuenta/bitacora/puntos"
+              onClick={marcarEntradaAPuntos}
               className="block rounded-2xl bg-sky-700 p-3.5 text-white shadow-sm"
               style={{ backgroundImage: "url('/TarjetaSaldo.png')", backgroundSize: "cover", backgroundPosition: "center" }}
             >

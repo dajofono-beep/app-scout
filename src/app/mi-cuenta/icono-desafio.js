@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { descripcionPuntaje } from "@/lib/bitacora/puntaje";
+import { marcarEntradaAPuntos } from "./bitacora/enlace-tarjeta";
 
 // Ícono de El desafío del Libertador junto a la foto de perfil (barra superior
 // del celular y barra lateral del escritorio). Lleva en una esquina los puntos
@@ -11,6 +14,7 @@ export default function IconoDesafio({ resumen, className = "h-10 w-10" }) {
     <Link
       href="/mi-cuenta/bitacora/puntos"
       aria-label={descripcionPuntaje(resumen)}
+      onClick={marcarEntradaAPuntos}
       className={`relative block shrink-0 ${className}`}
     >
       <img src="/Barra Lateral Familias/Desafio.png" alt="" className="h-full w-full object-contain" />

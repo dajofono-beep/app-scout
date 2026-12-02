@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CATEGORIAS } from "@/lib/bitacora/categorias";
 import { miPuntaje, miRegistro, sesionBitacora } from "@/lib/bitacora/familia";
 import { resumenPuntaje } from "@/lib/bitacora/puntaje";
-import TituloSeccion from "../../titulo-seccion";
+import TituloPuntos from "./titulo-puntos";
 import { Vacio } from "../tarjetas";
 import { Insignia } from "../insignias";
 
@@ -19,9 +19,7 @@ export default async function PuntosPage() {
   const [datos, registro] = await Promise.all([miPuntaje(supabase), miRegistro(supabase)]);
   const resumen = resumenPuntaje(datos);
 
-  const titulo = (
-    <TituloSeccion icono="/Barra Lateral Familias/2D/desafio-128.png" nombre="El desafío del Libertador" hrefVolver="/mi-cuenta/bitacora" etiquetaVolver="Volver a la Bitácora" />
-  );
+  const titulo = <TituloPuntos />;
 
   if (!resumen) {
     return (

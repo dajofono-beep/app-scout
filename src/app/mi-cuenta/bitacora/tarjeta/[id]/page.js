@@ -60,7 +60,10 @@ export default async function TarjetaPage({ params }) {
       />
       {desafio && (
         <section className="mt-5 rounded-2xl bg-white p-4 shadow-sm">
-          <h2 className="font-bold">Desafío</h2>
+          <h2 className="flex items-center gap-2 font-bold">
+            <img src="/Barra Lateral Familias/2D/desafio-128.png" alt="" className="h-8 w-8 shrink-0 object-contain" />
+            Desafío del Libertador
+          </h2>
           <p className="mt-1 text-sm font-medium text-slate-600">
             {desafio.completa
               ? "Completaste este desafío: 30 de 30 pts."
@@ -70,7 +73,7 @@ export default async function TarjetaPage({ params }) {
           </p>
           <EnlaceDesafio
             id={id}
-            className="mt-3 inline-block rounded-full bg-sky-600 px-5 py-2.5 text-sm font-bold text-white"
+            className="mt-3 block w-full rounded-full bg-sky-600 px-5 py-2.5 text-center text-sm font-bold text-white"
           >
             {desafio.completa ? "Repasar el desafío" : desafio.empezada ? "Seguir el desafío" : "Hacer el desafío"}
           </EnlaceDesafio>
