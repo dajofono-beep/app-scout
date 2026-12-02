@@ -481,3 +481,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Carpeta `bitacora-contenido/`: las 19 tarjetas en PDF, el diseño y el pedido para generarlas (sin las preguntas ni respuestas de los desafíos), recursos e íconos, con un README.
 - Se sumó la librería `three` (por ahora solo la usan los componentes SanMa, que siguen fuera del repositorio) y nuevas imágenes en `public/` (variantes 2D y 3D de los íconos de la barra lateral, dos imágenes de Consultas y un GIF), todavía sin uso en las pantallas.
 
+## 2026-12-02 — Bitácora: ícono del menú con el estilo de los demás
+
+- El ícono de Bitácora en el menú de Mi Cuenta ahora es un contorno del mismo azul y grosor que los de Principal, Social, Mensajes, Encuestas, Descargas y Consultas (cuaderno con brújula), en lugar del cuaderno con relleno celeste que desentonaba.
+
