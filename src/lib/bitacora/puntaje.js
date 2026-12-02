@@ -36,18 +36,9 @@ export function resumenPuntaje(datos) {
   };
 }
 
-export const textoPuntaje = (r) => (r.respondio ? `${r.puntos} de ${r.total} pts` : "Sumá puntos");
-
 // Para lectores de pantalla.
-export function descripcionPuntaje(r) {
-  const logradas = r.insignias.filter((i) => i.obtenida).map((i) => i.nombre);
-  const insignias = logradas.length
-    ? `Insignias obtenidas: ${logradas.join(", ")}.`
-    : "Todavía no obtuviste insignias.";
-  return `El desafío del Libertador. ${
-    r.respondio ? `${r.puntos} de ${r.total} puntos.` : "Todavía no sumaste puntos."
-  } ${insignias}`;
-}
+export const descripcionPuntaje = (r) =>
+  `El desafío del Libertador. ${r.respondio ? `${r.puntos} de ${r.total} puntos.` : "Todavía no sumaste puntos."}`;
 
 // Cuántos desafíos hay en una categoría y cuántos completó el participante.
 export function avanceDeCategoria(datos, categoria) {

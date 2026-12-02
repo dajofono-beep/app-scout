@@ -494,3 +494,9 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-02 — Esqueleto de carga en Perfil y en el detalle de una encuesta
 
 - Al entrar a Perfil o a una encuesta ya no aparece la brújula girando: se ve un esqueleto con la misma forma de la pantalla (tarjeta de título y tarjetas grises), como en Principal y en la Bitácora, y no hay salto cuando llegan los datos.
+
+## 2026-12-02 — Ícono del desafío con los puntos, en lugar de la franja de insignias
+
+- Se quitó la franja con las cuatro insignias que aparecía en Principal. En su lugar hay un solo ícono (la montaña con bandera) ubicado entre la foto de perfil y el nombre, con los puntos obtenidos sobre una esquina. Al tocarlo se abre El desafío del Libertador, donde siguen estando las insignias.
+- Ya no hace falta medir el nombre para pasar la franja a otro renglón: el ícono es chico y el nombre se acomoda a su lado. Se ve igual en la barra del celular, en la barra lateral de la computadora y en la de la Bitácora.
+- Nuevo archivo `public/Barra Lateral Familias/Desafio.png`. Como la sección sigue apagada, las familias no lo ven todavía.

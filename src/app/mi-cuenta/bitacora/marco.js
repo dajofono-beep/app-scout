@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ITEMS } from "../items-cuenta";
 import FotoPerfilZoom from "../foto-perfil-zoom";
 import LogoutButton from "../logout-button";
-import FranjaInsignias from "../franja-insignias";
+import IconoDesafio from "../icono-desafio";
 
 // Marco de Mi Cuenta para las secciones con rutas propias (hoy la
 // Bitácora). Se comporta como las demás secciones: barra lateral en
@@ -27,12 +27,12 @@ export default function MarcoBitacora({ nombreCompleto, ramaNombre, fotoUrl, fra
             nombreCompleto={nombreCompleto}
             className="w-10 h-10 rounded-xl shrink-0 object-cover"
           />
-          <div>
-            <p className="font-bold text-slate-800">{nombreCompleto}</p>
+          <IconoDesafio resumen={franja} className="-ml-1 mr-1 h-10 w-10" />
+          <div className="min-w-0">
+            <p className="break-words font-bold text-slate-800">{nombreCompleto}</p>
             <p className="text-sm text-slate-400">{ramaNombre}</p>
           </div>
         </div>
-        <FranjaInsignias resumen={franja} alineacion="izquierda" tamano="h-7 w-7" />
 
         <div className="flex flex-col gap-1 flex-1">
           {ITEMS.slice(0, 4).map(itemMenu)}

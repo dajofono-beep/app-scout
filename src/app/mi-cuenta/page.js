@@ -98,7 +98,7 @@ export default async function MiCuentaPage() {
       .select("id, titulo, created_at, alcance_respuesta")
       .order("created_at", { ascending: false }),
     supabase.from("encuesta_respuestas").select("encuesta_id, miembro_id, familia_id"),
-    // Puntaje propio para la franja de insignias. Si falla, la franja no se
+    // Puntaje propio para el ícono del desafío. Si falla, el ícono no se
     // muestra y el resto de la pantalla sigue igual.
     supabase.rpc("bitacora_mi_puntaje"),
   ]);

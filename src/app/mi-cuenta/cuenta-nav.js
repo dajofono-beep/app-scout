@@ -8,7 +8,7 @@ import Consultas from "./consultas";
 import TituloSeccion from "./titulo-seccion";
 import BarraCuenta from "./barra-cuenta";
 import FotoPerfilZoom from "./foto-perfil-zoom";
-import FranjaInsignias from "./franja-insignias";
+import IconoDesafio from "./icono-desafio";
 
 const ITEMS = [
   { id: "principal", texto: "Principal", icono: "/Barra Lateral Familias/Principal.png" },
@@ -156,16 +156,12 @@ export default function CuentaNav({
             nombreCompleto={nombreCompleto}
             className="w-10 h-10 rounded-xl shrink-0 object-cover"
           />
-          <div>
-            <p className="font-bold text-slate-800">{nombreCompleto}</p>
+          <IconoDesafio resumen={franja} className="-ml-1 mr-1 h-10 w-10" />
+          <div className="min-w-0">
+            <p className="break-words font-bold text-slate-800">{nombreCompleto}</p>
             <p className="text-sm text-slate-400">{ramaNombre}</p>
           </div>
         </div>
-        {franja && (
-          <div className="hidden md:block">
-            <FranjaInsignias resumen={franja} alineacion="izquierda" tamano="h-7 w-7" />
-          </div>
-        )}
 
         <div className="hidden md:flex md:flex-col gap-1 flex-1">
           {ITEMS.slice(0, 4).map(renderItemDesktop)}

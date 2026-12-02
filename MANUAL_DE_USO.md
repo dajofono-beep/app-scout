@@ -92,7 +92,7 @@ Una biblioteca de consejos scout en tarjetas (PDF) para leer desde el celular: c
 - Las tarjetas con desafío tienen un botón **Hacer el desafío**: son 3 preguntas, de a una. Elegí una respuesta y tocá **Responder**.
 - Acertar a la primera suma **10 puntos**. Si te equivocás, podés volver a intentarlo **desde el día siguiente** y acertar suma 5. Nunca se restan puntos. Cada desafío vale hasta 30. Si salís a la mitad, lo que respondiste queda guardado.
 - Al completar todos los desafíos de una sección ganás su **insignia**, que no se pierde aunque se sumen tarjetas nuevas.
-- **El desafío del Libertador** (en el inicio de la Bitácora, o tocando la franja de insignias de Principal) muestra tus puntos, las cuatro Insignias y un Registro de lo que fuiste sumando. Cada integrante de la familia ve solo lo suyo.
+- **El desafío del Libertador** (en el inicio de la Bitácora, o tocando el ícono de la montaña con bandera, junto a tu foto, que lleva tus puntos) muestra tus puntos, las cuatro Insignias y un Registro de lo que fuiste sumando. Cada integrante de la familia ve solo lo suyo.
 
 ## 11. Consultas (SanMa)
 
