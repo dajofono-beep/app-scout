@@ -454,17 +454,17 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Reglas que controla la propia base: solo un miembro activo puede leer la sección (no alcanza con haber iniciado sesión); las respuestas correctas no llegan al celular antes de acertar; los puntos solo los suma la corrección (10 al primer intento, 5 en un reintento desde el día siguiente); una tarjeta con respuestas se puede ocultar pero no eliminar; y una clave mal cargada se corrige sumando puntos, sin quitarlos.
 - Probado con cuentas temporales que se borraron al terminar (121 comprobaciones).
 
-## 2026-12-01 — Bitácora de SanMa: panel de Administración y pantallas de las familias (en prueba, sin publicar)
+## 2026-12-01 — Bitácora de SanMa: panel de Administración y pantallas de las familias
 
-- Rama `bitacora`, solo para probar en un preview: **no está en producción**. Falta la parte de desafíos y puntos para las familias; la sección sigue apagada hasta que se active a mano.
+- Publicado en producción con la sección **apagada**: las familias no ven nada hasta que un administrador encienda el interruptor (Administración → Comunicación → Bitácora), una vez revisado el contenido. Lo único que cambia desde ya para todos es Principal (más rápido, ver abajo).
 - **Administración → Comunicación → Bitácora**: listado de tarjetas con buscador y estado del desafío, interruptor para mostrar u ocultar toda la sección, y alta/edición de tarjetas. Al subir un PDF la app lo revisa sola (título, categoría, cantidad de páginas y portada) y muestra cómo lo van a ver las familias (tarjeta, documento y desafío). El PDF se sube directo a Supabase, no pasa por el servidor.
 - **Desafío por tarjeta** (migración 042, ya ejecutada): tres preguntas con tres respuestas cada una, una correcta y una explicación. Una tarjeta no se puede mostrar con el desafío a medias. Si ya hay respuestas, no se puede cambiar la correcta ni borrar preguntas: se usa "Corregir y recalcular", que antes muestra qué cambia y nunca quita puntos. Probado con cuentas temporales (73 comprobaciones).
 - **Mi Cuenta → Bitácora**: buscador, las cuatro secciones, tarjetas por categoría, Mis favoritos y lector del PDF dentro de la app (con letra ampliable y botón de compartir cuando la tarjeta lo permite). Se ve con el mismo marco que el resto de Mi Cuenta: barra lateral en la computadora y solo la flecha de volver en el celular.
 - **Principal más rápido**: la pantalla Principal de Mi Cuenta pedía unas 17 cosas a la base una atrás de la otra; ahora las pide juntas. En una prueba con un miembro temporal pasó de ~1,6 s a ~0,5 s, con el mismo contenido. Mientras carga muestra una silueta de la pantalla en lugar del círculo giratorio.
 
-## 2026-12-01 — Bitácora de SanMa: desafíos, puntos e insignias (en prueba, sin publicar)
+## 2026-12-01 — Bitácora de SanMa: desafíos, puntos e insignias
 
-- Rama `bitacora`, solo para probar en el preview: **no está en producción**. La sección sigue apagada hasta activarla a mano y todavía no hay desafíos cargados en las tarjetas reales.
+- La sección sigue apagada: se enciende desde el interruptor de Administración cuando se apruebe el contenido. Las 19 tarjetas y sus 57 preguntas ya están cargadas en Administración, ocultas salvo la 01 y la 02.
 - **Desafío de cada tarjeta**: tres preguntas, de a una, con tres respuestas mezcladas. La base corrige y calcula los puntos: 10 por acertar al primer intento, 5 en un reintento (desde el día siguiente), nunca se restan. La respuesta correcta y la explicación no llegan al celular hasta acertar. Si se sale a mitad, lo respondido queda guardado; si falla la conexión, la respuesta elegida se conserva para reenviar, y un envío repetido no suma dos veces.
 - **El desafío del Libertador** (`/mi-cuenta/bitacora/puntos`): puntaje total ("N de M puntos"), las cuatro **Insignias** (una por sección, se gana al completar todos sus desafíos y se conserva aunque se sumen tarjetas), el **Registro** de puntos por tarjeta y día, y las reglas. Una tarjeta oculta que ya se respondió sigue contando; una que no, no.
 - **Franja de insignias** en Principal: entre el menú y el nombre en el celular (en un renglón propio si el nombre ocupa más de dos líneas) y bajo el nombre en la barra lateral de la computadora, también dentro de la Bitácora. Muestra solo las insignias y el puntaje de quien ingresó, aunque tenga hermanos; al tocarla abre El desafío del Libertador. No se muestra si no hay desafíos publicados ni respondidos.
@@ -475,4 +475,9 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 
 - Next.js pasó de la versión 16.3.6 a la 16.4.6, que corrige varios avisos de seguridad publicados en octubre (entre ellos uno crítico en la optimización de imágenes y otro de denegación de servicio con las acciones del servidor, que esta app usa).
 - No cambia nada de lo que ven las familias ni Administración. Se verificó que compila y que las pantallas, el panel y las acciones del servidor funcionan igual (prueba con cuentas temporales sobre la versión en desarrollo, que incluye todo el código actual).
+
+## 2026-12-01 — PDF y guía de la Bitácora, recursos gráficos y librería three
+
+- Carpeta `bitacora-contenido/`: las 19 tarjetas en PDF, el diseño y el pedido para generarlas (sin las preguntas ni respuestas de los desafíos), recursos e íconos, con un README.
+- Se sumó la librería `three` (por ahora solo la usan los componentes SanMa, que siguen fuera del repositorio) y nuevas imágenes en `public/` (variantes 2D y 3D de los íconos de la barra lateral, dos imágenes de Consultas y un GIF), todavía sin uso en las pantallas.
 
