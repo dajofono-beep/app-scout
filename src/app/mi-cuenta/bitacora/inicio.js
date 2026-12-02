@@ -28,12 +28,9 @@ export default function Inicio({ tarjetas, cantidadFavoritos, resumen = null }) 
 
   return (
     <div className="space-y-4">
-      <section
-        className="rounded-2xl bg-sky-700 p-5 shadow-sm"
-        style={{ backgroundImage: "url('/TarjetaSaldo.png')", backgroundSize: "cover", backgroundPosition: "center" }}
-      >
-        <h2 className="text-xl font-bold text-white">Buscador</h2>
-        <div className="mt-3 flex items-center gap-2 rounded-full bg-white px-4 shadow-sm">
+      <section className="rounded-2xl bg-white p-5 shadow-sm">
+        <h2 className="text-xl font-bold text-slate-800">Buscador</h2>
+        <div className="mt-3 flex items-center gap-2 rounded-full border border-sky-100 bg-sky-50 px-4 focus-within:border-sky-400 focus-within:bg-white">
           <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-sky-600" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-3.8-3.8" />
@@ -106,15 +103,19 @@ export default function Inicio({ tarjetas, cantidadFavoritos, resumen = null }) 
             <span className="text-sm font-bold text-slate-500">{cantidadFavoritos}</span>
           </Link>
           {resumen && (
-            <Link href="/mi-cuenta/bitacora/puntos" className="block rounded-2xl bg-[#0b3a6b] p-4 text-white shadow-sm">
+            <Link
+              href="/mi-cuenta/bitacora/puntos"
+              className="block rounded-2xl bg-sky-700 p-4 text-white shadow-sm"
+              style={{ backgroundImage: "url('/TarjetaSaldo.png')", backgroundSize: "cover", backgroundPosition: "center" }}
+            >
               <span className="flex items-center justify-between">
-                <span className="text-lg font-bold text-amber-300">El desafío del Libertador</span>
+                <span className="text-lg font-bold">El desafío del Libertador</span>
                 <span aria-hidden="true" className="text-xl">›</span>
               </span>
               <span className="mt-3 flex items-center gap-3 border-t border-white/20 pt-3">
                 <span className="text-center">
                   <span className="block text-3xl font-bold leading-none">{resumen.puntos}</span>
-                  <span className="text-xs font-semibold text-sky-100">de {resumen.total}</span>
+                  <span className="text-xs font-semibold text-white/90">de {resumen.total}</span>
                 </span>
                 <span className="flex flex-1 justify-end gap-1.5" aria-hidden="true">
                   {resumen.insignias.map((i) => <Insignia key={i.id} insignia={i} tamano="h-9 w-9" />)}

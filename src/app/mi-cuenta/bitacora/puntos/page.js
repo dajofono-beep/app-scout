@@ -43,10 +43,14 @@ export default async function PuntosPage() {
     <>
       {titulo}
       <div className="space-y-5">
-        <section className="rounded-2xl bg-[#0b3a6b] p-5 text-white shadow-sm" aria-labelledby="puntaje-titulo">
+        <section
+          className="rounded-2xl bg-sky-700 p-5 text-white shadow-sm"
+          style={{ backgroundImage: "url('/TarjetaSaldo.png')", backgroundSize: "cover", backgroundPosition: "center" }}
+          aria-labelledby="puntaje-titulo"
+        >
           <h1 id="puntaje-titulo" className="sr-only">Tu puntaje</h1>
           <p className="flex items-baseline gap-2">
-            <span className="text-5xl font-bold text-amber-300">{resumen.puntos}</span>
+            <span className="text-5xl font-bold">{resumen.puntos}</span>
             <span className="text-lg font-bold">de {resumen.total} puntos</span>
           </p>
           <div
@@ -59,7 +63,7 @@ export default async function PuntosPage() {
           >
             <div className="h-full rounded-full bg-amber-300" style={{ width: `${porcentaje}%` }} />
           </div>
-          {!resumen.respondio && <p className="mt-3 text-sm font-semibold text-sky-100">Respondé un desafío para empezar a sumar.</p>}
+          {!resumen.respondio && <p className="mt-3 text-sm font-semibold text-white/90">Respondé un desafío para empezar a sumar.</p>}
         </section>
 
         <section>

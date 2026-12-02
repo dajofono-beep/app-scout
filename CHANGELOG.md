@@ -485,3 +485,8 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 
 - El ícono de Bitácora en el menú de Mi Cuenta ahora es un contorno del mismo azul y grosor que los de Principal, Social, Mensajes, Encuestas, Descargas y Consultas (cuaderno con brújula), en lugar del cuaderno con relleno celeste que desentonaba.
 
+## 2026-12-02 — Bitácora: tarjetas del inicio y de puntos
+
+- En el inicio de la Bitácora, la tarjeta del Buscador pasa a ser blanca, como la mayoría de las tarjetas de la app.
+- La tarjeta de El desafío del Libertador (inicio) y el recuadro de puntaje de su pantalla de puntos usan ahora el fondo azul de montañas que antes tenía el Buscador, con el texto en blanco.
+
