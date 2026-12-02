@@ -453,3 +453,9 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Migraciones 040 y 041 (ya ejecutadas en Supabase): tarjetas, desafíos, puntos, premios por categoría y favoritos, con dos depósitos privados para los PDF y las portadas.
 - Reglas que controla la propia base: solo un miembro activo puede leer la sección (no alcanza con haber iniciado sesión); las respuestas correctas no llegan al celular antes de acertar; los puntos solo los suma la corrección (10 al primer intento, 5 en un reintento desde el día siguiente); una tarjeta con respuestas se puede ocultar pero no eliminar; y una clave mal cargada se corrige sumando puntos, sin quitarlos.
 - Probado con cuentas temporales que se borraron al terminar (121 comprobaciones).
+
+## 2026-12-01 — Actualización de seguridad de Next.js
+
+- Next.js pasó de la versión 16.3.6 a la 16.4.6, que corrige varios avisos de seguridad publicados en octubre (entre ellos uno crítico en la optimización de imágenes y otro de denegación de servicio con las acciones del servidor, que esta app usa).
+- No cambia nada de lo que ven las familias ni Administración. Se verificó que compila y que las pantallas, el panel y las acciones del servidor funcionan igual (prueba con cuentas temporales sobre la versión en desarrollo, que incluye todo el código actual).
+
