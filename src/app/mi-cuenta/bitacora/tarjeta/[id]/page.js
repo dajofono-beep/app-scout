@@ -11,7 +11,7 @@ import Visor from "./visor";
 function NoDisponible() {
   return (
     <>
-      <TituloSeccion icono="/Brujula.png" nombre="Bitácora de SanMa" hrefVolver="/mi-cuenta/bitacora" etiquetaVolver="Volver a la Bitácora" />
+      <TituloSeccion icono="/Barra Lateral Familias/2D/bitacora-128.png" nombre="Bitácora de SanMa" hrefVolver="/mi-cuenta/bitacora" etiquetaVolver="Volver a la Bitácora" />
       <Vacio titulo="Esta tarjeta ya no está disponible">
         <p>Puede que la hayamos retirado para actualizarla.</p>
         <Link href="/mi-cuenta/bitacora" className="mt-3 inline-block rounded-full bg-sky-600 px-5 py-2 text-sm font-bold text-white">

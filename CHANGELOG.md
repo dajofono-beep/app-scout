@@ -505,3 +505,9 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 
 - Al abrir el desafío de una tarjeta y volver con la flecha del desafío, se abría la tarjeta como una pantalla nueva. El historial quedaba tarjeta → desafío → tarjeta, y la flecha (o el botón Atrás) de esa tarjeta llevaba otra vez al desafío, sin poder salir de ahí.
 - Ahora la flecha del desafío y el botón "Volver a la tarjeta" retroceden una pantalla, igual que el botón Atrás del celular. Si el desafío se abrió por otro camino (por ejemplo, tras recargar la página), la tarjeta reemplaza al desafío en el historial en lugar de sumarse.
+
+## 2026-12-02 — Bitácora: inicio más compacto, título del desafío e íconos nuevos
+
+- El inicio de la Bitácora es más compacto (Buscador, secciones, favoritos y tarjeta de El desafío del Libertador con menos relleno y espacios más chicos; en las secciones el ícono va al costado del nombre), para que la tarjeta del desafío se vea completa sin scrollear en celulares de 360×740 y 411×800.
+- La pantalla de preguntas del desafío ahora se titula "Desafío del Libertador" en lugar de "Desafío".
+- Las barras de título usan los íconos nuevos: el cuaderno para la Bitácora (inicio, Mis favoritos y tarjeta no disponible) y la montaña con bandera para el desafío (preguntas y pantalla de puntos), en `public/Barra Lateral Familias/2D/` (versiones de 128 px). Las pantallas de cada sección siguen con el ícono de su categoría.

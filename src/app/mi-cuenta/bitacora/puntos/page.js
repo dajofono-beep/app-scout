@@ -20,7 +20,7 @@ export default async function PuntosPage() {
   const resumen = resumenPuntaje(datos);
 
   const titulo = (
-    <TituloSeccion icono="/Brujula.png" nombre="El desafío del Libertador" hrefVolver="/mi-cuenta/bitacora" etiquetaVolver="Volver a la Bitácora" />
+    <TituloSeccion icono="/Barra Lateral Familias/2D/desafio-128.png" nombre="El desafío del Libertador" hrefVolver="/mi-cuenta/bitacora" etiquetaVolver="Volver a la Bitácora" />
   );
 
   if (!resumen) {

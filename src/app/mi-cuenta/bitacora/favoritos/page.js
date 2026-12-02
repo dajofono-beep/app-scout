@@ -13,7 +13,7 @@ export default async function FavoritosPage() {
 
   return (
     <>
-      <TituloSeccion icono="/Brujula.png" nombre="Mis favoritos" hrefVolver="/mi-cuenta/bitacora" etiquetaVolver="Volver a la Bitácora" />
+      <TituloSeccion icono="/Barra Lateral Familias/2D/bitacora-128.png" nombre="Mis favoritos" hrefVolver="/mi-cuenta/bitacora" etiquetaVolver="Volver a la Bitácora" />
       {guardadas.length > 0 ? (
         <div className="space-y-2">
           {guardadas.map((t) => <TarjetaCompacta key={t.id} tarjeta={t} conCategoria />)}

@@ -12,7 +12,7 @@ export const metadata = { title: "Desafío · Bitácora de SanMa" };
 function NoDisponible({ idTarjeta }) {
   return (
     <>
-      <TituloSeccion icono="/Brujula.png" nombre="Desafío" hrefVolver="/mi-cuenta/bitacora" etiquetaVolver="Volver a la Bitácora" />
+      <TituloSeccion icono="/Barra Lateral Familias/2D/desafio-128.png" nombre="Desafío del Libertador" hrefVolver="/mi-cuenta/bitacora" etiquetaVolver="Volver a la Bitácora" />
       <Vacio titulo="Este desafío no está disponible">
         <p>Puede que lo estemos actualizando. Probá de nuevo más tarde.</p>
         <Link

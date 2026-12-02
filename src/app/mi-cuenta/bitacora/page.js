@@ -15,7 +15,7 @@ export default async function BitacoraPage() {
 
   return (
     <>
-      <TituloSeccion icono="/Brujula.png" nombre="Bitácora de SanMa" hrefVolver="/mi-cuenta" />
+      <TituloSeccion icono="/Barra Lateral Familias/2D/bitacora-128.png" nombre="Bitácora de SanMa" hrefVolver="/mi-cuenta" />
       <Inicio
         tarjetas={tarjetas}
         cantidadFavoritos={tarjetas.filter((t) => favoritos.has(t.id)).length}

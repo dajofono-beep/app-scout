@@ -10,8 +10,8 @@ export default function TituloDesafio({ idTarjeta }) {
   const router = useRouter();
   return (
     <TituloSeccion
-      icono="/Brujula.png"
-      nombre="Desafío"
+      icono="/Barra Lateral Familias/2D/desafio-128.png"
+      nombre="Desafío del Libertador"
       onVolver={() => volverALaTarjeta(router, idTarjeta)}
       etiquetaVolver="Volver a la tarjeta"
     />
