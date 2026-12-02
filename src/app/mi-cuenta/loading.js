@@ -1,8 +1,8 @@
 // Esqueleto de Principal mientras se arma la pantalla: mismo marco que
 // CuentaNav (barra lateral en escritorio, barra superior en el celular) y
 // tarjetas grises donde van el saldo y los movimientos, para que no haya
-// un salto cuando llegan los datos. Perfil y Encuestas tienen su propio
-// indicador de carga (cargando-simple.js).
+// un salto cuando llegan los datos. Perfil y el detalle de una encuesta
+// tienen su propio esqueleto (esqueleto-seccion.js).
 function Bloque({ className = "" }) {
   return <div className={`rounded-lg bg-slate-200/70 ${className}`} />;
 }

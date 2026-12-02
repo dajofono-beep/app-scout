@@ -1,3 +1,5 @@
-import CargandoSimple from "../../cargando-simple";
+import EsqueletoSeccion from "../../esqueleto-seccion";
 
-export default CargandoSimple;
+export default function CargandoEncuesta() {
+  return <EsqueletoSeccion etiqueta="Cargando la encuesta" tarjetas={[4]} />;
+}

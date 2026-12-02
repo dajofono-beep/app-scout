@@ -1,3 +1,6 @@
-import CargandoSimple from "../cargando-simple";
+import EsqueletoSeccion from "../esqueleto-seccion";
 
-export default CargandoSimple;
+// Datos de Perfil, datos de contacto y cambio de contraseña.
+export default function CargandoPerfil() {
+  return <EsqueletoSeccion etiqueta="Cargando tu perfil" tarjetas={[2, 4, 3]} />;
+}

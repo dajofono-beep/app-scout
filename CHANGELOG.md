@@ -490,3 +490,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - En el inicio de la Bitácora, la tarjeta del Buscador pasa a ser blanca, como la mayoría de las tarjetas de la app.
 - La tarjeta de El desafío del Libertador (inicio) y el recuadro de puntaje de su pantalla de puntos usan ahora el fondo azul de montañas que antes tenía el Buscador, con el texto en blanco.
 
+
+## 2026-12-02 — Esqueleto de carga en Perfil y en el detalle de una encuesta
+
+- Al entrar a Perfil o a una encuesta ya no aparece la brújula girando: se ve un esqueleto con la misma forma de la pantalla (tarjeta de título y tarjetas grises), como en Principal y en la Bitácora, y no hay salto cuando llegan los datos.
