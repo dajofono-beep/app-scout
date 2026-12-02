@@ -471,3 +471,8 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - En el inicio de la Bitácora, tarjeta de acceso a El desafío del Libertador; cada sección muestra su avance y cada tarjeta con desafío, una etiqueta con los puntos que faltan.
 - Probado con cuentas temporales que se borraron al terminar (63 comprobaciones: desafío completo, reintento, insignia, hermanos, tarjetas ocultas, sin conexión y la franja en tres anchos de pantalla).
 
+## 2026-12-01 — Actualización de seguridad de Next.js
+
+- Next.js pasó de la versión 16.3.6 a la 16.4.6, que corrige varios avisos de seguridad publicados en octubre (entre ellos uno crítico en la optimización de imágenes y otro de denegación de servicio con las acciones del servidor, que esta app usa).
+- No cambia nada de lo que ven las familias ni Administración. Se verificó que compila y que las pantallas, el panel y las acciones del servidor funcionan igual (prueba con cuentas temporales sobre la versión en desarrollo, que incluye todo el código actual).
+
