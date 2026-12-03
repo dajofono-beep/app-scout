@@ -22,7 +22,7 @@ export default async function FavoritosPage() {
         <Vacio titulo="Todavía no guardaste tarjetas">
           <p>Abrí una y tocá el marcador de arriba para tenerla a mano.</p>
           <Link href="/mi-cuenta/bitacora" className="mt-3 inline-block rounded-full bg-sky-600 px-5 py-2 text-sm font-bold text-white">
-            Ir a las secciones
+            Ir a las categorías
           </Link>
         </Vacio>
       )}

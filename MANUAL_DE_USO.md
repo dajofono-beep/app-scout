@@ -82,7 +82,7 @@ Documentos y autorizaciones en PDF que el Grupo deja disponibles, agrupados por 
 Una biblioteca de consejos scout en tarjetas (PDF) para leer desde el celular: cómo elegir una bolsa de dormir, el calzado para caminatas, qué llevar en un botiquín, etc. Aparece en el menú como **Bitácora** cuando el Grupo la activa.
 
 1. Entrá a **Bitácora** desde el menú.
-2. Usá el **Buscador** (por ejemplo: nudo, mochila, lluvia) o elegí una de las cuatro secciones: Equipamiento y preparación, Técnicas y habilidades, Seguridad y cuidado y Espíritu Scout.
+2. Usá el **Buscador** (por ejemplo: nudo, mochila, lluvia) o elegí una de las cuatro categorías: Equipamiento y preparación, Técnicas y habilidades, Seguridad y cuidado y Espíritu Scout.
 3. Tocá **Ver consejo** (o **Ver tarjeta**) para leerla. Podés ampliar la letra con la lupa y, si la tarjeta lo permite, compartirla.
 4. Marcá con el marcador (la cinta de la parte superior) las tarjetas que quieras volver a ver: quedan en **Mis favoritos**.
 5. Para volver, usá la flecha de arriba a la izquierda.
@@ -91,7 +91,7 @@ Una biblioteca de consejos scout en tarjetas (PDF) para leer desde el celular: c
 
 - Las tarjetas con desafío tienen un botón **Hacer el desafío**: son 3 preguntas, de a una. Elegí una respuesta y tocá **Responder**.
 - Acertar a la primera suma **10 puntos**. Si te equivocás, podés volver a intentarlo **desde el día siguiente** y acertar suma 5. Nunca se restan puntos. Cada desafío vale hasta 30. Si salís a la mitad, lo que respondiste queda guardado.
-- Al completar todos los desafíos de una sección ganás su **insignia**, que no se pierde aunque se sumen tarjetas nuevas.
+- Al completar todos los desafíos de una categoría ganás su **insignia**, que no se pierde aunque se sumen tarjetas nuevas.
 - **El desafío del Libertador** (en el inicio de la Bitácora, o tocando el ícono de la montaña con bandera, junto a tu foto, que lleva tus puntos) muestra tus puntos, las cuatro Insignias y un Registro de lo que fuiste sumando. Cada integrante de la familia ve solo lo suyo.
 
 ## 11. Consultas (SanMa)

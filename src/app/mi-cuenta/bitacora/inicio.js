@@ -62,7 +62,7 @@ export default function Inicio({ tarjetas, cantidadFavoritos, resumen = null }) 
             <Vacio titulo="No encontramos nada">
               <p>Probá con otra palabra, por ejemplo “nudo”, “mochila” o “lluvia”.</p>
               <button type="button" onClick={() => buscar("")} className="mt-3 rounded-full bg-sky-600 px-5 py-2 text-sm font-bold text-white">
-                Volver a las secciones
+                Volver a las categorías
               </button>
             </Vacio>
           )}
@@ -75,7 +75,7 @@ export default function Inicio({ tarjetas, cantidadFavoritos, resumen = null }) 
             </Vacio>
           )}
           <section>
-            <h2 className="mb-2 px-1 font-bold">Secciones</h2>
+            <h2 className="mb-2 px-1 font-bold">Categorías</h2>
             <ul className="grid grid-cols-2 gap-3">
               {CATEGORIAS.map((c) => {
                 const cuantas = tarjetas.filter((t) => t.categoria === c.id).length;

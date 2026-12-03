@@ -28,7 +28,7 @@ export default async function PuntosPage() {
         <Vacio titulo="Todavía no hay desafíos">
           <p>Cuando haya tarjetas con desafío, vas a poder sumar puntos y ganar insignias.</p>
           <Link href="/mi-cuenta/bitacora" className="mt-3 inline-block rounded-full bg-sky-600 px-5 py-2 text-sm font-bold text-white">
-            Ver las secciones
+            Ver las categorías
           </Link>
         </Vacio>
       </>
@@ -113,7 +113,7 @@ export default async function PuntosPage() {
             <li>Acertar en el primer intento suma 10 puntos; en un reintento, 5.</li>
             <li>Si te equivocás, volvés a intentarlo desde el día siguiente. Nunca se restan puntos.</li>
             <li>Un desafío queda completo al acertar sus 3 preguntas, aunque sea en un reintento.</li>
-            <li>La insignia de una sección se gana al completar todos sus desafíos, y se conserva aunque después se sumen tarjetas nuevas.</li>
+            <li>La insignia de una categoría se gana al completar todos sus desafíos, y se conserva aunque después se sumen tarjetas nuevas.</li>
           </ul>
         </section>
       </div>

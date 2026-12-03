@@ -519,3 +519,14 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-02 — Bitácora: recuadro del desafío en cada tarjeta
 
 - El recuadro "Desafío" que aparece al final de cada tarjeta ahora se titula "Desafío del Libertador", lleva a la izquierda el ícono de la sección (el mismo de la barra de título) y su botón ("Hacer el desafío", "Seguir el desafío" o "Repasar el desafío") ocupa todo el ancho del recuadro.
+
+## 2026-12-02 — Bitácora: documentos con el logo al inicio y al final
+
+- Se reemplazaron los 19 PDF de las tarjetas por una versión con el logo al comienzo y al final del documento. El texto es el mismo. Se hizo directamente en la base de datos y el almacenamiento (sin tocar el código): cambiaron solo el archivo, su peso y su cantidad de páginas; título, descripción, portada, visibilidad, preguntas y resultados quedaron igual.
+- La versión de cada documento subió de 1 a 2, así que los celulares que ya lo habían abierto lo descargan de nuevo en lugar de mostrar el anterior guardado.
+- Con el logo, 7 documentos pasaron a tener una página más porque un bloque final (por ejemplo "Consejo scout") quedó solo en la última: tarjetas 01, 10, 11, 14, 15, 16 y 19.
+- Los PDF anteriores quedaron respaldados fuera del repositorio.
+
+## 2026-12-02 — Bitácora: "categorías" en lugar de "secciones"
+
+- En las pantallas de las familias, lo que se llamaba "Secciones" (Equipamiento y preparación, Técnicas y habilidades, Seguridad y cuidado, Espíritu Scout) pasa a llamarse "Categorías": el título del inicio de la Bitácora, "En esta categoría" en cada tarjeta, los botones "Volver a las categorías", "Ver las categorías" e "Ir a las categorías", el aviso de categoría vacía, la descripción de la barra de puntos y el texto de las insignias. También se ajustó la guía para las familias.

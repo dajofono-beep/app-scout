@@ -15,7 +15,7 @@ function NoDisponible() {
       <Vacio titulo="Esta tarjeta ya no está disponible">
         <p>Puede que la hayamos retirado para actualizarla.</p>
         <Link href="/mi-cuenta/bitacora" className="mt-3 inline-block rounded-full bg-sky-600 px-5 py-2 text-sm font-bold text-white">
-          Ver las secciones
+          Ver las categorías
         </Link>
       </Vacio>
     </>
@@ -81,7 +81,7 @@ export default async function TarjetaPage({ params }) {
       )}
       {otras.length > 0 && (
         <section className="mt-5 space-y-2">
-          <h2 className="px-1 font-bold">En esta sección</h2>
+          <h2 className="px-1 font-bold">En esta categoría</h2>
           {otras.map((t) => <TarjetaCompacta key={t.id} tarjeta={t} />)}
         </section>
       )}

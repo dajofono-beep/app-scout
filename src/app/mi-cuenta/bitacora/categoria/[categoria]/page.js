@@ -28,14 +28,14 @@ export default async function CategoriaPage({ params }) {
               <span>{avance.completas} de {avance.tarjetas} {avance.tarjetas === 1 ? "desafío completo" : "desafíos completos"}</span>
               <span className="text-sky-700">{avance.puntos} de {avance.total} pts</span>
             </p>
-            <div role="progressbar" aria-valuemin={0} aria-valuemax={avance.total} aria-valuenow={avance.puntos} aria-label="Puntos de esta sección" className="mt-2 h-2 overflow-hidden rounded-full bg-sky-100">
+            <div role="progressbar" aria-valuemin={0} aria-valuemax={avance.total} aria-valuenow={avance.puntos} aria-label="Puntos de esta categoría" className="mt-2 h-2 overflow-hidden rounded-full bg-sky-100">
               <div className="h-full rounded-full bg-sky-600" style={{ width: `${Math.round((avance.puntos / avance.total) * 100)}%` }} />
             </div>
           </section>
         )}
 
         {tarjetas.length === 0 && (
-          <Vacio titulo="Todavía no hay tarjetas en esta sección">
+          <Vacio titulo="Todavía no hay tarjetas en esta categoría">
             <p>Volvé a mirar en unos días.</p>
           </Vacio>
         )}

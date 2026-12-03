@@ -19,7 +19,7 @@ function NoDisponible({ idTarjeta }) {
           href={idTarjeta ? `/mi-cuenta/bitacora/tarjeta/${idTarjeta}` : "/mi-cuenta/bitacora"}
           className="mt-3 inline-block rounded-full bg-sky-600 px-5 py-2 text-sm font-bold text-white"
         >
-          {idTarjeta ? "Volver a la tarjeta" : "Ver las secciones"}
+          {idTarjeta ? "Volver a la tarjeta" : "Ver las categorías"}
         </Link>
       </Vacio>
     </>
