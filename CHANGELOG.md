@@ -530,3 +530,9 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-02 — Bitácora: "categorías" en lugar de "secciones"
 
 - En las pantallas de las familias, lo que se llamaba "Secciones" (Equipamiento y preparación, Técnicas y habilidades, Seguridad y cuidado, Espíritu Scout) pasa a llamarse "Categorías": el título del inicio de la Bitácora, "En esta categoría" en cada tarjeta, los botones "Volver a las categorías", "Ver las categorías" e "Ir a las categorías", el aviso de categoría vacía, la descripción de la barra de puntos y el texto de las insignias. También se ajustó la guía para las familias.
+
+## 2026-12-03 — Menú lateral de escritorio con el mismo aspecto que el del celular
+
+- La barra lateral que se ve con la pantalla en horizontal (escritorio y celular acostado) ahora tiene el mismo fondo (ilustración de montañas con velo celeste) y el mismo espaciado y tamaño de letra e íconos que el cajón del celular en vertical. "Perfil" y "Salir" pasaron a ser opciones comunes de la lista, igual que en el celular.
+- La barra queda fija a la altura de la pantalla (no se estira con páginas largas) y, si la ventana es muy baja, se puede desplazar por dentro. Aplica a Principal y a la Bitácora; el esqueleto de carga de Principal usa el mismo fondo.
+- El fondo del menú pasó a definirse en un solo lugar (`items-cuenta.js`) y lo comparten el cajón del celular y la barra de escritorio.

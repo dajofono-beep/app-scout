@@ -7,3 +7,13 @@ export const ITEMS = [
   { id: "descargas", texto: "Descargas", icono: "/Barra Lateral Familias/Descargas.png" },
   { id: "consultas", texto: "Consultas", icono: "/Barra Lateral Familias/Consultas III.png" },
 ];
+
+// Fondo del menú: el mismo en el cajón del celular y en la barra lateral del
+// escritorio (ilustración de montañas con un velo celeste encima).
+export const FONDO_MENU = {
+  backgroundImage:
+    "linear-gradient(rgba(2, 132, 199, 0.2), rgba(2, 132, 199, 0.2)), url('/fondo-sidebar_Micuenta.png')",
+  backgroundSize: "cover",
+  backgroundPosition: "right bottom",
+  backgroundRepeat: "no-repeat",
+};

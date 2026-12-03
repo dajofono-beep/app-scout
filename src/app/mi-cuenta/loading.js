@@ -3,6 +3,8 @@
 // tarjetas grises donde van el saldo y los movimientos, para que no haya
 // un salto cuando llegan los datos. Perfil y el detalle de una encuesta
 // tienen su propio esqueleto (esqueleto-seccion.js).
+import { FONDO_MENU } from "./items-cuenta";
+
 function Bloque({ className = "" }) {
   return <div className={`rounded-lg bg-slate-200/70 ${className}`} />;
 }
@@ -29,8 +31,11 @@ export default function CargandoMiCuenta() {
       </div>
 
       {/* Escritorio: barra lateral */}
-      <div className="hidden md:flex shrink-0 w-56 flex-col gap-3 border-r border-sky-100 bg-white p-4 animate-pulse motion-reduce:animate-none">
-        <div className="mb-2 flex items-center gap-3">
+      <div
+        style={FONDO_MENU}
+        className="hidden md:flex shrink-0 w-56 flex-col gap-[18px] border-r border-sky-100 p-4 animate-pulse motion-reduce:animate-none"
+      >
+        <div className="mb-1 flex items-center gap-3">
           <Bloque className="h-10 w-10 rounded-xl" />
           <div className="space-y-2">
             <Bloque className="h-4 w-24" />

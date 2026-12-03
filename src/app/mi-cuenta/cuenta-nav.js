@@ -9,6 +9,7 @@ import TituloSeccion from "./titulo-seccion";
 import BarraCuenta from "./barra-cuenta";
 import FotoPerfilZoom from "./foto-perfil-zoom";
 import IconoDesafio from "./icono-desafio";
+import { FONDO_MENU } from "./items-cuenta";
 
 const ITEMS = [
   { id: "principal", texto: "Principal", icono: "/Barra Lateral Familias/Principal.png" },
@@ -49,11 +50,11 @@ export default function CuentaNav({
         key={item.id}
         type="button"
         onClick={() => setActiva(item.id)}
-        className={`flex items-center gap-2 text-left text-sm font-semibold ${
+        className={`flex items-center gap-2.5 text-left text-[17px] font-semibold ${
           activa === item.id ? "text-sky-600" : "text-slate-600 hover:text-sky-600"
         }`}
       >
-        <img src={item.icono} alt="" className="w-[17px] h-[17px] shrink-0" />
+        <img src={item.icono} alt="" className="w-[22px] h-[22px] shrink-0" />
         {item.texto}
       </button>
     );
@@ -148,9 +149,12 @@ export default function CuentaNav({
           Presioná Atrás de nuevo para salir
         </div>
       )}
-      <nav className="shrink-0 bg-white md:border-r border-sky-100 md:w-56 md:p-4 flex flex-col md:gap-3">
-        {/* Barra lateral en desktop: sin cambios */}
-        <div className="hidden md:flex items-center gap-3 md:mb-2">
+      <nav
+        style={FONDO_MENU}
+        className="shrink-0 md:border-r border-sky-100 md:w-56 md:p-4 flex flex-col md:sticky md:top-0 md:h-screen md:self-start md:overflow-y-auto"
+      >
+        {/* Barra lateral en escritorio: mismo fondo y espaciado que el cajón del celular */}
+        <div className="hidden md:flex items-center gap-3 md:mb-5">
           <FotoPerfilZoom
             fotoUrl={fotoUrl}
             nombreCompleto={nombreCompleto}
@@ -159,40 +163,33 @@ export default function CuentaNav({
           <IconoDesafio resumen={franja} className="-ml-1 mr-1 h-10 w-10" />
           <div className="min-w-0">
             <p className="break-words font-bold text-slate-800">{nombreCompleto}</p>
-            <p className="text-sm text-slate-400">{ramaNombre}</p>
+            <p className="text-sm text-slate-500">{ramaNombre}</p>
           </div>
         </div>
 
-        <div className="hidden md:flex md:flex-col gap-1 flex-1">
+        <div className="hidden md:flex md:flex-col gap-[18px]">
           {ITEMS.slice(0, 4).map(renderItemDesktop)}
           {bitacoraVisible && (
             <Link
               href="/mi-cuenta/bitacora"
-              className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-sky-600"
+              className="flex items-center gap-2.5 text-[17px] font-semibold text-slate-600 hover:text-sky-600"
             >
-              <img src="/bitacora/menu.svg" alt="" className="w-[17px] h-[17px] shrink-0" />
+              <img src="/bitacora/menu.svg" alt="" className="w-[22px] h-[22px] shrink-0" />
               Bitácora
             </Link>
           )}
           {ITEMS.slice(4).map(renderItemDesktop)}
-        </div>
-
-        <div className="hidden md:flex md:flex-col gap-2 items-start">
           <Link
             href="/mi-cuenta/perfil"
-            className="flex items-center gap-2 text-xs font-semibold text-sky-600 hover:text-sky-700"
+            className="flex items-center gap-2.5 text-[17px] font-semibold text-slate-600 hover:text-sky-600"
           >
-            <img
-              src="/Barra Lateral Familias/Perfil.png"
-              alt=""
-              className="w-4 h-4 shrink-0"
-            />
+            <img src="/Barra Lateral Familias/Perfil.png" alt="" className="w-[22px] h-[22px] shrink-0" />
             Perfil
           </Link>
           <LogoutButton
-            className="flex items-center gap-2 text-xs font-semibold text-slate-500 border border-slate-200 rounded-full px-3 py-1.5 hover:text-slate-700 hover:border-slate-300"
+            className="flex items-center gap-2.5 text-left text-[17px] font-semibold text-slate-600 hover:text-sky-600"
             icono="/Barra Lateral Familias/Salir.png"
-            iconoClassName="w-4 h-4"
+            iconoClassName="w-[22px] h-[22px]"
           />
         </div>
       </nav>

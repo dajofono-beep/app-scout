@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import LogoutButton from "./logout-button";
 import FotoPerfilZoom from "./foto-perfil-zoom";
-import { ITEMS } from "./items-cuenta";
+import { ITEMS, FONDO_MENU } from "./items-cuenta";
 import IconoDesafio from "./icono-desafio";
 
 
@@ -106,13 +106,7 @@ export default function BarraCuenta({
       />
 
       <div
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(2, 132, 199, 0.2), rgba(2, 132, 199, 0.2)), url('/fondo-sidebar_Micuenta.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "right bottom",
-          backgroundRepeat: "no-repeat",
-        }}
+        style={FONDO_MENU}
         className={`fixed inset-y-0 left-0 z-50 w-60 max-w-[65vw] shadow-xl transition-transform duration-300 ease-in-out ${
           menuAbierto ? "translate-x-0" : "-translate-x-full"
         }`}
