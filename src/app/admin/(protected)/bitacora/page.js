@@ -89,7 +89,20 @@ export default async function BitacoraPage({ searchParams }) {
         </p>
       )}
 
-      <InterruptorSeccion visible={config?.bitacora_visible ?? false} />
+      <div className="mb-4 grid gap-3 md:grid-cols-2">
+        <Link
+          href="/admin/bitacora/ranking"
+          className="bg-white rounded-2xl shadow-sm p-4 flex items-center gap-3 hover:bg-sky-50"
+        >
+          <img src="/Barra Lateral Familias/2D/desafio-128.png" alt="" className="h-9 w-9 shrink-0 object-contain" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold">Ranking del desafío</span>
+            <span className="block text-xs text-slate-600">Puntos e insignias de los miembros.</span>
+          </span>
+          <span aria-hidden="true" className="text-xl text-sky-600">›</span>
+        </Link>
+        <InterruptorSeccion visible={config?.bitacora_visible ?? false} />
+      </div>
 
       {error ? (
         <p className="bg-white rounded-2xl shadow-sm p-4 text-sm font-semibold text-red-600">

@@ -546,3 +546,8 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Las cuatro insignias de "El desafío del Libertador" pasan a ser parches bordados: a color cuando se obtienen y en gris mientras están pendientes (reemplazan al ícono de la categoría con aro dorado o atenuado). Lo obtenido se destaca con fondo y borde celestes, como el resto de la app, en lugar del amarillo anterior. Se ven en la pantalla de puntos, en la tarjeta del desafío del inicio de la Bitácora y en el aviso "¡Insignia lograda!", en los tres casos un poco más grandes que antes. Los íconos de las categorías en el resto de la Bitácora no cambian.
 - Archivos en `public/bitacora/parches/` (256 px, WebP, 21 a 32 KB cada uno), generados a partir de los de 512 px.
 - Se corrigió en el manual de administración la mención de la franja de insignias junto al nombre, que ya no existe.
+
+## 2026-12-07 — Administración: ranking del desafío del Libertador
+
+- Pantalla nueva en Administración > Bitácora > **Ranking del desafío**: miembros activos ordenados por puntos, con puesto, rama, insignias y puntaje, y un filtro para ver los 5 primeros, los 10 primeros o todos los miembros (al entrar se muestran los 5 primeros). Quienes empatan comparten puesto (por eso "los 5 primeros" puede mostrar más de cinco) y quien no sumó puntos aparece solo en "Todos los miembros", sin puesto. Solo lee datos; no hace falta ninguna migración.
+- En el listado de la Bitácora, el interruptor de la sección para las familias ocupa ahora media línea y comparte el renglón con el acceso al ranking.

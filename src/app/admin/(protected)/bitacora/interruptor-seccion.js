@@ -27,7 +27,7 @@ export default function InterruptorSeccion({ visible }) {
   }
 
   return (
-    <section className="bg-white rounded-2xl shadow-sm p-4 mb-4 flex items-center justify-between gap-3 flex-wrap">
+    <section className="bg-white rounded-2xl shadow-sm p-4 flex items-center justify-between gap-3">
       <div className="min-w-0">
         <p className="text-sm font-bold">
           Sección para las familias:{" "}
@@ -40,7 +40,7 @@ export default function InterruptorSeccion({ visible }) {
         </p>
         {error && <p className="text-sm font-semibold text-red-600 mt-1">{error}</p>}
       </div>
-      <div className="flex gap-2">
+      <div className="flex shrink-0 flex-wrap justify-end gap-2">
         {confirmando && (
           <button
             type="button"
