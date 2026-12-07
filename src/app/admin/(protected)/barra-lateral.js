@@ -5,6 +5,7 @@ import Link from "next/link";
 import LogoutButton from "./logout-button";
 import NavGroup from "./nav-group";
 import IconoMenu from "./icono-menu";
+import IndicadorEnlace from "./indicador-enlace";
 import {
   NAV_ITEMS,
   ITEMS_COMUNICACION,
@@ -38,7 +39,7 @@ export default function BarraLateral({ nombreAdmin }) {
       }`}
       style={{
         backgroundImage:
-          "linear-gradient(rgba(2, 132, 199, 0.2), rgba(2, 132, 199, 0.2)), url('/fondo-sidebar_Micuenta.png')",
+          "linear-gradient(rgba(2, 132, 199, 0.2), rgba(2, 132, 199, 0.2)), url('/panel/fondo-menu.webp')",
         backgroundSize: "cover",
         backgroundPosition: "top left",
       }}
@@ -52,7 +53,7 @@ export default function BarraLateral({ nombreAdmin }) {
           className={`flex items-center gap-2 w-full ${colapsado ? "justify-center" : "justify-start"}`}
         >
           <img
-            src="/icono-azimut.png"
+            src="/panel/logo.webp"
             alt="Azimut"
             className="w-9 h-9 rounded-lg shrink-0"
           />
@@ -73,7 +74,10 @@ export default function BarraLateral({ nombreAdmin }) {
             title={colapsado ? item.label : undefined}
             className={`${CLASE_LINK} ${colapsado ? "justify-center px-0" : ""}`}
           >
-            <IconoMenu src={item.icono} />
+            <span className="relative flex shrink-0">
+              <IconoMenu src={item.icono} />
+              <IndicadorEnlace sobreIcono />
+            </span>
             {!colapsado && <span className="truncate">{item.label}</span>}
           </Link>
         ))}

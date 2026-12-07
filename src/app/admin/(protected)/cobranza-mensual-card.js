@@ -16,7 +16,7 @@ export default function CobranzaMensualCard({ mesesCompletos }) {
       <div className="flex items-center justify-between gap-3 mb-2">
         <div className="flex items-center gap-2">
           <img
-            src="/Dashboard/Cobranza mensual.png"
+            src="/panel/tarjetas/cobranza-mensual.webp"
             alt=""
             className="w-6 h-6 object-contain"
           />

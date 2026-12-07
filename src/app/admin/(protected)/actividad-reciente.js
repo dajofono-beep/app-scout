@@ -33,7 +33,7 @@ export default function ActividadReciente({ movimientos }) {
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-2">
           <img
-            src="/Dashboard/Actividad reciente.png"
+            src="/panel/tarjetas/actividad-reciente.webp"
             alt=""
             className="w-7 h-7 object-contain"
           />

@@ -23,7 +23,7 @@ export default function SituacionCobranza({ totalAcreditado, totalPendiente, tot
       <div className="flex items-start justify-between gap-3 mb-2">
         <div className="flex items-center gap-2">
           <img
-            src="/Dashboard/Situación de cobranza.png"
+            src="/panel/tarjetas/situacion-de-cobranza.webp"
             alt=""
             className="w-6 h-6 object-contain"
           />

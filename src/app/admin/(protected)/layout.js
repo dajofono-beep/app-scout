@@ -30,7 +30,7 @@ export default async function AdminLayout({ children }) {
         id="admin-main"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(2, 132, 199, 0.2), rgba(2, 132, 199, 0.2)), url('/FondoAdmin.jfif')",
+            "linear-gradient(rgba(2, 132, 199, 0.2), rgba(2, 132, 199, 0.2)), url('/panel/fondo.webp')",
           backgroundSize: "cover",
           backgroundPosition: "left top",
           // "fixed" ancla el recorte a la ventana y no al alto total de la

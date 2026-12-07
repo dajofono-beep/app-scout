@@ -1,9 +1,12 @@
+import { Suspense } from "react";
+import { EsqueletoTabla } from "../esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { leerTodo } from "@/lib/supabase/leer-todo";
 import TablaPagos from "./tabla-pagos";
 import SelectorPorPagina from "./selector-por-pagina";
 
-export default async function PagosPage({ searchParams }) {
+async function Contenido({ searchParams }) {
   const params = await searchParams;
   const valores = {
     miembro: params?.miembro ?? "",
@@ -26,15 +29,16 @@ export default async function PagosPage({ searchParams }) {
     if (miembroIds.length === 0) miembroIds = ["00000000-0000-0000-0000-000000000000"];
   }
 
-  let query = supabase
-    .from("estado_pagos")
-    .select("*, miembros(id, nombre, apellido, rama_id)")
-    .order("fecha_pago", { ascending: false });
-
-  if (miembroIds) query = query.in("miembro_id", miembroIds);
-  if (valores.estado) query = query.eq("estado_efectivo", valores.estado);
-
-  const { data: pagos } = await query;
+  const { data: pagos } = await leerTodo(() => {
+    let consulta = supabase
+      .from("estado_pagos")
+      .select("*, miembros(id, nombre, apellido, rama_id)")
+      .order("fecha_pago", { ascending: false })
+      .order("id");
+    if (miembroIds) consulta = consulta.in("miembro_id", miembroIds);
+    if (valores.estado) consulta = consulta.eq("estado_efectivo", valores.estado);
+    return consulta;
+  });
 
   const total = (pagos ?? []).length;
   const totalPaginas =
@@ -71,5 +75,15 @@ export default async function PagosPage({ searchParams }) {
         total={total}
       />
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function PagosPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoTabla titulo="Pagos" ancho="max-w-5xl" filas={10} />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

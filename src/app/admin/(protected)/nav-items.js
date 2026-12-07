@@ -1,10 +1,10 @@
 export const NAV_ITEMS = [
-  { href: "/admin", label: "Resumen", icono: "/Barra Lateral/Resumen.png" },
-  { href: "/admin/miembros", label: "Miembros", icono: "/Barra Lateral/Miembros.png" },
-  { href: "/admin/pagos", label: "Pagos", icono: "/Barra Lateral/Pagos.png" },
-  { href: "/admin/cargos", label: "Cargos", icono: "/Barra Lateral/Cargos.png" },
-  { href: "/admin/productos", label: "Conceptos", icono: "/Barra Lateral/Conceptos.png" },
-  { href: "/admin/exportar", label: "Exportar", icono: "/Barra Lateral/Exportar.png" },
+  { href: "/admin", label: "Resumen", icono: "/panel/menu/resumen.webp" },
+  { href: "/admin/miembros", label: "Miembros", icono: "/panel/menu/miembros.webp" },
+  { href: "/admin/pagos", label: "Pagos", icono: "/panel/menu/pagos.webp" },
+  { href: "/admin/cargos", label: "Cargos", icono: "/panel/menu/cargos.webp" },
+  { href: "/admin/productos", label: "Conceptos", icono: "/panel/menu/conceptos.webp" },
+  { href: "/admin/exportar", label: "Exportar", icono: "/panel/menu/exportar.webp" },
 ];
 
 export const ITEMS_COMUNICACION = [
@@ -23,5 +23,5 @@ export const ITEMS_ADMINISTRACION = [
   { href: "/admin/administradores", label: "Administradores" },
 ];
 
-export const ICONO_COMUNICACION = "/Barra Lateral/Comunicacion.png";
-export const ICONO_ADMINISTRACION = "/Barra Lateral/Administracion.png";
+export const ICONO_COMUNICACION = "/panel/menu/comunicacion.webp";
+export const ICONO_ADMINISTRACION = "/panel/menu/administracion.webp";

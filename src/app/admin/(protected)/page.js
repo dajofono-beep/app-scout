@@ -1,5 +1,8 @@
+import { Suspense } from "react";
+import { EsqueletoResumen } from "./esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { leerTodo } from "@/lib/supabase/leer-todo";
 import { calcularVencimientos } from "@/app/mi-cuenta/proximo-vencimiento";
 import MasInformacionResumen from "./mas-informacion-resumen";
 import DonutChart from "./donut-chart";
@@ -38,18 +41,52 @@ const COLORES_MEDIOS_PAGO = ["#0284c7", "#38bdf8", "#7dd3fc", "#bae6fd"];
 const formatoMoneda = (n) =>
   Number(n).toLocaleString("es-AR", { style: "currency", currency: "ARS" });
 
-export default async function AdminDashboardPage({ searchParams }) {
+async function Contenido({ searchParams }) {
   const params = await searchParams;
   const ramaSeleccionada = params?.rama_id ?? "";
 
   const supabase = await createClient();
 
-  const { data: ramas } = await supabase.from("ramas").select("*").order("orden");
-
-  const { data: miembrosActivos } = await supabase
-    .from("miembros")
-    .select("id, nombre, apellido, rama_id, familia_id, created_at, ramas(nombre)")
-    .eq("activo", true);
+  // Todo se pide a la vez. Pagos y cargos vienen completos y se filtran acá,
+  // para no tener que esperar primero la lista de miembros.
+  const [
+    { data: ramas },
+    { data: miembrosActivos },
+    { data: saldos },
+    { data: todosLosPagos },
+    { data: todosLosCargos },
+    { data: productosVencimiento },
+  ] = await Promise.all([
+    supabase.from("ramas").select("*").order("orden"),
+    leerTodo(() =>
+      supabase
+        .from("miembros")
+        .select("id, nombre, apellido, rama_id, familia_id, created_at, ramas(nombre)")
+        .eq("activo", true)
+        .order("id")
+    ),
+    leerTodo(() =>
+      supabase
+        .from("saldos_miembros")
+        .select("miembro_id, saldo, total_pagos_acreditados, total_pagos_pendientes")
+        .order("miembro_id")
+    ),
+    leerTodo(() =>
+      supabase
+        .from("estado_pagos")
+        .select("*, miembros(nombre, apellido, ramas(nombre))")
+        .order("fecha_pago", { ascending: false })
+        .order("created_at", { ascending: false })
+        .order("id")
+    ),
+    leerTodo(() =>
+      supabase
+        .from("cargos")
+        .select("id, miembro_id, producto_id, concepto, importe, estado, fecha, fecha_vencimiento")
+        .order("id")
+    ),
+    supabase.from("productos").select("id, nombre, fecha_vencimiento, alerta_vencimiento"),
+  ]);
 
   const miembrosDelFiltro = (miembrosActivos ?? []).filter(
     (m) => !ramaSeleccionada || m.rama_id === ramaSeleccionada
@@ -80,10 +117,6 @@ export default async function AdminDashboardPage({ searchParams }) {
 
   const idsFiltrados = miembrosDelFiltro.map((m) => m.id);
 
-  const { data: saldos } = await supabase
-    .from("saldos_miembros")
-    .select("miembro_id, saldo, total_pagos_acreditados, total_pagos_pendientes");
-
   const idsFiltradosSet = new Set(idsFiltrados);
   const saldosFiltrados = (saldos ?? []).filter((s) => idsFiltradosSet.has(s.miembro_id));
 
@@ -108,26 +141,18 @@ export default async function AdminDashboardPage({ searchParams }) {
     .filter((s) => infoPorId[s.miembro_id])
     .map((s) => ({ ...s, ...infoPorId[s.miembro_id] }));
 
-  const menosDeuda = [...ranking].sort((a, b) => Number(a.saldo) - Number(b.saldo)).slice(0, 5);
-  const masDeuda = [...ranking].sort((a, b) => Number(b.saldo) - Number(a.saldo)).slice(0, 5);
+  // Entre quienes deben lo mismo, orden alfabético (si no, cambiarían al azar).
+  const porNombre = (a, b) => a.nombre.localeCompare(b.nombre, "es");
+  const menosDeuda = [...ranking]
+    .sort((a, b) => Number(a.saldo) - Number(b.saldo) || porNombre(a, b))
+    .slice(0, 5);
+  const masDeuda = [...ranking]
+    .sort((a, b) => Number(b.saldo) - Number(a.saldo) || porNombre(a, b))
+    .slice(0, 5);
 
-  let pagosFiltrados = [];
-  let cargosFiltrados = [];
-  if (idsFiltrados.length > 0) {
-    const { data: dataPagos } = await supabase
-      .from("estado_pagos")
-      .select("*, miembros(nombre, apellido, ramas(nombre))")
-      .in("miembro_id", idsFiltrados)
-      .order("fecha_pago", { ascending: false })
-      .order("created_at", { ascending: false });
-    pagosFiltrados = dataPagos ?? [];
+  const pagosFiltrados = (todosLosPagos ?? []).filter((p) => idsFiltradosSet.has(p.miembro_id));
+  const cargosFiltrados = (todosLosCargos ?? []).filter((c) => idsFiltradosSet.has(c.miembro_id));
 
-    const { data: dataCargos } = await supabase
-      .from("cargos")
-      .select("id, miembro_id, producto_id, concepto, importe, estado, fecha, fecha_vencimiento")
-      .in("miembro_id", idsFiltrados);
-    cargosFiltrados = dataCargos ?? [];
-  }
   // "Actividad reciente": los últimos pagos registrados, ordenados por
   // el momento real en que se cargaron (no por la fecha de pago que
   // eligió la familia, que puede ser de días atrás). Se traen hasta 10
@@ -178,10 +203,6 @@ export default async function AdminDashboardPage({ searchParams }) {
       .reduce((acc, p) => acc + Number(p.importe), 0);
     return { label: `${anio}-${mes}`, anio, mes, cobrado, pendiente };
   });
-
-  const { data: productosVencimiento } = await supabase
-    .from("productos")
-    .select("id, nombre, fecha_vencimiento, alerta_vencimiento");
 
   const familiaIdPorMiembro = Object.fromEntries(
     (miembrosActivos ?? []).map((m) => [m.id, m.familia_id])
@@ -240,7 +261,7 @@ export default async function AdminDashboardPage({ searchParams }) {
         >
           <div className="flex items-center gap-2 print:flex-col print:items-start print:gap-1">
             <img
-              src="/Dashboard/Miembros Totales.png"
+              src="/panel/tarjetas/miembros-totales.webp"
               alt=""
               className="w-6 h-6 object-contain"
             />
@@ -264,7 +285,7 @@ export default async function AdminDashboardPage({ searchParams }) {
         <div className="bg-white rounded-2xl shadow-sm p-4 lg:col-span-2 print:col-span-2">
           <div className="flex items-center gap-2 mb-2">
             <img
-              src="/Dashboard/Participación por rama.png"
+              src="/panel/tarjetas/participacion-por-rama.webp"
               alt=""
               className="w-6 h-6 object-contain"
             />
@@ -281,7 +302,7 @@ export default async function AdminDashboardPage({ searchParams }) {
         <div className="bg-white rounded-2xl shadow-sm p-4 lg:col-span-3 print:col-span-3">
           <div className="flex items-center gap-2 mb-2">
             <img
-              src="/Dashboard/Filtrar por rama.png"
+              src="/panel/tarjetas/filtrar-por-rama.webp"
               alt=""
               className="w-6 h-6 object-contain"
             />
@@ -330,7 +351,7 @@ export default async function AdminDashboardPage({ searchParams }) {
         <div className="bg-white rounded-2xl shadow-sm p-4 lg:col-span-2 print:col-span-2 h-full">
           <div className="flex items-center gap-2 mb-2">
             <img
-              src="/Dashboard/Medios de pago.png"
+              src="/panel/tarjetas/medios-de-pago.webp"
               alt=""
               className="w-6 h-6 object-contain"
             />
@@ -361,7 +382,7 @@ export default async function AdminDashboardPage({ searchParams }) {
         <div className="bg-white rounded-2xl shadow-sm p-5">
           <div className="flex items-center gap-2 mb-3">
             <img
-              src="/Dashboard/Próximos vencimientos.png"
+              src="/panel/tarjetas/proximos-vencimientos.webp"
               alt=""
               className="w-7 h-7 object-contain"
             />
@@ -402,7 +423,7 @@ export default async function AdminDashboardPage({ searchParams }) {
         <div className="bg-white rounded-2xl shadow-sm p-5 lg:col-span-2 print:col-span-2">
           <div className="flex items-center gap-2 mb-3">
             <img
-              src="/Dashboard/Más deuda.png"
+              src="/panel/tarjetas/mas-deuda.webp"
               alt=""
               className="w-7 h-7 object-contain"
             />
@@ -423,7 +444,7 @@ export default async function AdminDashboardPage({ searchParams }) {
         <div className="bg-white rounded-2xl shadow-sm p-5 lg:col-span-2 print:col-span-2">
           <div className="flex items-center gap-2 mb-3">
             <img
-              src="/Dashboard/Menos deuda.png"
+              src="/panel/tarjetas/menos-deuda.webp"
               alt=""
               className="w-7 h-7 object-contain"
             />
@@ -447,7 +468,7 @@ export default async function AdminDashboardPage({ searchParams }) {
           <div className="bg-white rounded-2xl shadow-sm p-5">
             <div className="flex items-center gap-2 mb-3">
               <img
-                src="/Dashboard/Familias al día.png"
+                src="/panel/tarjetas/familias-al-dia.webp"
                 alt=""
                 className="w-7 h-7 object-contain"
               />
@@ -470,7 +491,7 @@ export default async function AdminDashboardPage({ searchParams }) {
           <div className="bg-white rounded-2xl shadow-sm p-5">
             <div className="flex items-center gap-2 mb-3">
               <img
-                src="/Dashboard/Familias con deuda.png"
+                src="/panel/tarjetas/familias-con-deuda.webp"
                 alt=""
                 className="w-7 h-7 object-contain"
               />
@@ -492,5 +513,15 @@ export default async function AdminDashboardPage({ searchParams }) {
         </div>
       </div>
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function AdminDashboardPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoResumen />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

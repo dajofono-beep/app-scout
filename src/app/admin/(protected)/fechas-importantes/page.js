@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { EsqueletoTabla } from "../esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import FiltrosFechasImportantes from "./filtros";
@@ -9,7 +11,7 @@ const ETIQUETA_TIPO = {
   fecha_scout: { texto: "Fecha scout", clase: "bg-violet-50 text-violet-700" },
 };
 
-export default async function FechasImportantesPage({ searchParams }) {
+async function Contenido({ searchParams }) {
   const params = await searchParams;
   const valores = { nombre: params?.nombre ?? "" };
   const hayFiltros = Object.values(valores).some(Boolean);
@@ -109,5 +111,15 @@ export default async function FechasImportantesPage({ searchParams }) {
         )}
       </div>
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function FechasImportantesPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoTabla titulo="Fechas importantes" boton />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

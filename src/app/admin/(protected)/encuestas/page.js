@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { EsqueletoTabla } from "../esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,7 +14,7 @@ function formatoVigencia(inicio, cierre) {
   return cierre ? `${inicio} al ${cierre}` : `Desde ${inicio}`;
 }
 
-export default async function EncuestasPage() {
+async function Contenido() {
   const supabase = await createClient();
 
   const { data: encuestas } = await supabase
@@ -115,5 +117,15 @@ export default async function EncuestasPage() {
         )}
       </div>
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function EncuestasPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoTabla titulo="Encuestas" boton />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

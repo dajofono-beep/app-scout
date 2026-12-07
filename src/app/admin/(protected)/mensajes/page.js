@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { EsqueletoTabla } from "../esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,7 +14,7 @@ function formatoVigencia(inicio, fin) {
   return fin ? `${inicio} al ${fin}` : `Desde ${inicio}`;
 }
 
-export default async function MensajesPage() {
+async function Contenido() {
   const supabase = await createClient();
 
   const { data: mensajes } = await supabase
@@ -125,5 +127,15 @@ export default async function MensajesPage() {
         )}
       </div>
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function MensajesPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoTabla titulo="Mensajes" boton />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

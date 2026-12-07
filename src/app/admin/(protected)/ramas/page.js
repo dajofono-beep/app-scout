@@ -1,8 +1,10 @@
+import { Suspense } from "react";
+import { EsqueletoTabla } from "../esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import FiltrosRamas from "./filtros";
 
-export default async function RamasPage({ searchParams }) {
+async function Contenido({ searchParams }) {
   const params = await searchParams;
   const valores = { nombre: params?.nombre ?? "" };
   const hayFiltros = Object.values(valores).some(Boolean);
@@ -83,5 +85,15 @@ export default async function RamasPage({ searchParams }) {
         )}
       </div>
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function RamasPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoTabla titulo="Ramas" ancho="max-w-2xl" boton filas={5} />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

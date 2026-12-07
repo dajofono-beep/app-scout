@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import IconoMenu from "./icono-menu";
+import IndicadorEnlace from "./indicador-enlace";
 
 // Grupo de links colapsable para el menú del admin (usado para
 // "Comunicación" y "Administración"). Arranca abierto si la página
@@ -23,6 +24,13 @@ export default function NavGroup({ titulo, icono, items, colapsado }) {
   useEffect(() => {
     if (!colapsado) setFlyoutAbierto(false);
   }, [colapsado]);
+
+  // Al llegar a otra pantalla se cierra el menú flotante.
+  const [rutaPrevia, setRutaPrevia] = useState(pathname);
+  if (rutaPrevia !== pathname) {
+    setRutaPrevia(pathname);
+    setFlyoutAbierto(false);
+  }
 
   useEffect(() => {
     if (!flyoutAbierto) return;
@@ -67,10 +75,15 @@ export default function NavGroup({ titulo, icono, items, colapsado }) {
                 key={item.href}
                 href={item.href}
                 prefetch={false}
-                onClick={() => setFlyoutAbierto(false)}
-                className="text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 rounded-lg px-2 py-1.5"
+                // Si lleva a otra pantalla, el menú se cierra recién al
+                // llegar, para que se vea la señal de que está abriendo.
+                onClick={() => {
+                  if (item.href === pathname) setFlyoutAbierto(false);
+                }}
+                className="flex items-center gap-2 text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 rounded-lg px-2 py-1.5"
               >
                 {item.label}
+                <IndicadorEnlace />
               </Link>
             ))}
           </div>
@@ -103,9 +116,10 @@ export default function NavGroup({ titulo, icono, items, colapsado }) {
               key={item.href}
               href={item.href}
               prefetch={false}
-              className="text-sm font-semibold text-slate-900 [filter:drop-shadow(0_1px_2px_rgba(255,255,255,0.9))] rounded-lg px-2 py-1 -mx-2 transition hover:[filter:drop-shadow(0_0_6px_rgba(14,165,233,0.9))]"
+              className="flex items-center gap-2 text-sm font-semibold text-slate-900 [filter:drop-shadow(0_1px_2px_rgba(255,255,255,0.9))] rounded-lg px-2 py-1 -mx-2 transition hover:[filter:drop-shadow(0_0_6px_rgba(14,165,233,0.9))]"
             >
               {item.label}
+              <IndicadorEnlace />
             </Link>
           ))}
         </div>

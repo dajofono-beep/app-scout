@@ -551,3 +551,16 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 
 - Pantalla nueva en Administración > Bitácora > **Ranking del desafío**: miembros activos ordenados por puntos, con puesto, rama, insignias y puntaje, y un filtro para ver los 5 primeros, los 10 primeros o todos los miembros (al entrar se muestran los 5 primeros). Quienes empatan comparten puesto (por eso "los 5 primeros" puede mostrar más de cinco) y quien no sumó puntos aparece solo en "Todos los miembros", sin puesto. Solo lee datos; no hace falta ninguna migración.
 - En el listado de la Bitácora, el interruptor de la sección para las familias ocupa ahora media línea y comparte el renglón con el acceso al ranking.
+
+## 2026-12-07 — Administración: esqueletos de carga en todas las pantallas
+
+- Cada pantalla del panel muestra ahora, mientras llegan los datos, un esqueleto con su forma (resumen, tabla, listado o formulario) y su título, en lugar de quedarse en la pantalla anterior sin señal de que algo pasa.
+- Al tocar un ítem del menú aparece al instante una rueda sobre su ícono (o junto al texto, en Comunicación y Administración) hasta que abre la pantalla. En la barra minimizada, el menú flotante de esos grupos se cierra al llegar a la pantalla y no apenas se toca.
+- Técnica: `loading.js` en las pantallas sin subpantallas y `<Suspense>` dentro de la propia página en los listados (con un `loading.js` en el listado, su esqueleto aparecía por un instante al entrar a sus subpantallas). Los esqueletos están en `src/app/admin/(protected)/esqueleto.js`. No se cambió el `prefetch={false}` del menú.
+
+## 2026-12-07 — Administración: Resumen más rápido y sin el límite de 1000 filas
+
+- **Imágenes:** los íconos de las tarjetas y del menú, los dos fondos y el logo del panel pasaron de 19,9 MB a 123 KB (WebP, íconos de 96 px), con el mismo aspecto. Las versiones livianas están en `public/panel/`; las originales siguen en el repositorio pero ya no se descargan, así que para cambiar una imagen hay que reemplazar la de `public/panel/`. El fondo del menú de las familias usa también la versión liviana.
+- **Consultas en paralelo:** el Resumen pide todos sus datos a la vez en lugar de uno atrás de otro.
+- **Límite de 1000 filas:** la base entrega como máximo 1000 filas por pedido y corta sin avisar. Resumen, Cargos y Pagos ahora piden de a tandas hasta traer todo (`src/lib/supabase/leer-todo.js`, que usa también el ranking). Hoy hay 783 cargos: sin este cambio, la próxima tanda de cuotas habría dejado totales incorrectos.
+- En "Más deuda" y "Menos deuda", quienes deben lo mismo se ordenan alfabéticamente (antes, cuáles aparecían dependía del orden en que los devolvía la base). Los importes no cambian.

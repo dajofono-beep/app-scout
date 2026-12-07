@@ -1,5 +1,8 @@
+import { Suspense } from "react";
+import { EsqueletoTabla } from "../esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { leerTodo } from "@/lib/supabase/leer-todo";
 import { crearCargoManual } from "./actions";
 import FiltrosCargos from "./filtros";
 import SelectorPorPagina from "./selector-por-pagina";
@@ -11,7 +14,7 @@ import { iniciales, colorPara } from "../miembros/avatar";
 
 const hoy = () => new Date().toISOString().slice(0, 10);
 
-export default async function CargosPage({ searchParams }) {
+async function Contenido({ searchParams }) {
   const params = await searchParams;
   const valoresFiltro = {
     miembro: params?.miembro ?? "",
@@ -54,17 +57,18 @@ export default async function CargosPage({ searchParams }) {
     if (miembroIds.length === 0) miembroIds = ["00000000-0000-0000-0000-000000000000"];
   }
 
-  let cargosQuery = supabase
-    .from("cargos")
-    .select("*, miembros(id, nombre, apellido, rama_id)")
-    .order("fecha", { ascending: false });
-
-  if (miembroIds) cargosQuery = cargosQuery.in("miembro_id", miembroIds);
-  if (valoresFiltro.estado && valoresFiltro.estado !== "todos") {
-    cargosQuery = cargosQuery.eq("estado", valoresFiltro.estado);
-  }
-
-  const { data: cargos } = await cargosQuery;
+  const { data: cargos } = await leerTodo(() => {
+    let consulta = supabase
+      .from("cargos")
+      .select("*, miembros(id, nombre, apellido, rama_id)")
+      .order("fecha", { ascending: false })
+      .order("id");
+    if (miembroIds) consulta = consulta.in("miembro_id", miembroIds);
+    if (valoresFiltro.estado && valoresFiltro.estado !== "todos") {
+      consulta = consulta.eq("estado", valoresFiltro.estado);
+    }
+    return consulta;
+  });
 
   const totalCargos = (cargos ?? []).length;
   const totalPaginas =
@@ -237,5 +241,15 @@ export default async function CargosPage({ searchParams }) {
         </div>
       </section>
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function CargosPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoTabla titulo="Cargos" ancho="max-w-4xl" />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

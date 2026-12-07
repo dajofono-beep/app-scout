@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { EsqueletoBitacora } from "../esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -11,7 +13,7 @@ const AVISOS = {
   eliminada: "Tarjeta eliminada.",
 };
 
-export default async function BitacoraPage({ searchParams }) {
+async function Contenido({ searchParams }) {
   const { aviso } = await searchParams;
   const supabase = await createClient();
 
@@ -112,5 +114,15 @@ export default async function BitacoraPage({ searchParams }) {
         <Listado tarjetas={tarjetas} />
       )}
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function BitacoraPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoBitacora />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

@@ -1,8 +1,10 @@
+import { Suspense } from "react";
+import { EsqueletoFormulario } from "../esqueleto";
 import { createClient } from "@/lib/supabase/server";
 import MediosPagoForm from "./medios-pago-form";
 import NotificacionesPagosForm from "./notificaciones-pagos-form";
 
-export default async function MediosPagoPage() {
+async function Contenido() {
   const supabase = await createClient();
 
   const { data: medios } = await supabase
@@ -29,5 +31,15 @@ export default async function MediosPagoPage() {
 
       <NotificacionesPagosForm config={notificacionesConfig ?? {}} />
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function MediosPagoPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoFormulario titulo="Medios de Pago" />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

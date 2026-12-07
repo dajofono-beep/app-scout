@@ -12,7 +12,7 @@ export const ITEMS = [
 // escritorio (ilustración de montañas con un velo celeste encima).
 export const FONDO_MENU = {
   backgroundImage:
-    "linear-gradient(rgba(2, 132, 199, 0.2), rgba(2, 132, 199, 0.2)), url('/fondo-sidebar_Micuenta.png')",
+    "linear-gradient(rgba(2, 132, 199, 0.2), rgba(2, 132, 199, 0.2)), url('/panel/fondo-menu.webp')",
   backgroundSize: "cover",
   backgroundPosition: "right bottom",
   backgroundRepeat: "no-repeat",

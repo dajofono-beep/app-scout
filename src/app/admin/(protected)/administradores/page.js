@@ -1,8 +1,10 @@
+import { Suspense } from "react";
+import { EsqueletoLista } from "../esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export default async function AdministradoresPage() {
+async function Contenido() {
   const supabase = await createClient();
   const {
     data: { user },
@@ -59,5 +61,15 @@ export default async function AdministradoresPage() {
         )}
       </div>
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function AdministradoresPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoLista titulo="Administradores" boton filas={3} />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { EsqueletoTabla } from "../esqueleto";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import ImportarMiembrosForm from "./importar-form";
@@ -6,7 +8,7 @@ import SelectorPorPagina from "./selector-por-pagina";
 import PaginacionFooter from "./paginacion-footer";
 import { iniciales, colorParaRama } from "./avatar";
 
-export default async function MiembrosPage({ searchParams }) {
+async function Contenido({ searchParams }) {
   const params = await searchParams;
   const valores = {
     nombre: params?.nombre ?? "",
@@ -180,5 +182,15 @@ export default async function MiembrosPage({ searchParams }) {
         )}
       </div>
     </div>
+  );
+}
+
+// El esqueleto va acá y no en un loading.js: así no aparece por un instante
+// al entrar a las pantallas que cuelgan de esta.
+export default function MiembrosPage(props) {
+  return (
+    <Suspense fallback={<EsqueletoTabla titulo="Miembros" ancho="max-w-6xl" boton filas={10} />}>
+      <Contenido {...props} />
+    </Suspense>
   );
 }

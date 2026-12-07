@@ -1,18 +1,14 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { leerTodo } from "@/lib/supabase/leer-todo";
 import { CATEGORIAS } from "@/lib/bitacora/categorias";
 import { VISTAS, armarRanking, recortarRanking } from "@/lib/bitacora/ranking";
 import TablaRanking from "./tabla";
 
-// La base entrega de a 1000 filas como máximo: se pide hasta traer todo.
-async function leerTodo(consulta) {
-  const filas = [];
-  for (let desde = 0; ; desde += 1000) {
-    const { data, error } = await consulta().range(desde, desde + 999);
-    if (error) throw new Error(error.message);
-    filas.push(...data);
-    if (data.length < 1000) return filas;
-  }
+async function leer(consulta) {
+  const { data, error } = await leerTodo(consulta);
+  if (error) throw new Error(error.message);
+  return data;
 }
 
 export default async function RankingPage({ searchParams }) {
@@ -24,9 +20,9 @@ export default async function RankingPage({ searchParams }) {
   let error = null;
   try {
     const [miembros, resultados, premios] = await Promise.all([
-      leerTodo(() => supabase.from("miembros").select("id, nombre, apellido, ramas(nombre)").eq("activo", true).order("id")),
-      leerTodo(() => supabase.from("bitacora_resultados").select("miembro_id, puntos").order("miembro_id").order("pregunta_id")),
-      leerTodo(() => supabase.from("bitacora_premios").select("miembro_id, categoria").order("miembro_id").order("categoria")),
+      leer(() => supabase.from("miembros").select("id, nombre, apellido, ramas(nombre)").eq("activo", true).order("id")),
+      leer(() => supabase.from("bitacora_resultados").select("miembro_id, puntos").order("miembro_id").order("pregunta_id")),
+      leer(() => supabase.from("bitacora_premios").select("miembro_id, categoria").order("miembro_id").order("categoria")),
     ]);
     ranking = armarRanking(
       miembros.map((m) => ({ id: m.id, nombre: `${m.apellido}, ${m.nombre}`, rama: m.ramas?.nombre ?? "" })),
