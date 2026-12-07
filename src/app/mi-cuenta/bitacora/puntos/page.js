@@ -71,12 +71,12 @@ export default async function PuntosPage() {
               <li
                 key={i.id}
                 className={`flex flex-col items-center rounded-2xl p-3.5 text-center shadow-sm ${
-                  i.obtenida ? "border-2 border-amber-300 bg-amber-50" : "bg-white"
+                  i.obtenida ? "border-2 border-sky-500 bg-sky-100" : "bg-white"
                 }`}
               >
-                <Insignia insignia={i} tamano="h-16 w-16" />
+                <Insignia insignia={i} tamano="h-24 w-24" />
                 <span className="mt-2 text-[14px] font-bold leading-tight">{i.nombre}</span>
-                <span className="mt-1 text-xs font-bold text-slate-600">
+                <span className={`mt-1 text-xs font-bold ${i.obtenida ? "text-sky-700" : "text-slate-600"}`}>
                   {i.obtenida ? "¡Lograda!" : i.tarjetas === 0 ? "Sin desafíos todavía" : `${i.completas} de ${i.tarjetas}`}
                 </span>
               </li>

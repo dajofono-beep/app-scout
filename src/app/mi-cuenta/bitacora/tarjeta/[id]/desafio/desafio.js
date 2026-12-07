@@ -7,6 +7,7 @@ import { CATEGORIAS } from "@/lib/bitacora/categorias";
 import { PREGUNTAS_POR_TARJETA, PUNTOS_POR_PREGUNTA } from "@/lib/bitacora/puntaje";
 import { responderPregunta } from "../../../actions";
 import { marcarEntradaAPuntos, volverALaTarjeta } from "../../../enlace-tarjeta";
+import { rutaParche } from "../../../insignias";
 
 const TOTAL = PREGUNTAS_POR_TARJETA * PUNTOS_POR_PREGUNTA;
 const ABIERTAS = new Set(["pendiente", "reintento"]);
@@ -188,10 +189,10 @@ export default function Desafio({ tarjeta, preguntasIniciales }) {
       {insignias.map((id) => {
         const c = CATEGORIAS.find((x) => x.id === id);
         return c ? (
-          <section key={id} role="status" className="flex items-center gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4">
-            <img src={c.icono} alt="" className="h-14 w-14 shrink-0 rounded-full ring-2 ring-amber-400" />
+          <section key={id} role="status" className="flex items-center gap-3 rounded-2xl border-2 border-sky-500 bg-sky-100 p-4">
+            <img src={rutaParche(c.id, true)} alt="" className="h-16 w-16 shrink-0 object-contain" />
             <div>
-              <p className="text-xs font-bold text-amber-900">¡Insignia lograda!</p>
+              <p className="text-xs font-bold text-sky-700">¡Insignia lograda!</p>
               <p className="font-bold leading-snug">{c.nombre}</p>
             </div>
           </section>

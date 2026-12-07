@@ -122,7 +122,7 @@ export default function Inicio({ tarjetas, cantidadFavoritos, resumen = null }) 
                   <span className="text-xs font-semibold text-white/90">de {resumen.total}</span>
                 </span>
                 <span className="flex flex-1 justify-end gap-1.5" aria-hidden="true">
-                  {resumen.insignias.map((i) => <Insignia key={i.id} insignia={i} tamano="h-8 w-8" />)}
+                  {resumen.insignias.map((i) => <Insignia key={i.id} insignia={i} tamano="h-11 w-11" />)}
                 </span>
               </span>
             </Link>

@@ -1,13 +1,14 @@
-// Insignias de "El desafío del Libertador". Obtenidas: a color con aro
-// dorado. Pendientes: en gris.
+// Insignias de "El desafío del Libertador": parches bordados, a color cuando
+// se obtienen y en gris mientras están pendientes. El id es el de la categoría.
+export const rutaParche = (id, obtenida) =>
+  `/bitacora/parches/${id}${obtenida ? "" : "-sin-obtener"}.webp`;
+
 export function Insignia({ insignia, tamano = "h-7 w-7", className = "" }) {
   return (
     <img
-      src={insignia.icono}
+      src={rutaParche(insignia.id, insignia.obtenida)}
       alt=""
-      className={`${tamano} shrink-0 rounded-full ${
-        insignia.obtenida ? "ring-2 ring-amber-400" : "opacity-45 grayscale"
-      } ${className}`}
+      className={`${tamano} shrink-0 object-contain ${className}`}
     />
   );
 }
