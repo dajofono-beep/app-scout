@@ -34,7 +34,9 @@ export default function InterruptorSeccion({ visible }) {
           <span className={visible ? "text-green-700" : "text-slate-600"}>{visible ? "encendida" : "apagada"}</span>
         </p>
         <p className="text-xs text-slate-600">
-          Las pantallas de las familias todavía no están en la app. Dejala apagada hasta el lanzamiento.
+          {visible
+            ? "Las familias ven la Bitácora en Mi Cuenta. Apagala si necesitás ocultarla."
+            : "Las familias no ven la Bitácora. Encendela para mostrarla en Mi Cuenta."}
         </p>
         {error && <p className="text-sm font-semibold text-red-600 mt-1">{error}</p>}
       </div>

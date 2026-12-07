@@ -536,3 +536,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - La barra lateral que se ve con la pantalla en horizontal (escritorio y celular acostado) ahora tiene el mismo fondo (ilustración de montañas con velo celeste) y el mismo espaciado y tamaño de letra e íconos que el cajón del celular en vertical. "Perfil" y "Salir" pasaron a ser opciones comunes de la lista, igual que en el celular.
 - La barra queda fija a la altura de la pantalla (no se estira con páginas largas) y, si la ventana es muy baja, se puede desplazar por dentro. Aplica a Principal y a la Bitácora; el esqueleto de carga de Principal usa el mismo fondo.
 - El fondo del menú pasó a definirse en un solo lugar (`items-cuenta.js`) y lo comparten el cajón del celular y la barra de escritorio.
+
+## 2026-12-07 — Administración: leyenda del interruptor de la Bitácora
+
+- Debajo de "Sección para las familias" todavía decía que las pantallas de las familias no estaban en la app. Ahora el texto depende del estado: encendida, avisa que las familias ven la Bitácora en Mi Cuenta; apagada, que no la ven.
