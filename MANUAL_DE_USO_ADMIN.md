@@ -6,7 +6,7 @@ Guía rápida para los administradores del Grupo Scout Libertador San Martín. C
 
 ## 1. Ingresar
 
-1. Entrá a `azimut-kappa.vercel.app/admin`.
+1. Entrá a `app.azimut-scout.ar/admin`.
 2. Ingresá con tu **email** y **contraseña**.
 
 El acceso lo da otro administrador desde la sección **Administradores** (ver sección 9.5) — no hay registro propio.

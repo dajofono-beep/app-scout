@@ -578,3 +578,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Mensajes y encuestas avisan al guardar si ya están vigentes; los programados, los cumpleaños y las fechas salen con una tarea diaria de Vercel (`vercel.json`, 12:00 UTC = 9:00 de Argentina; en el plan gratuito puede correr hasta las 9:59). Nada se avisa dos veces.
 - Al cerrar sesión el dispositivo deja de recibir. El Service Worker (`public/sw.js`) solo maneja notificaciones: no guarda nada en caché.
 - Requiere la migración `043_notificaciones.sql`, las variables `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` y `CRON_SECRET`, y suma la librería `web-push`. Sin las variables, la función queda oculta.
+
+## 2026-12-09 — Manuales: dirección de la app
+
+- Los dos manuales indican `app.azimut-scout.ar` en lugar de la dirección anterior de Vercel.

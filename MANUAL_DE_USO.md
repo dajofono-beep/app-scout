@@ -6,7 +6,7 @@ Guía rápida para las familias del Grupo Scout Libertador San Martín. Cada sec
 
 ## 1. Instalar la app
 
-1. Entrá a `azimut-kappa.vercel.app` desde el navegador del celular.
+1. Entrá a `app.azimut-scout.ar` desde el navegador del celular.
 2. Tocá el menú del navegador (⋮ en Android, el ícono de compartir en iPhone).
 3. Elegí **"Agregar a pantalla de inicio"**. Va a quedar como un ícono más, igual que cualquier app.
 
