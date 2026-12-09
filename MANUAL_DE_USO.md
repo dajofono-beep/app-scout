@@ -28,6 +28,10 @@ Al entrar ves de entrada:
 
 Tocando **"Más información"**, se despliega una barra de "Progreso de pago" (pagado vs. deuda total) y si hay algún concepto importante (por ejemplo, un campamento o una salida) sin pagar — con el monto, o el mensaje "Estás al día para los próximos eventos" si no hay nada pendiente. Si no está al día con alguno de estos conceptos, puede no ser posible participar de esa actividad.
 
+### Avisos en el menú
+
+El menú marca lo que tenés sin ver: un **número** en Mensajes (sin leer) y en Encuestas (sin responder), y un **punto** en Social cuando hoy hay un cumpleaños de tu rama o una fecha importante. En el celular, las tres rayitas muestran un punto cuando hay algo adentro. Los de Mensajes y Social se apagan al entrar a la sección; el de Encuestas, al responder.
+
 ## 4. Cargar un pago
 
 1. Desde Principal, tocá **"Cargar un pago"**.
@@ -107,6 +111,14 @@ Desde el menú, entrás a tu ficha personal:
 - Datos de contacto (teléfono, redes sociales) y foto.
 - Un check para elegir si querés que tu teléfono y redes se vean en el directorio de Social (sección 8) al resto de las familias del grupo, o preferís que no se muestren. Por defecto queda visible.
 - Cambiar tu contraseña.
+
+### Notificaciones
+
+La app puede avisarte, aunque esté cerrada, de **mensajes y encuestas nuevas**, de los **cumpleaños de tu rama** y de las **fechas importantes** (estos dos, a la mañana). Se activan con el botón **Activar** de la pantalla Principal o desde Perfil, aceptando el permiso que pide el teléfono. En Perfil también podés mandarte una de prueba o desactivarlas.
+
+- En **iPhone o iPad** primero hay que agregar la app a la pantalla de inicio (sección 1) y activarlas desde ese ícono. Requiere iOS 16.4 o más nuevo.
+- Cada dispositivo recibe lo del miembro que tiene la sesión iniciada. Un mensaje dirigido solo a un hermano le llega a quien haya ingresado como ese hermano.
+- Al tocar **Salir**, ese dispositivo deja de recibirlas hasta que vuelvas a ingresar.
 
 ## 13. Salir
 

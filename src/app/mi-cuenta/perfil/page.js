@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import PerfilForm from "./perfil-form";
 import PasswordForm from "./password-form";
 import TituloSeccion from "../titulo-seccion";
+import { SeccionNotificaciones } from "../notificaciones";
 
 const quicksand = Quicksand({
   variable: "--font-quicksand",
@@ -64,6 +65,8 @@ export default async function PerfilPage() {
             mostrarContacto={perfil?.mostrar_contacto}
           />
         </section>
+
+        <SeccionNotificaciones clavePublica={process.env.VAPID_PUBLIC_KEY ?? null} />
 
         <section className="bg-white rounded-2xl shadow-sm p-5">
           <h2 className="font-bold mb-3">Cambiar contraseña</h2>

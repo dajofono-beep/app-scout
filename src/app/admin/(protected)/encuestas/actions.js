@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { avisarPublicacion } from "@/lib/push/avisar";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/supabase/require-admin";
 
@@ -99,6 +101,8 @@ export async function crearEncuesta(formData) {
     return { ok: false, error: err.message };
   }
 
+  // Se avisa a las familias después de responder, sin demorar al admin.
+  after(() => avisarPublicacion("encuesta", data.id));
   revalidatePath("/admin/encuestas");
   // Va directo a la ficha (en vez del listado) para que el link para
   // compartir quede a la vista apenas se crea la encuesta.
@@ -121,6 +125,8 @@ export async function actualizarEncuesta(formData) {
     return { ok: false, error: err.message };
   }
 
+  // Solo avisa si todavía no se había avisado (p. ej. recién activada).
+  after(() => avisarPublicacion("encuesta", id));
   revalidatePath("/admin/encuestas");
   revalidatePath(`/admin/encuestas/${id}`);
   return { ok: true };

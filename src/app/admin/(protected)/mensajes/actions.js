@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { avisarPublicacion } from "@/lib/push/avisar";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/supabase/require-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -52,6 +54,7 @@ function leerCampos(formData) {
 // fecha de fin no puede ser anterior a la de inicio" lleguen tal cual
 // al formulario.
 export async function crearMensaje(formData) {
+  let mensajeId;
   try {
     const { supabase, user } = await requireAdmin();
     const campos = leerCampos(formData);
@@ -66,6 +69,7 @@ export async function crearMensaje(formData) {
       .select("id")
       .single();
     if (error) throw new Error(error.message);
+    mensajeId = mensaje.id;
 
     if (nuevos.length > 0) {
       const admin = createAdminClient();
@@ -86,6 +90,8 @@ export async function crearMensaje(formData) {
     return { ok: false, error: err.message };
   }
 
+  // Se avisa a las familias después de responder, sin demorar al admin.
+  after(() => avisarPublicacion("mensaje", mensajeId));
   revalidatePath("/admin/mensajes");
   redirect("/admin/mensajes");
 }
@@ -141,6 +147,8 @@ export async function actualizarMensaje(formData) {
     return { ok: false, error: err.message };
   }
 
+  // Solo avisa si todavía no se había avisado (p. ej. recién activado).
+  after(() => avisarPublicacion("mensaje", id));
   revalidatePath("/admin/mensajes");
   revalidatePath(`/admin/mensajes/${id}`);
   return { ok: true };

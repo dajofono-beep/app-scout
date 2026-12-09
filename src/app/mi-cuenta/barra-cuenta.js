@@ -6,6 +6,7 @@ import LogoutButton from "./logout-button";
 import FotoPerfilZoom from "./foto-perfil-zoom";
 import { ITEMS, FONDO_MENU } from "./items-cuenta";
 import IconoDesafio from "./icono-desafio";
+import { Globo } from "./avisos";
 
 
 function IconoMenu({ className }) {
@@ -39,8 +40,12 @@ export default function BarraCuenta({
   onSeleccionar,
   bitacoraVisible = false,
   franja = null,
+  globos = {},
 }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
+
+  // Con el menú cerrado, un punto sobre el botón avisa que hay algo adentro.
+  const hayNovedades = Object.values(globos).some(Boolean);
 
   function elegir(id) {
     onSeleccionar?.(id);
@@ -59,6 +64,7 @@ export default function BarraCuenta({
       >
         <img src={item.icono} alt="" className="w-[22px] h-[22px] shrink-0" />
         {item.texto}
+        <Globo valor={globos[item.id]} />
       </button>
     ) : (
       <Link
@@ -80,9 +86,10 @@ export default function BarraCuenta({
           type="button"
           onClick={() => setMenuAbierto((v) => !v)}
           aria-label="Abrir menú"
-          className="w-9 h-9 flex items-center justify-center rounded-lg text-slate-600 hover:bg-sky-50"
+          className="relative w-9 h-9 flex items-center justify-center rounded-lg text-slate-600 hover:bg-sky-50"
         >
           <IconoMenu className="w-6 h-6" />
+          <Globo valor={hayNovedades} className="absolute right-0.5 top-0.5 ring-2 ring-white" />
         </button>
         <div className="flex min-w-0 items-center gap-3">
           <div className="min-w-0 text-right">

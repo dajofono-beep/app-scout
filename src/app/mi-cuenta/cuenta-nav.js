@@ -10,6 +10,7 @@ import BarraCuenta from "./barra-cuenta";
 import FotoPerfilZoom from "./foto-perfil-zoom";
 import IconoDesafio from "./icono-desafio";
 import { FONDO_MENU } from "./items-cuenta";
+import { Globo, useAvisos, useRefrescarAlVolver } from "./avisos";
 
 const ITEMS = [
   { id: "principal", texto: "Principal", icono: "/Barra Lateral Familias/Principal.png" },
@@ -21,6 +22,8 @@ const ITEMS = [
 ];
 
 export default function CuentaNav({
+  miembroId,
+  avisos,
   nombreCompleto,
   ramaNombre,
   fotoUrl,
@@ -33,6 +36,8 @@ export default function CuentaNav({
 }) {
   const [activa, setActiva] = useState("principal");
   const [avisoSalir, setAvisoSalir] = useState(false);
+  const globos = useAvisos({ miembroId, avisos, activa });
+  useRefrescarAlVolver();
 
   // Si se llegó acá con "?tab=encuestas" (p. ej. al tocar "Volver" desde
   // una encuesta puntual), pasa directo a esa pestaña en vez de quedarse
@@ -56,6 +61,7 @@ export default function CuentaNav({
       >
         <img src={item.icono} alt="" className="w-[22px] h-[22px] shrink-0" />
         {item.texto}
+        <Globo valor={globos[item.id]} />
       </button>
     );
   }
@@ -140,6 +146,7 @@ export default function CuentaNav({
           fotoUrl={fotoUrl}
           activa={activa}
           onSeleccionar={setActiva}
+          globos={globos}
           bitacoraVisible={bitacoraVisible}
           franja={franja}
         />

@@ -9,17 +9,23 @@ import Social from "./social";
 import Mensajes from "./mensajes";
 import EncuestasLista from "./encuestas-lista";
 import CuentaNav from "./cuenta-nav";
+import { InvitacionNotificaciones } from "./notificaciones";
 import TarjetaSaldo from "./tarjeta-saldo";
 import { calcularVencimientos } from "./proximo-vencimiento";
 import { resumenPuntaje } from "@/lib/bitacora/puntaje";
+import { hoyArgentina, novedadesSocial } from "@/lib/avisos/hoy";
 
-export default async function MiCuentaPage() {
+export default async function MiCuentaPage({ searchParams }) {
   const supabase = await createClient();
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect("/");
+  if (!user) {
+    // Quien llega desde una notificación sin sesión vuelve a esa sección.
+    const { tab } = await searchParams;
+    redirect(tab ? `/?next=${encodeURIComponent(`/mi-cuenta?tab=${tab}`)}` : "/");
+  }
 
   const admin = createAdminClient();
 
@@ -169,9 +175,10 @@ export default async function MiCuentaPage() {
   );
 
   const hoy = new Date();
-  const anioActual = hoy.getFullYear();
-  const mesActual = hoy.getMonth();
-  const diaActual = hoy.getDate();
+  // Social usa el día de Argentina, no el del servidor (UTC).
+  const hoyLocal = hoyArgentina(hoy);
+  const [anioActual, mesHoy, diaActual] = hoyLocal.split("-").map(Number);
+  const mesActual = mesHoy - 1;
 
   const cumpleanosTodos = (miembrosSocial ?? [])
     .filter((m) => m.fecha_nacimiento)
@@ -298,8 +305,22 @@ export default async function MiCuentaPage() {
 
   const panelEncuestas = <EncuestasLista encuestas={encuestasConEstado} />;
 
+  // Indicadores del menú (ver avisos.js).
+  const avisos = {
+    mensajes: mensajesConDestinatario.filter((m) => !m.leido).map((m) => m.id),
+    encuestas: encuestasConEstado.filter((e) => !e.respondida).length,
+    social: novedadesSocial({
+      miembros: miembrosSocial,
+      fechas: fechasImportantesTodas,
+      ramaId: miembro.rama_id,
+      hoy: hoyLocal,
+    }),
+  };
+
   const panelPrincipal = (
     <div className="space-y-4">
+      <InvitacionNotificaciones clavePublica={process.env.VAPID_PUBLIC_KEY ?? null} />
+
       <TarjetaSaldo
         esFamiliaConVarios={esFamiliaConVarios}
         saldoTotal={saldoTotal}
@@ -317,6 +338,8 @@ export default async function MiCuentaPage() {
 
   return (
     <CuentaNav
+      miembroId={miembro.id}
+      avisos={avisos}
       nombreCompleto={`${miembro.apellido}, ${miembro.nombre}`}
       ramaNombre={miembro.ramas?.nombre}
       fotoUrl={perfil?.foto_url ?? null}

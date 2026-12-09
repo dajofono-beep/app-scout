@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { soltarDispositivo } from "@/lib/push/cliente";
 
 const CLASE_DEFECTO =
   "text-xs font-semibold text-slate-500 border border-slate-200 rounded-full px-3 py-1.5 hover:text-slate-700 hover:border-slate-300";
@@ -13,6 +14,9 @@ export default function LogoutButton({ className, icono, iconoClassName = "w-4 h
 
   async function confirmarSalida() {
     setConfirmando(false);
+
+    // Antes de salir: este dispositivo deja de recibir notificaciones.
+    await soltarDispositivo();
 
     const supabase = createClient();
     await supabase.auth.signOut();

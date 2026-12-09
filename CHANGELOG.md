@@ -564,3 +564,17 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - **Consultas en paralelo:** el Resumen pide todos sus datos a la vez en lugar de uno atrás de otro.
 - **Límite de 1000 filas:** la base entrega como máximo 1000 filas por pedido y corta sin avisar. Resumen, Cargos y Pagos ahora piden de a tandas hasta traer todo (`src/lib/supabase/leer-todo.js`, que usa también el ranking). Hoy hay 783 cargos: sin este cambio, la próxima tanda de cuotas habría dejado totales incorrectos.
 - En "Más deuda" y "Menos deuda", quienes deben lo mismo se ordenan alfabéticamente (antes, cuáles aparecían dependía del orden en que los devolvía la base). Los importes no cambian.
+
+## 2026-12-09 — Avisos en el menú de las familias
+
+- El menú de Mi Cuenta muestra cuántos mensajes hay sin leer y cuántas encuestas sin responder, y un punto en Social cuando hoy hay un cumpleaños de la propia rama o una fecha importante. En el celular, las tres rayitas muestran un punto si hay algo.
+- Mensajes y Social se apagan al entrar a la sección (el botón "Marcar como leído" sigue igual); lo visto se recuerda en cada dispositivo. Encuestas se apaga al responder.
+- Al volver a la app después de un rato en segundo plano, los datos se actualizan solos.
+- Social toma el día de Argentina: antes, desde las 21 h ya mostraba los cumpleaños del día siguiente.
+
+## 2026-12-09 — Notificaciones en el teléfono (Web Push)
+
+- Las familias pueden activarlas desde Principal o Perfil y llegan con la app cerrada: mensajes y encuestas nuevas (solo el título), cumpleaños de la rama (nombre e inicial del apellido), saludo a quien cumple y fechas importantes.
+- Mensajes y encuestas avisan al guardar si ya están vigentes; los programados, los cumpleaños y las fechas salen con una tarea diaria de Vercel (`vercel.json`, 12:00 UTC = 9:00 de Argentina; en el plan gratuito puede correr hasta las 9:59). Nada se avisa dos veces.
+- Al cerrar sesión el dispositivo deja de recibir. El Service Worker (`public/sw.js`) solo maneja notificaciones: no guarda nada en caché.
+- Requiere la migración `043_notificaciones.sql`, las variables `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` y `CRON_SECRET`, y suma la librería `web-push`. Sin las variables, la función queda oculta.
