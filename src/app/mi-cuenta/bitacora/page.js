@@ -1,4 +1,4 @@
-import { sesionBitacora, tarjetasVisibles, idsFavoritos, miPuntaje } from "@/lib/bitacora/familia";
+import { clienteDeLaVisita, sesionBitacora, tarjetasVisibles, miPuntaje } from "@/lib/bitacora/familia";
 import { resumenPuntaje } from "@/lib/bitacora/puntaje";
 import TituloSeccion from "../titulo-seccion";
 import Inicio from "./inicio";
@@ -6,12 +6,15 @@ import Inicio from "./inicio";
 export const metadata = { title: "Bitácora de SanMa" };
 
 export default async function BitacoraPage() {
-  const { supabase, miembro } = await sesionBitacora();
-  const [tarjetas, favoritos, puntaje] = await Promise.all([
+  // Las tarjetas y el puntaje no dependen de saber quién es el miembro: se
+  // piden a la vez que la sesión. La base igual solo entrega lo permitido.
+  const supabase = await clienteDeLaVisita();
+  const [{ miembro }, tarjetas, puntaje] = await Promise.all([
+    sesionBitacora(),
     tarjetasVisibles(supabase, { conTexto: true }),
-    idsFavoritos(supabase, miembro.id),
     miPuntaje(supabase),
   ]);
+  const favoritos = new Set(miembro.bitacora_favoritos.map((f) => f.tarjeta_id));
 
   return (
     <>

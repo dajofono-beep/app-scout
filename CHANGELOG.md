@@ -594,3 +594,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-09 — Regreso de Mercado Pago a la misma dirección
 
 - Al pagar o cancelar, la familia vuelve a la dirección desde donde empezó el pago (`app.azimut-scout.ar` o la anterior de Vercel), que es donde tiene la sesión. La confirmación del pago (webhook) no cambia.
+
+## 2026-12-09 — La Bitácora de las familias abre con menos pasos en el servidor
+
+- La sesión y el miembro se verifican una sola vez por visita (antes lo hacían por separado el marco y cada pantalla), y la foto y los favoritos se piden junto con el miembro. Las tarjetas y el puntaje se piden a la vez que la sesión. En el inicio pasa de tres pasos seguidos contra la base a dos. Nada cambia en lo que se ve.
