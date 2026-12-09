@@ -27,7 +27,30 @@ export async function middleware(request) {
     }
   );
 
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // Con la sesión de un miembro abierta, la pantalla de ingreso sigue de largo
+  // a Mi Cuenta. Solo al abrirla (GET): el envío del formulario no se toca.
+  // Se exige el miembro, igual que en Mi Cuenta: una sesión de Administración
+  // quedaría saltando entre las dos pantallas.
+  if (user && request.method === "GET" && request.nextUrl.pathname === "/") {
+    const { data: miembro } = await supabase
+      .from("miembros")
+      .select("id")
+      .eq("auth_user_id", user.id)
+      .maybeSingle();
+
+    if (miembro) {
+      const pedido = request.nextUrl.searchParams.get("next");
+      const destino = pedido?.startsWith("/mi-cuenta") ? pedido : "/mi-cuenta";
+      const salto = NextResponse.redirect(new URL(destino, request.url));
+      // La sesión puede haberse renovado recién: las cookies viajan con el salto.
+      response.cookies.getAll().forEach((cookie) => salto.cookies.set(cookie));
+      return salto;
+    }
+  }
 
   return response;
 }

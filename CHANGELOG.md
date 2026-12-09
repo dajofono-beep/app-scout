@@ -586,3 +586,11 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-09 — Regreso desde Mercado Pago
 
 - Al pagar con la app de Mercado Pago, el regreso se abre en una ventana sin la sesión y mostraba la pantalla de ingreso. Ahora vuelve a `/pago`, que informa el resultado (aprobado, en proceso o no completado) y pide volver a la app. Si la sesión está, pasa directo a Mi Cuenta como antes.
+
+## 2026-12-09 — Con la sesión abierta se entra directo a Mi Cuenta
+
+- Al abrir la app, quien ya ingresó va directo a su cuenta en lugar de ver el formulario otra vez. Para cambiar de miembro o dejar el teléfono sin acceso hay que tocar "Salir". La sesión de Administración no cambia.
+
+## 2026-12-09 — Regreso de Mercado Pago a la misma dirección
+
+- Al pagar o cancelar, la familia vuelve a la dirección desde donde empezó el pago (`app.azimut-scout.ar` o la anterior de Vercel), que es donde tiene la sesión. La confirmación del pago (webhook) no cambia.

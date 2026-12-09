@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { headers } from "next/headers";
+import { urlsDeRegreso } from "@/lib/mercadopago/regreso";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { subirComprobante } from "@/lib/supabase/comprobantes";
 import { notificarPagoAAdmins } from "@/lib/email/notificar-pago";
@@ -226,11 +228,7 @@ export async function crearPagoMercadoPago(formData) {
           },
         ],
         metadata: { datos_pago: datosPago },
-        back_urls: {
-          success: `${SITE_URL}/pago?estado=aprobado`,
-          pending: `${SITE_URL}/pago?estado=pendiente`,
-          failure: `${SITE_URL}/pago?estado=rechazado`,
-        },
+        back_urls: urlsDeRegreso((await headers()).get("host"), SITE_URL),
         auto_return: "approved",
         notification_url: `${SITE_URL}/api/mercadopago/webhook`,
       }),

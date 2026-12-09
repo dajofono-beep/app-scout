@@ -16,7 +16,9 @@ Guía rápida para las familias del Grupo Scout Libertador San Martín. Cada sec
 2. Elegí su **nombre** en la lista.
 3. Como contraseña, escribí el **DNI**.
 
-No hace falta crear ningún usuario nuevo — el acceso ya está armado con esos datos. Podés cambiar la contraseña más adelante desde tu Perfil (sección 8).
+No hace falta crear ningún usuario nuevo — el acceso ya está armado con esos datos. Podés cambiar la contraseña más adelante desde tu Perfil (sección 12).
+
+La sesión **queda abierta**: la próxima vez que abras la app vas directo a tu cuenta, sin escribir la contraseña. Si usás un teléfono compartido, o querés ingresar como otro de tus hijos, tocá **Salir** (sección 13).
 
 ## 3. Pantalla Principal
 
