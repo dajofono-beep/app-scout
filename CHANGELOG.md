@@ -582,3 +582,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-09 — Manuales: dirección de la app
 
 - Los dos manuales indican `app.azimut-scout.ar` en lugar de la dirección anterior de Vercel.
+
+## 2026-12-09 — Regreso desde Mercado Pago
+
+- Al pagar con la app de Mercado Pago, el regreso se abre en una ventana sin la sesión y mostraba la pantalla de ingreso. Ahora vuelve a `/pago`, que informa el resultado (aprobado, en proceso o no completado) y pide volver a la app. Si la sesión está, pasa directo a Mi Cuenta como antes.

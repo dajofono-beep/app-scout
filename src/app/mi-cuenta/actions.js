@@ -227,9 +227,9 @@ export async function crearPagoMercadoPago(formData) {
         ],
         metadata: { datos_pago: datosPago },
         back_urls: {
-          success: `${SITE_URL}/mi-cuenta`,
-          pending: `${SITE_URL}/mi-cuenta`,
-          failure: `${SITE_URL}/mi-cuenta`,
+          success: `${SITE_URL}/pago?estado=aprobado`,
+          pending: `${SITE_URL}/pago?estado=pendiente`,
+          failure: `${SITE_URL}/pago?estado=rechazado`,
         },
         auto_return: "approved",
         notification_url: `${SITE_URL}/api/mercadopago/webhook`,

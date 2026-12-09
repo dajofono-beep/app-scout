@@ -50,6 +50,8 @@ El pago queda como **"Pendiente"** unos días (para que el administrador pueda r
 4. Tocá **"Pagar con Mercado Pago"** — te redirige al checkout de Mercado Pago para que completes el pago ahí.
 5. Una vez aprobado, volvés a Mi Cuenta y el pago ya figura **acreditado al instante**, sin esperar ni necesitar que el administrador lo revise.
 
+Si pagás con la app de Mercado Pago, al terminar puede abrirse una ventana aparte que dice **¡Pago aprobado!** Cerrala y volvé a Azimut.
+
 ## 5. Movimientos
 
 Dentro de Principal, en la pestaña **"Movimientos"**, podés ver:
