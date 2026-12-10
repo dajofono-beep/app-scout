@@ -598,3 +598,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-09 — La Bitácora de las familias abre con menos pasos en el servidor
 
 - La sesión y el miembro se verifican una sola vez por visita (antes lo hacían por separado el marco y cada pantalla), y la foto y los favoritos se piden junto con el miembro. Las tarjetas y el puntaje se piden a la vez que la sesión. En el inicio pasa de tres pasos seguidos contra la base a dos. Nada cambia en lo que se ve.
+
+## 2026-12-10 — Registro del resultado de cada aviso enviado
+
+- Por cada notificación que se envía al publicar un mensaje o una encuesta, el sistema anota en `push_enviados` (columna `resultado`) a cuántos dispositivos intentó enviar, cuántos aceptó el servicio de Google, qué errores dio y cuánto tardó. Sirve para revisar por qué una notificación no llegó. Si la columna queda vacía, el envío no llegó a terminar. Requiere ejecutar la migración 044.

@@ -45,6 +45,15 @@ const paraDestinatarios = (lista, item, aviso) =>
     .filter(({ miembro }) => reglas.esDestinatario(item, miembro))
     .map(({ suscripcion }) => ({ suscripcion, aviso }));
 
+// Deja anotado en push_enviados qué pasó con un aviso (a cuántos dispositivos,
+// cuántos aceptó el servicio de Google y qué errores dio). Si la columna
+// resultado todavía no existe, o falla, solo se informa en el log.
+async function anotarResultado(admin, clave, resultado) {
+  console.log("Aviso", clave, JSON.stringify(resultado));
+  const { error } = await admin.from("push_enviados").update({ resultado }).eq("clave", clave);
+  if (error) console.error("No se pudo anotar el resultado del aviso:", error.message);
+}
+
 // Avisa un mensaje o una encuesta recién guardados, si ya están publicados.
 // Los programados para más adelante los toma la tarea diaria. Nunca falla
 // hacia afuera: un problema al avisar no puede romper el guardado.
@@ -60,7 +69,18 @@ export async function avisarPublicacion(tipo, id) {
     const nuevas = await reclamar(admin, [aviso.clave]);
     if (!nuevas.has(aviso.clave)) return;
 
-    await enviar(admin, paraDestinatarios(await dispositivos(admin), item, aviso));
+    const inicio = Date.now();
+    const lista = await dispositivos(admin);
+    const envios = paraDestinatarios(lista, item, aviso);
+    const { enviadas, errores, vencidas } = await enviar(admin, envios);
+    await anotarResultado(admin, aviso.clave, {
+      dispositivos: lista.length,
+      destinatarios: envios.length,
+      enviadas,
+      errores,
+      vencidas,
+      ms: Date.now() - inicio,
+    });
   } catch (err) {
     console.error(`No se pudo avisar (${tipo} ${id}):`, err.message);
   }
@@ -114,5 +134,6 @@ export async function avisosDelDia() {
     }),
   ];
 
-  return { configurado: true, dispositivos: lista.length, enviadas: await enviar(admin, envios) };
+  const { enviadas, errores } = await enviar(admin, envios);
+  return { configurado: true, dispositivos: lista.length, enviadas, errores };
 }

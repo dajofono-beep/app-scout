@@ -9,7 +9,8 @@ export function pushConfigurado() {
 const TANDA = 25;
 
 // envios: [{ suscripcion: { endpoint, p256dh, auth }, aviso }]. Las
-// suscripciones que el navegador ya dio de baja se borran.
+// suscripciones que el navegador ya dio de baja se borran. Devuelve cuántas se
+// aceptaron, los errores (código o mensaje) y cuántas se dieron de baja.
 export async function enviar(admin, envios) {
   const opciones = {
     vapidDetails: {
@@ -24,6 +25,7 @@ export async function enviar(admin, envios) {
   };
   const vencidas = [];
   let enviadas = 0;
+  const errores = [];
 
   for (let i = 0; i < envios.length; i += TANDA) {
     await Promise.all(
@@ -34,7 +36,10 @@ export async function enviar(admin, envios) {
           enviadas++;
         } catch (err) {
           if (err.statusCode === 404 || err.statusCode === 410) vencidas.push(endpoint);
-          else console.error("No se pudo enviar una notificación:", err.statusCode ?? err.message);
+          else {
+            errores.push(err.statusCode ?? err.message);
+            console.error("No se pudo enviar una notificación:", err.statusCode ?? err.message);
+          }
         }
       })
     );
@@ -43,5 +48,5 @@ export async function enviar(admin, envios) {
   if (vencidas.length > 0) {
     await admin.from("push_suscripciones").delete().in("endpoint", vencidas);
   }
-  return enviadas;
+  return { enviadas, errores, vencidas: vencidas.length };
 }

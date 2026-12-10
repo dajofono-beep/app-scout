@@ -57,7 +57,7 @@ export async function probarNotificacion(endpoint) {
     .maybeSingle();
   if (!suscripcion) return { ok: false };
 
-  const enviadas = await enviar(admin, [
+  const { enviadas } = await enviar(admin, [
     {
       suscripcion,
       aviso: {
