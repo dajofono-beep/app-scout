@@ -39,6 +39,29 @@ export function esDestinatario(item, miembro) {
   }
 }
 
+// Un teléfono lo usa toda la familia: recibe el aviso si le corresponde a
+// cualquiera de los hermanos (miembros activos con la misma familia). Quien no
+// tiene familia cargada cuenta solo.
+export function esDestinatarioDeFamilia(item, hermanos) {
+  return hermanos.some((miembro) => esDestinatario(item, miembro));
+}
+
+// A quién va dirigido, para el título del aviso: el nombre de pila del
+// participante, el nombre de la rama, "tu familia", o nada si es para todos
+// (o si no se pudo averiguar el nombre).
+export function textoDestino(item, { nombreMiembro, nombreRama } = {}) {
+  switch (item.destinatario_tipo) {
+    case "miembro":
+      return nombreMiembro ?? "";
+    case "rama":
+      return nombreRama ?? "";
+    case "familia":
+      return "tu familia";
+    default:
+      return "";
+  }
+}
+
 const PUBLICACIONES = {
   mensaje: { titulo: "Nuevo mensaje", url: "/mi-cuenta?tab=mensajes", fin: "fecha_fin" },
   encuesta: { titulo: "Nueva encuesta", url: "/mi-cuenta?tab=encuestas", fin: "fecha_cierre" },
@@ -49,9 +72,14 @@ export function vigente(tipo, item, hoy) {
   return Boolean(item.activo) && item.fecha_inicio <= hoy && (!fin || fin >= hoy);
 }
 
-export function avisoPublicacion(tipo, item) {
+export function avisoPublicacion(tipo, item, destino = "") {
   const { titulo, url } = PUBLICACIONES[tipo];
-  return { titulo, cuerpo: item.titulo, url, clave: `${tipo}:${item.id}` };
+  return {
+    titulo: destino ? `${titulo} para ${destino}` : titulo,
+    cuerpo: item.titulo,
+    url,
+    clave: `${tipo}:${item.id}`,
+  };
 }
 
 const nombreCorto = (m) => `${m.nombre} ${m.apellido?.[0] ?? ""}.`;

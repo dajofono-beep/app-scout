@@ -121,8 +121,9 @@ Desde el menú, entrás a tu ficha personal:
 La app puede avisarte, aunque esté cerrada, de **mensajes y encuestas nuevas**, de los **cumpleaños de tu rama** y de las **fechas importantes** (estos dos, a la mañana). Se activan con el botón **Activar** de la pantalla Principal o desde Perfil, aceptando el permiso que pide el teléfono. En Perfil también podés mandarte una de prueba o desactivarlas.
 
 - En **iPhone o iPad** primero hay que agregar la app a la pantalla de inicio (sección 1) y activarlas desde ese ícono. Requiere iOS 16.4 o más nuevo.
-- Cada dispositivo recibe lo del miembro que tiene la sesión iniciada. Un mensaje dirigido solo a un hermano le llega a quien haya ingresado como ese hermano.
-- Al tocar **Salir**, ese dispositivo deja de recibirlas hasta que vuelvas a ingresar.
+- El teléfono lo usa toda la familia: recibe lo dirigido a **cualquiera de los hermanos** (a un hijo, a su rama, a la familia o a todos). El título del aviso dice a quién va, por ejemplo "Nuevo mensaje para Lucas", "Nuevo mensaje para Unidad Scout" o "Nueva encuesta para tu familia". Para leerlo hay que ingresar como ese hijo.
+- Los **cumpleaños de tu rama** se calculan según quien activó las notificaciones en ese teléfono o ingresó último.
+- Tocar **Salir** no corta los avisos: el teléfono sigue recibiéndolos. Para dejar de recibirlos, tocá **Desactivar** en Perfil o quitá el permiso de notificaciones en los ajustes del teléfono.
 
 ## 13. Salir
 

@@ -77,19 +77,3 @@ export async function desactivarNotificaciones() {
 export async function endpointActual() {
   return (await suscripcionActual())?.endpoint ?? null;
 }
-
-// Al cerrar sesión este dispositivo deja de recibir. El permiso queda, así que
-// al volver a ingresar se retoma solo. Nunca demora ni frena la salida.
-export async function soltarDispositivo() {
-  try {
-    await Promise.race([
-      (async () => {
-        const actual = await suscripcionActual();
-        if (actual) await borrarSuscripcion(actual.endpoint);
-      })(),
-      new Promise((listo) => setTimeout(listo, 3000)),
-    ]);
-  } catch {
-    // La sesión se cierra igual.
-  }
-}

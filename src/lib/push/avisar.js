@@ -13,16 +13,43 @@ async function leer(consulta) {
   return data;
 }
 
-// Dispositivos de miembros activos, cada uno con su miembro.
+// Dispositivos de miembros activos, cada uno con su miembro (el último que
+// ingresó o activó los avisos) y los hermanos de su familia, incluido él:
+// el teléfono lo usa toda la familia.
 async function dispositivos(admin) {
-  const filas = await leer(() =>
-    admin
-      .from("push_suscripciones")
-      .select("endpoint, p256dh, auth, miembros!inner(id, nombre, rama_id, familia_id, activo)")
-      .eq("miembros.activo", true)
-      .order("endpoint")
-  );
-  return filas.map(({ miembros, ...suscripcion }) => ({ suscripcion, miembro: miembros }));
+  const [filas, activos] = await Promise.all([
+    leer(() =>
+      admin
+        .from("push_suscripciones")
+        .select("endpoint, p256dh, auth, miembros!inner(id, nombre, rama_id, familia_id, activo)")
+        .eq("miembros.activo", true)
+        .order("endpoint")
+    ),
+    leer(() =>
+      admin.from("miembros").select("id, nombre, rama_id, familia_id").eq("activo", true).order("id")
+    ),
+  ]);
+  const porFamilia = new Map();
+  for (const m of activos) {
+    if (m.familia_id) porFamilia.set(m.familia_id, [...(porFamilia.get(m.familia_id) ?? []), m]);
+  }
+  return filas.map(({ miembros, ...suscripcion }) => ({
+    suscripcion,
+    miembro: miembros,
+    hermanos: (miembros.familia_id && porFamilia.get(miembros.familia_id)) || [miembros],
+  }));
+}
+
+// Nombre de pila del participante o nombre de la rama a quien va dirigido un
+// mensaje o una encuesta, para el título del aviso.
+async function destinoDe(admin, item) {
+  const tipo = item.destinatario_tipo;
+  if (tipo !== "miembro" && tipo !== "rama") return reglas.textoDestino(item);
+  const { data } =
+    tipo === "miembro"
+      ? await admin.from("miembros").select("nombre").eq("id", item.destinatario_id).maybeSingle()
+      : await admin.from("ramas").select("nombre").eq("id", item.destinatario_id).maybeSingle();
+  return reglas.textoDestino(item, { nombreMiembro: data?.nombre, nombreRama: data?.nombre });
 }
 
 // Anota las claves como avisadas y devuelve solo las que no lo estaban. Se
@@ -42,7 +69,7 @@ async function reclamar(admin, claves) {
 
 const paraDestinatarios = (lista, item, aviso) =>
   lista
-    .filter(({ miembro }) => reglas.esDestinatario(item, miembro))
+    .filter(({ hermanos }) => reglas.esDestinatarioDeFamilia(item, hermanos))
     .map(({ suscripcion }) => ({ suscripcion, aviso }));
 
 // Deja anotado en push_enviados qué pasó con un aviso (a cuántos dispositivos,
@@ -65,7 +92,7 @@ export async function avisarPublicacion(tipo, id) {
     const { data: item } = await admin.from(tabla).select("*").eq("id", id).maybeSingle();
     if (!item || !reglas.vigente(tipo, item, hoyArgentina())) return;
 
-    const aviso = reglas.avisoPublicacion(tipo, item);
+    const aviso = reglas.avisoPublicacion(tipo, item, await destinoDe(admin, item));
     const nuevas = await reclamar(admin, [aviso.clave]);
     if (!nuevas.has(aviso.clave)) return;
 
@@ -103,12 +130,17 @@ export async function avisosDelDia() {
     leer(() => admin.from("fechas_importantes").select("*").eq("activo", true).order("id")),
   ]);
 
-  const publicaciones = [
+  const vigentes = [
     ...mensajes.map((item) => ({ tipo: "mensaje", item })),
     ...encuestas.map((item) => ({ tipo: "encuesta", item })),
   ]
-    .filter(({ tipo, item }) => reglas.vigente(tipo, item, hoy))
-    .map(({ tipo, item }) => ({ item, aviso: reglas.avisoPublicacion(tipo, item) }));
+    .filter(({ tipo, item }) => reglas.vigente(tipo, item, hoy));
+  const publicaciones = await Promise.all(
+    vigentes.map(async ({ tipo, item }) => ({
+      item,
+      aviso: reglas.avisoPublicacion(tipo, item, await destinoDe(admin, item)),
+    }))
+  );
   const deHoy = fechasDeHoy(fechas, hoy).map(reglas.avisoFecha);
   const cumplen = cumpleanosDeHoy(miembros, hoy);
   const claveCumple = (m) => `cumple:${m.id}:${hoy.slice(0, 4)}`;

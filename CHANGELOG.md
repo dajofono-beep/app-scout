@@ -602,3 +602,10 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-10 — Registro del resultado de cada aviso enviado
 
 - Por cada notificación que se envía al publicar un mensaje o una encuesta, el sistema anota en `push_enviados` (columna `resultado`) a cuántos dispositivos intentó enviar, cuántos aceptó el servicio de Google, qué errores dio y cuánto tardó. Sirve para revisar por qué una notificación no llegó. Si la columna queda vacía, el envío no llegó a terminar. Requiere ejecutar la migración 044.
+
+## 2026-12-10 — Las notificaciones son de la familia y dicen a quién van
+
+- El teléfono que activó las notificaciones recibe los avisos de **todos los hermanos de la familia**, no solo del último que ingresó. Un mensaje o encuesta para un hijo, para su rama, para la familia o para todos llega una sola vez a cada teléfono.
+- El título del aviso dice a quién va dirigido: "Nuevo mensaje para Lucas" (nombre de pila), "para Unidad Scout" (rama), "para tu familia"; si es para todos queda "Nuevo mensaje". Lo mismo para las encuestas.
+- Al tocar **Salir** el teléfono ya **no** se da de baja: sigue recibiendo avisos. Se corta con **Desactivar** en Perfil o quitando el permiso en el teléfono. Se sigue dando de baja solo cuando el servicio de notificaciones informa que el dispositivo ya no existe.
+- Los cumpleaños siguen calculándose según el último miembro que ingresó en ese teléfono.

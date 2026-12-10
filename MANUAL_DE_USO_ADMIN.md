@@ -80,7 +80,7 @@ Genera un Excel con la deuda, lo pagado y el saldo de cada participante, una hoj
 
 Sección con todo lo que las familias reciben o consultan desde Mi Cuenta.
 
-**Notificaciones:** quienes las activaron en su teléfono reciben un aviso cuando se publica un mensaje o una encuesta (con el título, sin el contenido). Si la fecha de inicio es hoy, sale al guardar; si es más adelante, sale ese día a la mañana. Cada publicación avisa **una sola vez**: editarla después no vuelve a notificar. A la mañana (entre las 9 y las 10) salen además los cumpleaños de cada rama y las fechas importantes que empiezan. Conviene revisar el título antes de guardar, porque el aviso no se puede retirar.
+**Notificaciones:** quienes las activaron en su teléfono reciben un aviso cuando se publica un mensaje o una encuesta (con el título, sin el contenido). El título del aviso dice a quién va dirigido (el nombre de pila del participante, la rama, "tu familia"; si es para todos no dice nada). El aviso le llega al teléfono de cualquier familia que tenga un hermano entre los destinatarios. Si la fecha de inicio es hoy, sale al guardar; si es más adelante, sale ese día a la mañana. Cada publicación avisa **una sola vez**: editarla después no vuelve a notificar. A la mañana (entre las 9 y las 10) salen además los cumpleaños de cada rama y las fechas importantes que empiezan. Conviene revisar el título antes de guardar, porque el aviso no se puede retirar.
 
 ### 8.1 Mensajes
 
