@@ -20,15 +20,13 @@ export function fechasDeHoy(fechas, hoy) {
   return (fechas ?? []).filter((f) => f.fecha_inicio <= hoy && hoy <= f.fecha_fin);
 }
 
-// Claves de las novedades de Social de hoy para un miembro: los cumpleaños de
-// su rama y las fechas importantes. Una fecha de varios días conserva la misma
-// clave, así que avisa una sola vez.
-export function novedadesSocial({ miembros, fechas, ramaId, hoy }) {
+// Claves de las novedades de Social de hoy: los cumpleaños de todo el Grupo y
+// las fechas importantes. Una fecha de varios días conserva la misma clave, así
+// que avisa una sola vez.
+export function novedadesSocial({ miembros, fechas, hoy }) {
   const anio = hoy.slice(0, 4);
   return [
-    ...cumpleanosDeHoy(miembros, hoy)
-      .filter((m) => ramaId && m.rama_id === ramaId)
-      .map((m) => `cumple:${m.id}:${anio}`),
+    ...cumpleanosDeHoy(miembros, hoy).map((m) => `cumple:${m.id}:${anio}`),
     ...fechasDeHoy(fechas, hoy).map((f) => `fecha:${f.id}:${f.fecha_inicio}`),
   ];
 }

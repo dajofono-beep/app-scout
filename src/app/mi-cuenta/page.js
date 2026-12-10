@@ -312,7 +312,6 @@ export default async function MiCuentaPage({ searchParams }) {
     social: novedadesSocial({
       miembros: miembrosSocial,
       fechas: fechasImportantesTodas,
-      ramaId: miembro.rama_id,
       hoy: hoyLocal,
     }),
   };

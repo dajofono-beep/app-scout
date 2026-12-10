@@ -159,11 +159,9 @@ export async function avisosDelDia() {
     ...deHoy
       .filter((aviso) => nuevas.has(aviso.clave))
       .flatMap((aviso) => lista.map(({ suscripcion }) => ({ suscripcion, aviso }))),
-    ...lista.flatMap(({ suscripcion, miembro }) => {
-      const avisos = [reglas.avisoCumpleanos(cumplenNuevos, miembro, hoy)];
-      if (cumplenNuevos.some((c) => c.id === miembro.id)) avisos.push(reglas.avisoSaludo(miembro, hoy));
-      return avisos.filter(Boolean).map((aviso) => ({ suscripcion, aviso }));
-    }),
+    ...lista.flatMap(({ suscripcion, hermanos }) =>
+      reglas.avisosCumpleanos(cumplenNuevos, hermanos, hoy).map((aviso) => ({ suscripcion, aviso }))
+    ),
   ];
 
   const { enviadas, errores } = await enviar(admin, envios);

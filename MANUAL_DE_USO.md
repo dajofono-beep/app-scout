@@ -32,7 +32,7 @@ Tocando **"Más información"**, se despliega una barra de "Progreso de pago" (p
 
 ### Avisos en el menú
 
-El menú marca lo que tenés sin ver: un **número** en Mensajes (sin leer) y en Encuestas (sin responder), y un **punto** en Social cuando hoy hay un cumpleaños de tu rama o una fecha importante. En el celular, las tres rayitas muestran un punto cuando hay algo adentro. Los de Mensajes y Social se apagan al entrar a la sección; el de Encuestas, al responder.
+El menú marca lo que tenés sin ver: un **número** en Mensajes (sin leer) y en Encuestas (sin responder), y un **punto** en Social cuando hoy hay un cumpleaños en el Grupo o una fecha importante. En el celular, las tres rayitas muestran un punto cuando hay algo adentro. Los de Mensajes y Social se apagan al entrar a la sección; el de Encuestas, al responder.
 
 ## 4. Cargar un pago
 
@@ -77,7 +77,7 @@ Si te llega un link de una encuesta por WhatsApp y todavía no iniciaste sesión
 
 ## 8. Social
 
-Calendario con los **cumpleaños** de la rama y las **fechas importantes** del Grupo (campamentos, salidas, reuniones), cada una con su ícono según el tipo de evento. Con la lupa se puede buscar a cualquier miembro del Grupo por nombre o filtrar por rama, y ver su ficha (cumpleaños, teléfono, redes sociales y foto, si las cargó).
+Calendario con los **cumpleaños** del Grupo y las **fechas importantes** del Grupo (campamentos, salidas, reuniones), cada una con su ícono según el tipo de evento. Con la lupa se puede buscar a cualquier miembro del Grupo por nombre o filtrar por rama, y ver su ficha (cumpleaños, teléfono, redes sociales y foto, si las cargó).
 
 Tocando la foto de perfil de cualquier miembro (acá, en Perfil, o en la barra superior/lateral con tu propia foto), se agranda animada al centro de la pantalla — tocando afuera, vuelve a achicarse.
 
@@ -118,11 +118,11 @@ Desde el menú, entrás a tu ficha personal:
 
 ### Notificaciones
 
-La app puede avisarte, aunque esté cerrada, de **mensajes y encuestas nuevas**, de los **cumpleaños de tu rama** y de las **fechas importantes** (estos dos, a la mañana). Se activan con el botón **Activar** de la pantalla Principal o desde Perfil, aceptando el permiso que pide el teléfono. En Perfil también podés mandarte una de prueba o desactivarlas.
+La app puede avisarte, aunque esté cerrada, de **mensajes y encuestas nuevas**, de los **cumpleaños del Grupo** y de las **fechas importantes** (estos dos, a la mañana). Se activan con el botón **Activar** de la pantalla Principal o desde Perfil, aceptando el permiso que pide el teléfono. En Perfil también podés mandarte una de prueba o desactivarlas.
 
 - En **iPhone o iPad** primero hay que agregar la app a la pantalla de inicio (sección 1) y activarlas desde ese ícono. Requiere iOS 16.4 o más nuevo.
 - El teléfono lo usa toda la familia: recibe lo dirigido a **cualquiera de los hermanos** (a un hijo, a su rama, a la familia o a todos). El título del aviso dice a quién va, por ejemplo "Nuevo mensaje para Lucas", "Nuevo mensaje para Unidad Scout" o "Nueva encuesta para tu familia". Para leerlo hay que ingresar como ese hijo.
-- Los **cumpleaños de tu rama** se calculan según quien activó las notificaciones en ese teléfono o ingresó último.
+- Los días en que cumple años alguien del Grupo, de cualquier rama, llega un solo aviso: **"Cumpleaños en el grupo"**, sin nombres. El detalle se ve en Social. Si cumple años un hijo de la familia, llega en cambio el saludo "¡Feliz cumpleaños, …!".
 - Tocar **Salir** no corta los avisos: el teléfono sigue recibiéndolos. Para dejar de recibirlos, tocá **Desactivar** en Perfil o quitá el permiso de notificaciones en los ajustes del teléfono.
 
 ## 13. Salir

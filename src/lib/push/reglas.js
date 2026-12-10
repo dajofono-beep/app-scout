@@ -82,27 +82,23 @@ export function avisoPublicacion(tipo, item, destino = "") {
   };
 }
 
-const nombreCorto = (m) => `${m.nombre} ${m.apellido?.[0] ?? ""}.`;
-
-function enumerar(nombres) {
-  if (nombres.length < 2) return nombres[0] ?? "";
-  return `${nombres.slice(0, -1).join(", ")} y ${nombres.at(-1)}`;
-}
-
-// Aviso de cumpleaños para un miembro: quienes cumplen en su rama, sin
-// contarlo. Devuelve null si no hay a quién saludar.
-export function avisoCumpleanos(cumplen, miembro, hoy) {
-  const otros = cumplen.filter(
-    (c) => c.id !== miembro.id && miembro.rama_id && c.rama_id === miembro.rama_id
-  );
-  if (otros.length === 0) return null;
-  const verbo = otros.length === 1 ? "cumple" : "cumplen";
-  return {
-    titulo: "Cumpleaños en tu rama",
-    cuerpo: `Hoy ${verbo} años ${enumerar(otros.map(nombreCorto))}`,
-    url: "/mi-cuenta?tab=social",
-    clave: `cumpleanos:${hoy}`,
-  };
+// Cumpleaños de hoy para un teléfono, que usa toda la familia (hermanos):
+// - si cumple años alguno de los hermanos, el saludo a cada uno;
+// - si no, un aviso general (sin nombres) cuando cumple alguien del Grupo, de
+//   cualquier rama. El detalle se ve en Social.
+// Es un solo aviso por familia: el saludo reemplaza al general.
+export function avisosCumpleanos(cumplen, hermanos, hoy) {
+  const propios = cumplen.filter((c) => hermanos.some((h) => h.id === c.id));
+  if (propios.length > 0) return propios.map((c) => avisoSaludo(c, hoy));
+  if (cumplen.length === 0) return [];
+  return [
+    {
+      titulo: "Cumpleaños en el grupo",
+      cuerpo: "Mirá en Social quién cumple años hoy.",
+      url: "/mi-cuenta?tab=social",
+      clave: `cumpleanos:${hoy}`,
+    },
+  ];
 }
 
 export function avisoSaludo(miembro, hoy) {
@@ -110,7 +106,7 @@ export function avisoSaludo(miembro, hoy) {
     titulo: `¡Feliz cumpleaños, ${miembro.nombre}!`,
     cuerpo: "El Grupo Scout Libertador San Martín te desea un muy buen día.",
     url: "/mi-cuenta?tab=social",
-    clave: `saludo:${hoy}`,
+    clave: `saludo:${hoy}:${miembro.id}`,
   };
 }
 

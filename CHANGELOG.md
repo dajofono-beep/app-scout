@@ -609,3 +609,9 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - El título del aviso dice a quién va dirigido: "Nuevo mensaje para Lucas" (nombre de pila), "para Unidad Scout" (rama), "para tu familia"; si es para todos queda "Nuevo mensaje". Lo mismo para las encuestas.
 - Al tocar **Salir** el teléfono ya **no** se da de baja: sigue recibiendo avisos. Se corta con **Desactivar** en Perfil o quitando el permiso en el teléfono. Se sigue dando de baja solo cuando el servicio de notificaciones informa que el dispositivo ya no existe.
 - Los cumpleaños siguen calculándose según el último miembro que ingresó en ese teléfono.
+
+## 2026-12-10 — Cumpleaños: un solo aviso para todo el Grupo
+
+- Los días en que cumple años alguien del Grupo (de cualquier rama), cada familia recibe **un solo aviso**: "Cumpleaños en el grupo", sin nombres; el detalle se ve en Social. Antes solo avisaba por la rama y con los nombres.
+- Si cumple años un hijo de la familia, recibe en cambio el saludo "¡Feliz cumpleaños, …!" (uno por cada hermano que cumple).
+- El punto del menú de Social aparece ahora por cualquier cumpleaños del Grupo, no solo de la propia rama.
