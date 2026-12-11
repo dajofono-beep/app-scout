@@ -1,3 +1,4 @@
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -43,7 +44,7 @@ export default async function EncuestaDetallePage({ params }) {
       .select("fecha_cierre, activo")
       .eq("id", id)
       .maybeSingle();
-    const hoy = new Date().toISOString().slice(0, 10);
+    const hoy = hoyArgentina();
     if (cerrada?.activo && cerrada.fecha_cierre && cerrada.fecha_cierre < hoy) {
       return (
         <div className="max-w-lg mx-auto space-y-4 px-4 py-8">
@@ -135,7 +136,7 @@ export default async function EncuestaDetallePage({ params }) {
             tipoRespuesta={encuesta.tipo_respuesta}
             opciones={encuesta.opciones ?? []}
             respuestaActual={respuestaPropia?.respuesta ?? ""}
-            cerrada={Boolean(encuesta.fecha_cierre && encuesta.fecha_cierre < new Date().toISOString().slice(0, 10))}
+            cerrada={Boolean(encuesta.fecha_cierre && encuesta.fecha_cierre < hoyArgentina())}
           />
         </div>
       </section>

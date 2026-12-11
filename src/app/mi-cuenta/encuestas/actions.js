@@ -1,5 +1,6 @@
 "use server";
 
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
@@ -41,7 +42,7 @@ export async function responderEncuesta(formData) {
   if (!encuesta) {
     return { ok: false, error: "Esta encuesta ya no está disponible." };
   }
-  if (encuesta.fecha_cierre && encuesta.fecha_cierre < new Date().toISOString().slice(0, 10)) {
+  if (encuesta.fecha_cierre && encuesta.fecha_cierre < hoyArgentina()) {
     return { ok: false, error: "Esta encuesta ya cerró." };
   }
   if (

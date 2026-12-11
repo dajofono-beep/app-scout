@@ -1,3 +1,4 @@
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import { Suspense } from "react";
 import { EsqueletoTabla } from "../esqueleto";
 import Link from "next/link";
@@ -12,7 +13,7 @@ import CancelarCargosForm from "./cancelar-cargos-form";
 import { formatoMoneda } from "./utils";
 import { iniciales, colorPara } from "../miembros/avatar";
 
-const hoy = () => new Date().toISOString().slice(0, 10);
+const hoy = () => hoyArgentina();
 
 async function Contenido({ searchParams }) {
   const params = await searchParams;

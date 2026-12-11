@@ -1,9 +1,10 @@
 "use client";
 
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import { useRef, useState } from "react";
 import { crearPago, crearPagoMercadoPago } from "./actions";
 
-const hoy = () => new Date().toISOString().slice(0, 10);
+const hoy = () => hoyArgentina();
 
 // Deja solo dígitos y, como mucho, una coma decimal con hasta 2 dígitos
 // (formato es-AR: coma para decimales, sin separador de miles acá).

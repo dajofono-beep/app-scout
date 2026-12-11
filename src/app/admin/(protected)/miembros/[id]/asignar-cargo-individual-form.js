@@ -1,10 +1,11 @@
 "use client";
 
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import { useState } from "react";
 import { crearCargoIndividual } from "../../cargos/actions";
 import { etiquetaProducto } from "../../cargos/utils";
 
-const hoy = () => new Date().toISOString().slice(0, 10);
+const hoy = () => hoyArgentina();
 
 export default function AsignarCargoIndividualForm({ miembroId, productos }) {
   const [error, setError] = useState(null);

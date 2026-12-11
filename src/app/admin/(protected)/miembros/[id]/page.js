@@ -1,3 +1,4 @@
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -88,7 +89,7 @@ export default async function FichaMiembroPage({ params }) {
     pagosAcreditados,
     productos: productosVencimiento ?? [],
     nombrePorId: { [miembro.id]: `${miembro.apellido}, ${miembro.nombre}` },
-    hoyIso: new Date().toISOString().slice(0, 10),
+    hoyIso: hoyArgentina(),
   });
 
   const panelDatos = (

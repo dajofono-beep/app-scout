@@ -1,10 +1,11 @@
 "use client";
 
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import { useState } from "react";
 import { crearCargoPorFamilia, crearCargoPorRama, crearCargoIndividual } from "./actions";
 import { etiquetaProducto } from "./utils";
 
-const hoy = () => new Date().toISOString().slice(0, 10);
+const hoy = () => hoyArgentina();
 
 export default function AsignarCargoForm({ familias, ramas, miembros, productos }) {
   const [tipo, setTipo] = useState(familias.length > 0 ? "familia" : "rama");

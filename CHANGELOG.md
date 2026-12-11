@@ -615,3 +615,8 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Los días en que cumple años alguien del Grupo (de cualquier rama), cada familia recibe **un solo aviso**: "Cumpleaños en el grupo", sin nombres; el detalle se ve en Social. Antes solo avisaba por la rama y con los nombres.
 - Si cumple años un hijo de la familia, recibe en cambio el saludo "¡Feliz cumpleaños, …!" (uno por cada hermano que cumple).
 - El punto del menú de Social aparece ahora por cualquier cumpleaños del Grupo, no solo de la propia rama.
+
+## 2026-12-10 — Las fechas de "hoy" usan el día de Argentina
+
+- Los formularios de Administración (mensajes, encuestas, fechas importantes, cargos) y el de pagos de las familias proponían como "hoy" la fecha en hora UTC, que desde las 21:00 de Argentina ya es la del día siguiente. Un mensaje creado de noche quedaba con inicio "mañana" y su notificación se demoraba hasta la mañana siguiente. Ahora todos proponen el día de Argentina.
+- Lo mismo en: el cierre de encuestas, los vencimientos del panel y de Mi Cuenta, el cambio de mes del gráfico de cobranza, la fecha del archivo de saldos exportado, la fecha de la exportación de encuestas y el respaldo de la fecha de pago de Mercado Pago.

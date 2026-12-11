@@ -1,10 +1,11 @@
 "use client";
 
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { eliminarFechaImportante } from "./actions";
 
-const hoy = () => new Date().toISOString().slice(0, 10);
+const hoy = () => hoyArgentina();
 
 export default function FechaImportanteForm({ fechaImportante, accion, textoBoton }) {
   const router = useRouter();

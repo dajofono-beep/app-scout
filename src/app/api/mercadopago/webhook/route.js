@@ -1,3 +1,4 @@
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { notificarPagoAAdmins } from "@/lib/email/notificar-pago";
@@ -100,10 +101,8 @@ export async function POST(request) {
     .limit(1);
   if (yaCreado && yaCreado.length > 0) return new Response("ok", { status: 200 });
 
-  const fecha_pago = (pago.date_approved ?? pago.date_created ?? new Date().toISOString()).slice(
-    0,
-    10
-  );
+  // El respaldo usa el día de Argentina, no el de UTC.
+  const fecha_pago = (pago.date_approved ?? pago.date_created ?? hoyArgentina()).slice(0, 10);
 
   const { error } = await admin.from("pagos").insert(
     datosPago.partes.map((p) => ({

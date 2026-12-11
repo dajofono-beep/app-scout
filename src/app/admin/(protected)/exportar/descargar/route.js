@@ -1,3 +1,4 @@
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import ExcelJS from "exceljs";
 import { createClient } from "@/lib/supabase/server";
 
@@ -122,7 +123,7 @@ export async function POST(request) {
   }
 
   const buffer = await workbook.xlsx.writeBuffer();
-  const fechaHoy = new Date().toISOString().slice(0, 10);
+  const fechaHoy = hoyArgentina();
 
   return new Response(buffer, {
     headers: {

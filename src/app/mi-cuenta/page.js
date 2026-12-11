@@ -242,7 +242,7 @@ export default async function MiCuentaPage({ searchParams }) {
     pagosAcreditados,
     productos: productosVencimiento ?? [],
     nombrePorId,
-    hoyIso: hoy.toISOString().slice(0, 10),
+    hoyIso: hoyLocal,
   });
 
   const panelMovimientos = (
@@ -250,7 +250,7 @@ export default async function MiCuentaPage({ searchParams }) {
       cargos={cargos ?? []}
       pagosConComprobante={pagosConComprobante}
       familiares={familiares ?? []}
-      hoyIso={hoy.toISOString().slice(0, 10)}
+      hoyIso={hoyLocal}
     />
   );
 

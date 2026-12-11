@@ -1,3 +1,4 @@
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import { Suspense } from "react";
 import { EsqueletoResumen } from "./esqueleto";
 import Link from "next/link";
@@ -186,7 +187,8 @@ async function Contenido({ searchParams }) {
   // acreditación por mes, según la fecha del pago. Se traen 10 —
   // el máximo que ofrece el desplegable de la tarjeta — y el
   // componente cliente recorta a los últimos 3/6/10 según lo elegido.
-  const hoy = new Date();
+  // Al mediodía del día de Argentina: el mes no cambia antes de tiempo por el huso del servidor.
+  const hoy = new Date(`${hoyArgentina()}T12:00:00`);
   const cobranzaMensual = Array.from({ length: 10 }, (_, i) => {
     const fecha = new Date(hoy.getFullYear(), hoy.getMonth() - (9 - i), 1);
     const anio = fecha.getFullYear();
@@ -217,14 +219,14 @@ async function Contenido({ searchParams }) {
     pagosAcreditados: pagosAcreditadosFiltrados,
     productos: productosVencimiento ?? [],
     nombrePorId: nombrePorIdSimple,
-    hoyIso: new Date().toISOString().slice(0, 10),
+    hoyIso: hoyArgentina(),
   });
 
   const familiasEnRiesgo = new Set(
     vencimientosFiltrados.map((v) => familiaIdPorMiembro[v.miembroId] ?? v.miembroId)
   ).size;
 
-  const hoyIso = hoy.toISOString().slice(0, 10);
+  const hoyIso = hoyArgentina(hoy);
   const proximosVencimientos = calcularProximosVencimientos({
     miembroIds: idsFiltrados,
     cargos: cargosFiltrados,

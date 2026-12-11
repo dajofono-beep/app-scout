@@ -1,11 +1,12 @@
 "use client";
 
+import { hoyArgentina } from "@/lib/avisos/hoy";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { eliminarMensaje } from "./actions";
 import { MAX_ADJUNTOS, MAX_BYTES_TOTAL, formatoPeso } from "@/lib/mensaje-adjuntos-limites";
 
-const hoy = () => new Date().toISOString().slice(0, 10);
+const hoy = () => hoyArgentina();
 
 const esPdf = (f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf");
 

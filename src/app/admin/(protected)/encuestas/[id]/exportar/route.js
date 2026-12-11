@@ -84,7 +84,7 @@ export async function POST(request, { params }) {
   doc
     .fontSize(10)
     .fillColor("#64748b")
-    .text(`Resultados exportados el ${new Date().toLocaleDateString("es-AR")}`, margin, y);
+    .text(`Resultados exportados el ${new Date().toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires" })}`, margin, y);
   y = doc.y + 4;
   doc
     .fontSize(11)
