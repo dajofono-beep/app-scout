@@ -620,3 +620,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 
 - Los formularios de Administración (mensajes, encuestas, fechas importantes, cargos) y el de pagos de las familias proponían como "hoy" la fecha en hora UTC, que desde las 21:00 de Argentina ya es la del día siguiente. Un mensaje creado de noche quedaba con inicio "mañana" y su notificación se demoraba hasta la mañana siguiente. Ahora todos proponen el día de Argentina.
 - Lo mismo en: el cierre de encuestas, los vencimientos del panel y de Mi Cuenta, el cambio de mes del gráfico de cobranza, la fecha del archivo de saldos exportado, la fecha de la exportación de encuestas y el respaldo de la fecha de pago de Mercado Pago.
+
+## 2026-12-11 — La tarea diaria también registra el resultado de sus avisos
+
+- Cada aviso que envía la tarea diaria (mensajes y encuestas programados, fechas importantes, cumpleaños) deja anotado en `push_enviados.resultado` a cuántos dispositivos fue, cuántos aceptó el servicio de Google, los errores y el origen ("tarea diaria"). Antes solo lo registraban los avisos inmediatos.

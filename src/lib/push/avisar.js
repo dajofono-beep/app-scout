@@ -73,11 +73,12 @@ const paraDestinatarios = (lista, item, aviso) =>
     .map(({ suscripcion }) => ({ suscripcion, aviso }));
 
 // Deja anotado en push_enviados qué pasó con un aviso (a cuántos dispositivos,
-// cuántos aceptó el servicio de Google y qué errores dio). Si la columna
-// resultado todavía no existe, o falla, solo se informa en el log.
+// cuántos aceptó el servicio de Google y qué errores dio). Si la fila ya existe
+// (la clave se anota antes de enviar) solo se completa el resultado. Si la
+// columna resultado todavía no existe, o falla, solo se informa en el log.
 async function anotarResultado(admin, clave, resultado) {
   console.log("Aviso", clave, JSON.stringify(resultado));
-  const { error } = await admin.from("push_enviados").update({ resultado }).eq("clave", clave);
+  const { error } = await admin.from("push_enviados").upsert({ clave, resultado }, { onConflict: "clave" });
   if (error) console.error("No se pudo anotar el resultado del aviso:", error.message);
 }
 
@@ -164,6 +165,27 @@ export async function avisosDelDia() {
     ),
   ];
 
-  const { enviadas, errores } = await enviar(admin, envios);
+  // Se envía aviso por aviso para anotar el resultado de cada uno.
+  const porAviso = new Map();
+  for (const envio of envios) {
+    porAviso.set(envio.aviso.clave, [...(porAviso.get(envio.aviso.clave) ?? []), envio]);
+  }
+  let enviadas = 0;
+  const errores = [];
+  for (const [clave, grupo] of porAviso) {
+    const inicio = Date.now();
+    const r = await enviar(admin, grupo);
+    enviadas += r.enviadas;
+    errores.push(...r.errores);
+    await anotarResultado(admin, clave, {
+      origen: "tarea diaria",
+      dispositivos: lista.length,
+      destinatarios: grupo.length,
+      enviadas: r.enviadas,
+      errores: r.errores,
+      vencidas: r.vencidas,
+      ms: Date.now() - inicio,
+    });
+  }
   return { configurado: true, dispositivos: lista.length, enviadas, errores };
 }
