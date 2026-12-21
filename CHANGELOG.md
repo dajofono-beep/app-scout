@@ -624,3 +624,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-11 — La tarea diaria también registra el resultado de sus avisos
 
 - Cada aviso que envía la tarea diaria (mensajes y encuestas programados, fechas importantes, cumpleaños) deja anotado en `push_enviados.resultado` a cuántos dispositivos fue, cuántos aceptó el servicio de Google, los errores y el origen ("tarea diaria"). Antes solo lo registraban los avisos inmediatos.
+
+## 2026-12-21 — Exportar los pagos a Excel
+
+- En Pagos (Administración) hay un botón nuevo, **Exportar a Excel**, que descarga los pagos del listado (Miembro, Importe, Fecha, Medio y Estado) respetando los filtros aplicados. Trae todos los resultados, no solo la página visible. Solo lo pueden usar los administradores.

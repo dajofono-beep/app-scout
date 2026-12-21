@@ -55,6 +55,7 @@ Listado de todos los pagos registrados (Efectivo, Transferencia y Mercado Pago).
 - Los pagos en Efectivo o Transferencia quedan **Pendientes** unos días y se acreditan solos; se puede **confirmar manualmente** uno por uno o seleccionar varios pendientes con el check y confirmarlos juntos.
 - Los pagos de Mercado Pago se acreditan solos apenas se aprueban, sin necesitar revisión.
 - Entrando a un pago (**Ver**) se ve el detalle completo y el comprobante adjunto, si tiene.
+- **Exportar a Excel** (arriba a la derecha): descarga un archivo con los pagos del listado — Miembro, Importe, Fecha, Medio y Estado — respetando los filtros que estén aplicados. Trae **todos** los resultados, no solo la página que se está viendo.
 
 ## 5. Cargos
 
