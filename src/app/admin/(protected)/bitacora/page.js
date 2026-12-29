@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { EsqueletoBitacora } from "../esqueleto";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { exigirAdmin } from "@/lib/supabase/require-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CATEGORIAS } from "@/lib/bitacora/categorias";
 import { BUCKET_PORTADAS, PUNTOS_POR_TARJETA, estadoDesafio } from "@/lib/bitacora/reglas";
@@ -15,7 +15,7 @@ const AVISOS = {
 
 async function Contenido({ searchParams }) {
   const { aviso } = await searchParams;
-  const supabase = await createClient();
+  const { supabase } = await exigirAdmin();
 
   const { data, error } = await supabase
     .from("bitacora_tarjetas")

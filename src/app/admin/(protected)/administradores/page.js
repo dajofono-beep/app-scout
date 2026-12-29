@@ -1,14 +1,11 @@
 import { Suspense } from "react";
 import { EsqueletoLista } from "../esqueleto";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { exigirAdmin } from "@/lib/supabase/require-admin";
 
 async function Contenido() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { user } = await exigirAdmin();
 
   // `administradores` solo tiene auth_user_id + nombre — el email vive
   // en auth.users, así que hace falta el cliente admin para leer todas

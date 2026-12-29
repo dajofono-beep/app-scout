@@ -646,3 +646,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Al importar o dar de alta a un miembro que está en un año cerrado, se lo reconoce por el DNI y conserva contraseña, perfil, Bitácora y notificaciones.
 - El aviso de Mercado Pago no vuelve a registrar un pago ya archivado.
 - Para ensayar: `npm run dev:prueba` levanta la app contra un proyecto de Supabase aparte (`.env.prueba`).
+
+## 2026-12-29 — Seguridad en Administración
+
+- Las páginas del panel que muestran datos sensibles verifican por sí mismas que quien las pide sea administrador, además del control general.

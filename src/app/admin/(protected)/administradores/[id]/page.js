@@ -1,16 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { exigirAdmin } from "@/lib/supabase/require-admin";
 import { eliminarAdministrador } from "../actions";
 import EditarAdministradorForm from "../editar-administrador-form";
 
 export default async function FichaAdministradorPage({ params }) {
   const { id } = await params;
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await exigirAdmin();
 
   const admin = createAdminClient();
   const { data: administrador } = await admin

@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 // Chequeo explícito de rol de administrador para usar al principio de
@@ -23,4 +24,16 @@ export async function requireAdmin() {
   if (!admin) throw new Error("No tenés permisos de administrador");
 
   return { supabase, user };
+}
+
+// Lo mismo, para páginas: manda al ingreso. El control del layout de
+// Administración no se repite al navegar dentro del panel, así que toda página
+// que lea con la clave de servicio o muestre datos de otros tiene que llamar a
+// esta función.
+export async function exigirAdmin() {
+  try {
+    return await requireAdmin();
+  } catch {
+    redirect("/admin/login");
+  }
 }

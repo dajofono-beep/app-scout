@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { exigirAdmin } from "@/lib/supabase/require-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { BUCKET_PORTADAS, ES_ID } from "@/lib/bitacora/reglas";
 import { desdeBase } from "@/lib/bitacora/desafio";
@@ -10,7 +10,7 @@ export default async function EditarTarjetaPage({ params, searchParams }) {
   const { id } = await params;
   const { error: avisoError } = await searchParams;
   if (!ES_ID.test(id)) notFound();
-  const supabase = await createClient();
+  const { supabase } = await exigirAdmin();
 
   const { data: tarjeta } = await supabase
     .from("bitacora_tarjetas")

@@ -1,7 +1,7 @@
 import { hoyArgentina } from "@/lib/avisos/hoy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { exigirAdmin } from "@/lib/supabase/require-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { urlFirmadaComprobante } from "@/lib/supabase/comprobantes";
 import { iniciales, colorParaRama } from "../avatar";
@@ -17,7 +17,7 @@ const formatoMoneda = (n) =>
 
 export default async function FichaMiembroPage({ params }) {
   const { id } = await params;
-  const supabase = await createClient();
+  const { supabase } = await exigirAdmin();
 
   const { data: miembro } = await supabase
     .from("miembros")
