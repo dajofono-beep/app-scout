@@ -21,6 +21,7 @@ export const ITEMS_ADMINISTRACION = [
   { href: "/admin/ramas", label: "Ramas" },
   { href: "/admin/medios-pago", label: "Medios de Pago" },
   { href: "/admin/administradores", label: "Administradores" },
+  { href: "/admin/cierre-anio", label: "Archivar Cierre de Año" },
 ];
 
 export const ICONO_COMUNICACION = "/panel/menu/comunicacion.webp";

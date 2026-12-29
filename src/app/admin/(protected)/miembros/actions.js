@@ -6,10 +6,49 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/supabase/require-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 
+async function crearAcceso(admin, miembroId, dni) {
+  const { data, error } = await admin.auth.admin.createUser({
+    email: `m${miembroId}@grupo.local`,
+    password: dni,
+    email_confirm: true,
+  });
+  if (error) throw new Error("No se pudo crear el usuario de acceso: " + error.message);
+
+  const { error: updateError } = await admin
+    .from("miembros")
+    .update({ auth_user_id: data.user.id })
+    .eq("id", miembroId);
+  if (updateError) throw new Error(updateError.message);
+}
+
+// Si el DNI está en el archivo de un año cerrado, vuelve con su mismo usuario
+// (conserva la contraseña), perfil, progreso de la Bitácora y notificaciones.
+async function recuperarDelArchivo(admin, datos) {
+  const { data, error } = await admin.rpc("recuperar_miembro", {
+    p_dni: datos.dni,
+    p_nombre: datos.nombre,
+    p_apellido: datos.apellido,
+    p_rama: datos.rama_id,
+    p_nacimiento: datos.fecha_nacimiento ?? null,
+    p_familia: datos.familia_id ?? null,
+    p_orden: datos.orden_familia ?? null,
+  });
+  // PGRST202: la base todavía no tiene el cierre de año instalado.
+  if (error?.code === "PGRST202") return null;
+  if (error) throw new Error("No se pudieron recuperar los datos archivados: " + error.message);
+  if (!data) return null;
+
+  if (!data.auth_user_id) await crearAcceso(admin, data.id, datos.dni);
+  return { id: data.id, recuperado: true };
+}
+
 // Crea la fila en `miembros` y su usuario de acceso (email interno +
 // DNI como contraseña inicial). Usada tanto por el alta manual como por
 // la importación desde Excel.
 async function crearMiembroConAcceso(admin, datos) {
+  const recuperado = await recuperarDelArchivo(admin, datos);
+  if (recuperado) return recuperado;
+
   const { data: miembro, error: insertError } = await admin
     .from("miembros")
     .insert(datos)
@@ -17,26 +56,12 @@ async function crearMiembroConAcceso(admin, datos) {
     .single();
   if (insertError) throw new Error(insertError.message);
 
-  const email = `m${miembro.id}@grupo.local`;
-  const { data: userData, error: userError } =
-    await admin.auth.admin.createUser({
-      email,
-      password: datos.dni,
-      email_confirm: true,
-    });
-
-  if (userError) {
+  try {
+    await crearAcceso(admin, miembro.id, datos.dni);
+  } catch (err) {
     await admin.from("miembros").delete().eq("id", miembro.id);
-    throw new Error(
-      "No se pudo crear el usuario de acceso: " + userError.message
-    );
+    throw err;
   }
-
-  const { error: updateError } = await admin
-    .from("miembros")
-    .update({ auth_user_id: userData.user.id })
-    .eq("id", miembro.id);
-  if (updateError) throw new Error(updateError.message);
 
   return miembro;
 }
@@ -284,6 +309,7 @@ export async function importarMiembros(formData) {
   let creados = 0;
   let duplicados = 0;
   let familiasCreadas = 0;
+  let recuperados = 0;
   const errores = [];
 
   for (let numeroFila = 2; numeroFila <= hoja.rowCount; numeroFila++) {
@@ -368,7 +394,7 @@ export async function importarMiembros(formData) {
         familia_id = familiaNuevaId = data.id;
       }
 
-      await crearMiembroConAcceso(admin, {
+      const alta = await crearMiembroConAcceso(admin, {
         nombre: nombreParseado.nombre,
         apellido: nombreParseado.apellido,
         dni,
@@ -379,6 +405,7 @@ export async function importarMiembros(formData) {
       });
       dnisEnEsteArchivo.add(dni);
       creados++;
+      if (alta.recuperado) recuperados++;
       if (familiaNuevaId) {
         familiasPorNombre.set(clave, familiaNuevaId);
         familiasCreadas++;
@@ -393,5 +420,5 @@ export async function importarMiembros(formData) {
   revalidatePath("/admin/miembros");
   revalidatePath("/admin/familias");
 
-  return { creados, duplicados, familiasCreadas, errores };
+  return { creados, duplicados, familiasCreadas, recuperados, errores };
 }

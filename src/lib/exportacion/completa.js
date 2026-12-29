@@ -199,5 +199,6 @@ export async function armarExportacion(db) {
   return {
     buffer: await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }),
     nombre: `Azimut - respaldo ${hoy}.zip`,
+    faltantes: faltantes.size,
   };
 }

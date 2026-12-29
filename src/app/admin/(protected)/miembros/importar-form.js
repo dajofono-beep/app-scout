@@ -42,7 +42,7 @@ export default function ImportarMiembrosForm() {
         columnas opcionales Familia y Orden de hermano también arma los grupos
         de hermanos. Los DNI
         que ya existen se saltean. También sirve el Excel del respaldo completo
-        (Exportar).
+        (Archivar Cierre de Año).
       </p>
       <form
         ref={formRef}
@@ -72,6 +72,12 @@ export default function ImportarMiembrosForm() {
           <p className="text-green-700">
             {resultado.creados} miembro(s) creado(s).
           </p>
+          {resultado.recuperados > 0 && (
+            <p className="text-green-700">
+              {resultado.recuperados} ya estaban en un año anterior: conservan
+              contraseña, perfil y Bitácora.
+            </p>
+          )}
           {resultado.familiasCreadas > 0 && (
             <p className="text-green-700">
               {resultado.familiasCreadas} familia(s) creada(s).

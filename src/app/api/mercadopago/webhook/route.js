@@ -101,6 +101,15 @@ export async function POST(request) {
     .limit(1);
   if (yaCreado && yaCreado.length > 0) return new Response("ok", { status: 200 });
 
+  // Tampoco si ya quedó archivado en el cierre de un año.
+  const { data: archivado } = await admin
+    .from("cierres_filas")
+    .select("miembro_id")
+    .eq("tabla", "pagos")
+    .eq("datos->>mp_payment_id", String(pago.id))
+    .limit(1);
+  if (archivado?.length) return new Response("ok", { status: 200 });
+
   // El respaldo usa el día de Argentina, no el de UTC.
   const fecha_pago = (pago.date_approved ?? pago.date_created ?? hoyArgentina()).slice(0, 10);
 
@@ -126,6 +135,10 @@ export async function POST(request) {
     if (error.code !== "23505") {
       console.error("webhook mercadopago:", error.message);
     }
+    // 23503: el miembro no está (p.ej. se cerró el año con el pago en curso).
+    // Con un error, Mercado Pago reintenta y el pago entra cuando se lo vuelva
+    // a dar de alta.
+    if (error.code === "23503") return new Response("miembro no encontrado", { status: 500 });
     return new Response("ok", { status: 200 });
   }
 

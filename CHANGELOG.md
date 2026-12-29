@@ -639,3 +639,10 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 
 - En Exportar (Administración) hay una opción nueva, **Respaldo completo**: un ZIP con un Excel de miembros, familias, conceptos, cargos, pagos y saldos, más los comprobantes de pago. Solo lee datos. La hoja Miembros (con DNI) se puede editar y volver a importar en la sección Miembros.
 - La importación de miembros ahora lee las columnas opcionales **Familia** y **Orden de hermano** y crea las familias que no existan. Es la primera parte del cierre de año.
+
+## 2026-12-29 — Cierre de año
+
+- Nueva sección **Archivar Cierre de Año** (menú Administración), que reúne el respaldo completo (antes en Exportar) y el cierre de año: guarda un respaldo y archiva los datos del año en una sola operación, con confirmación escrita. Se puede deshacer mientras no se hayan cargado datos nuevos. Requiere la migración `045_cierre_anio.sql`.
+- Al importar o dar de alta a un miembro que está en un año cerrado, se lo reconoce por el DNI y conserva contraseña, perfil, Bitácora y notificaciones.
+- El aviso de Mercado Pago no vuelve a registrar un pago ya archivado.
+- Para ensayar: `npm run dev:prueba` levanta la app contra un proyecto de Supabase aparte (`.env.prueba`).

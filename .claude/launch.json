@@ -6,6 +6,12 @@
       "runtimeExecutable": "C:\\App Scout\\scripts\\dev.cmd",
       "runtimeArgs": [],
       "port": 3000
+    },
+    {
+      "name": "dev-prueba",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["scripts/dev-prueba.mjs"],
+      "port": 3001
     }
   ]
 }

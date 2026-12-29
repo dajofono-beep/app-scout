@@ -77,9 +77,7 @@ Son los "productos" que se cobran (cuotas, campamentos, salidas, etc.).
 
 ## 7. Exportar
 
-- **Saldos por rama**: genera un Excel con la deuda, lo pagado y el saldo de cada participante, una hoja por rama (o todas juntas).
-- **Respaldo completo**: el botón **Descargar respaldo completo** baja un ZIP con un Excel (hojas Miembros, Resumen, Familias, Conceptos, Cargos, Pagos y Saldos) y una carpeta con los comprobantes de pago. Incluye miembros inactivos y cargos y pagos cancelados. No modifica ningún dato. Tiene datos personales de menores y los DNI (que son la contraseña inicial): guardalo en un lugar seguro. Conviene descargarlo cada tanto y siempre antes del cierre de año.
-  - **Volver a importar los miembros:** la hoja **Miembros** se puede editar e importar desde la sección Miembros. Borrá las filas de quienes no siguen (borrar, no solo ocultar o filtrar) y revisá la columna **Activo**, porque todo lo importado queda activo. No cambies los títulos de las columnas **Dni**, **Nombre** ("Apellido, Nombre"), **Función** y **Fecha de Nacimiento**. Para pasar a alguien de rama, escribí el nombre de la rama nueva en **Función**. Con **Familia** y **Orden de hermano** se vuelven a armar los grupos de hermanos: quienes tengan el mismo nombre de familia quedan juntos, y la familia se crea si no existe (la rama Adultos no lleva). Si quien deja el grupo es un hermano mayor, renumerá el orden de los demás, porque de eso depende el descuento. **Activo** y los datos de perfil son informativos y no se importan.
+Genera un Excel con la deuda, lo pagado y el saldo de cada participante, una hoja por rama (o todas juntas). El respaldo completo está en **Administración → Archivar Cierre de Año**.
 
 ## 8. Comunicación
 
@@ -157,6 +155,30 @@ ABM de quiénes pueden entrar al panel de administración.
 - **+ Nuevo administrador**: se elige el nombre de una lista de miembros activos del Grupo, más email y contraseña (con confirmación), y el checkbox **"Recibir notificaciones de pagos por mail"** (tildado por defecto — ver 9.4).
 - Se puede editar o quitar un administrador existente (no se puede quitar a uno mismo ni dejar el Grupo sin ningún administrador). Desde la edición también se puede destildar el checkbox de notificaciones si alguien no quiere recibirlas.
 - Quitar un administrador solo borra su acceso al panel — si hace falta borrar la cuenta por completo, se hace aparte desde Supabase.
+
+### 9.6 Archivar Cierre de Año
+
+Reúne el respaldo completo y el cierre de año.
+
+#### Respaldo completo
+
+- **Respaldo completo**: el botón **Descargar respaldo completo** baja un ZIP con un Excel (hojas Miembros, Resumen, Familias, Conceptos, Cargos, Pagos y Saldos) y una carpeta con los comprobantes de pago. Incluye miembros inactivos y cargos y pagos cancelados. No modifica ningún dato. Tiene datos personales de menores y los DNI (que son la contraseña inicial): guardalo en un lugar seguro. Conviene descargarlo cada tanto y siempre antes del cierre de año.
+  - **Volver a importar los miembros:** la hoja **Miembros** se puede editar e importar desde la sección Miembros. Borrá las filas de quienes no siguen (borrar, no solo ocultar o filtrar) y revisá la columna **Activo**, porque todo lo importado queda activo. No cambies los títulos de las columnas **Dni**, **Nombre** ("Apellido, Nombre"), **Función** y **Fecha de Nacimiento**. Para pasar a alguien de rama, escribí el nombre de la rama nueva en **Función**. Con **Familia** y **Orden de hermano** se vuelven a armar los grupos de hermanos: quienes tengan el mismo nombre de familia quedan juntos, y la familia se crea si no existe (la rama Adultos no lleva). Si quien deja el grupo es un hermano mayor, renumerá el orden de los demás, porque de eso depende el descuento. **Activo** y los datos de perfil son informativos y no se importan.
+
+#### Cierre de año
+
+Conviene hacerlo entre febrero y marzo, cuando ya vencieron todas las cuotas y antes de empezar el año siguiente.
+
+- La pantalla muestra lo que se va a archivar, las deudas y los saldos a favor, y avisa si quedan cargos sin vencer o pagos pendientes.
+- Al confirmar (escribiendo `CERRAR` y el año) guarda un respaldo ZIP y archiva miembros, familias, conceptos, cargos, pagos, perfiles, mensajes, encuestas, fechas importantes ya pasadas y el progreso de la Bitácora. No se borra nada: queda archivado. Se mantienen ramas, descuentos, administradores, medios de pago, configuración y el contenido de la Bitácora.
+- El respaldo de cada año se descarga desde la misma pantalla.
+- **Deshacer el cierre** solo se puede mientras no se haya cargado ningún miembro, familia, concepto, cargo ni pago nuevo.
+
+**Para empezar el año nuevo:**
+
+1. Cargá los **conceptos**.
+2. Importá los **miembros** (la hoja Miembros del respaldo, editada). A quien ya estaba se lo reconoce por el DNI: conserva contraseña, perfil, progreso de la Bitácora y notificaciones. Lo mismo pasa con el alta manual.
+3. Cargá los **cargos**, y las deudas o saldos a favor anteriores como **Cargo manual** (hoja Saldos del respaldo).
 
 ## 10. Salir
 
