@@ -634,3 +634,8 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - Un **cargo manual** con importe positivo ahora **vence en su fecha** y genera los avisos de próximo vencimiento y vencido (en Mi Cuenta y en Administración). Si al editarlo se le pone una fecha de vencimiento, vale esa. Está pensado para cargar deudas de años anteriores.
 - Un importe **negativo** (dinero a favor) cuenta como dinero disponible y descuenta lo más viejo, también en los avisos y en "Familias al día". Antes podía quedar un aviso de vencido con el saldo en cero.
 - No cambia ningún importe ni saldo. En el formulario de Cargos se aclara la regla.
+
+## 2026-12-28 — Respaldo completo
+
+- En Exportar (Administración) hay una opción nueva, **Respaldo completo**: un ZIP con un Excel de miembros, familias, conceptos, cargos, pagos y saldos, más los comprobantes de pago. Solo lee datos. La hoja Miembros (con DNI) se puede editar y volver a importar en la sección Miembros.
+- La importación de miembros ahora lee las columnas opcionales **Familia** y **Orden de hermano** y crea las familias que no existan. Es la primera parte del cierre de año.

@@ -237,7 +237,8 @@ export async function importarMiembros(formData) {
   const buffer = Buffer.from(await archivo.arrayBuffer());
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(buffer);
-  const hoja = workbook.worksheets[0];
+  // El Excel del respaldo completo trae varias hojas; la de miembros se llama así.
+  const hoja = workbook.getWorksheet("Miembros") ?? workbook.worksheets[0];
   if (!hoja) throw new Error("El archivo no tiene hojas");
 
   const encabezados = {};
@@ -250,6 +251,9 @@ export async function importarMiembros(formData) {
   const columnaNombre = encabezados["Nombre"];
   const columnaFuncion = encabezados["Función"];
   const columnaFecha = encabezados["Fecha de Nacimiento"];
+  // Opcionales: con ellas se arman los grupos de hermanos.
+  const columnaFamilia = encabezados["Familia"];
+  const columnaOrden = encabezados["Orden de hermano"];
 
   if (!columnaDni || !columnaNombre || !columnaFuncion) {
     throw new Error(
@@ -263,6 +267,15 @@ export async function importarMiembros(formData) {
   const ramasPorNombre = new Map(
     (ramas ?? []).map((r) => [r.nombre.toLowerCase(), r.id])
   );
+  const ramaAdultosId = ramasPorNombre.get("adultos");
+
+  const { data: familias, error: familiasError } = await admin
+    .from("familias")
+    .select("id, nombre");
+  if (familiasError) throw new Error(familiasError.message);
+  const familiasPorNombre = new Map(
+    (familias ?? []).map((f) => [f.nombre.trim().toLowerCase(), f.id])
+  );
 
   const { data: existentes } = await admin.from("miembros").select("dni");
   const dnisExistentes = new Set((existentes ?? []).map((m) => m.dni));
@@ -270,6 +283,7 @@ export async function importarMiembros(formData) {
 
   let creados = 0;
   let duplicados = 0;
+  let familiasCreadas = 0;
   const errores = [];
 
   for (let numeroFila = 2; numeroFila <= hoja.rowCount; numeroFila++) {
@@ -321,22 +335,63 @@ export async function importarMiembros(formData) {
       ? parseFechaNacimiento(celda(fila.getCell(columnaFecha).value))
       : null;
 
+    // La rama "Adultos" no participa del esquema de hermanos.
+    const participa = rama_id !== ramaAdultosId;
+    const familia =
+      participa && columnaFamilia
+        ? celda(fila.getCell(columnaFamilia).value)?.toString().trim()
+        : "";
+    const ordenRaw =
+      familia && columnaOrden
+        ? celda(fila.getCell(columnaOrden).value)?.toString().trim()
+        : "";
+    const orden_familia = ordenRaw ? Number(ordenRaw) : null;
+    if (ordenRaw && !(Number.isInteger(orden_familia) && orden_familia >= 1)) {
+      errores.push({
+        fila: numeroFila,
+        motivo: "Orden de hermano inválido (se espera un número: 1, 2, 3...)",
+      });
+      continue;
+    }
+
+    let familiaNuevaId = null;
     try {
+      const clave = familia?.toLowerCase();
+      let familia_id = clave ? familiasPorNombre.get(clave) : null;
+      if (clave && !familia_id) {
+        const { data, error } = await admin
+          .from("familias")
+          .insert({ nombre: familia })
+          .select("id")
+          .single();
+        if (error) throw new Error("No se pudo crear la familia: " + error.message);
+        familia_id = familiaNuevaId = data.id;
+      }
+
       await crearMiembroConAcceso(admin, {
         nombre: nombreParseado.nombre,
         apellido: nombreParseado.apellido,
         dni,
         rama_id,
         fecha_nacimiento,
+        familia_id,
+        orden_familia,
       });
       dnisEnEsteArchivo.add(dni);
       creados++;
+      if (familiaNuevaId) {
+        familiasPorNombre.set(clave, familiaNuevaId);
+        familiasCreadas++;
+      }
     } catch (err) {
+      // Que no quede una familia vacía si falló el alta de su primer integrante.
+      if (familiaNuevaId) await admin.from("familias").delete().eq("id", familiaNuevaId);
       errores.push({ fila: numeroFila, motivo: err.message });
     }
   }
 
   revalidatePath("/admin/miembros");
+  revalidatePath("/admin/familias");
 
-  return { creados, duplicados, errores };
+  return { creados, duplicados, familiasCreadas, errores };
 }

@@ -38,7 +38,7 @@ Listado de todos los participantes (chicos y adultos) del Grupo.
 
 - **Filtros**: nombre, DNI, rama, hermanos y estado (por defecto muestra solo **Activos**; se puede cambiar a Todos o Inactivos).
 - **Paginación**: desplegable "25 por página / 50 por página / Todos" (25 por defecto), con Anterior/Siguiente al pie.
-- **Importar desde Excel**: subiendo un .xlsx con columnas Dni, Nombre ("Apellido, Nombre"), Función y Fecha de Nacimiento. Los DNI que ya existen se saltean.
+- **Importar desde Excel**: subiendo un .xlsx con columnas Dni, Nombre ("Apellido, Nombre"), Función y Fecha de Nacimiento, y las opcionales Familia y Orden de hermano (arman los grupos de hermanos). Los DNI que ya existen se saltean.
 - **+ Nuevo miembro**: nombre, apellido, DNI (queda como contraseña inicial), rama, hermanos (opcional) y orden entre hermanos, fecha de nacimiento.
 - **Ficha de un miembro**: tres solapas —
   - **Datos Generales**: la misma información de saldo que ve la familia (deuda, pagado, alerta de próximo vencimiento), pero en blanco y en tercera persona para distinguirla a simple vista.
@@ -77,7 +77,9 @@ Son los "productos" que se cobran (cuotas, campamentos, salidas, etc.).
 
 ## 7. Exportar
 
-Genera un Excel con la deuda, lo pagado y el saldo de cada participante, una hoja por rama (o todas juntas).
+- **Saldos por rama**: genera un Excel con la deuda, lo pagado y el saldo de cada participante, una hoja por rama (o todas juntas).
+- **Respaldo completo**: el botón **Descargar respaldo completo** baja un ZIP con un Excel (hojas Miembros, Resumen, Familias, Conceptos, Cargos, Pagos y Saldos) y una carpeta con los comprobantes de pago. Incluye miembros inactivos y cargos y pagos cancelados. No modifica ningún dato. Tiene datos personales de menores y los DNI (que son la contraseña inicial): guardalo en un lugar seguro. Conviene descargarlo cada tanto y siempre antes del cierre de año.
+  - **Volver a importar los miembros:** la hoja **Miembros** se puede editar e importar desde la sección Miembros. Borrá las filas de quienes no siguen (borrar, no solo ocultar o filtrar) y revisá la columna **Activo**, porque todo lo importado queda activo. No cambies los títulos de las columnas **Dni**, **Nombre** ("Apellido, Nombre"), **Función** y **Fecha de Nacimiento**. Para pasar a alguien de rama, escribí el nombre de la rama nueva en **Función**. Con **Familia** y **Orden de hermano** se vuelven a armar los grupos de hermanos: quienes tengan el mismo nombre de familia quedan juntos, y la familia se crea si no existe (la rama Adultos no lleva). Si quien deja el grupo es un hermano mayor, renumerá el orden de los demás, porque de eso depende el descuento. **Activo** y los datos de perfil son informativos y no se importan.
 
 ## 8. Comunicación
 

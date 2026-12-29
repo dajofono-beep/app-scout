@@ -38,8 +38,11 @@ export default function ImportarMiembrosForm() {
       <h2 className="font-bold mb-1">Importar desde Excel</h2>
       <p className="text-xs text-slate-500 mb-3">
         Sube el archivo .xlsx exportado con las columnas Dni, Nombre
-        (&quot;Apellido, Nombre&quot;), Función y Fecha de Nacimiento. Los DNI
-        que ya existen se saltean.
+        (&quot;Apellido, Nombre&quot;), Función y Fecha de Nacimiento. Con las
+        columnas opcionales Familia y Orden de hermano también arma los grupos
+        de hermanos. Los DNI
+        que ya existen se saltean. También sirve el Excel del respaldo completo
+        (Exportar).
       </p>
       <form
         ref={formRef}
@@ -69,6 +72,11 @@ export default function ImportarMiembrosForm() {
           <p className="text-green-700">
             {resultado.creados} miembro(s) creado(s).
           </p>
+          {resultado.familiasCreadas > 0 && (
+            <p className="text-green-700">
+              {resultado.familiasCreadas} familia(s) creada(s).
+            </p>
+          )}
           {resultado.duplicados > 0 && (
             <p className="text-slate-500">
               {resultado.duplicados} ya existían (DNI repetido) y se
