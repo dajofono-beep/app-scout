@@ -1,3 +1,5 @@
+import { separarAFavor } from "@/lib/vencimientos";
+
 // Un miembro está "al día" si, aplicando la cascada de pagos más
 // viejos primero (misma lógica que el resto de la app), no le queda
 // nada sin cubrir de ningún cargo activo cuya fecha ya pasó. Los
@@ -7,12 +9,15 @@
 // daría casi siempre "en deuda", porque ese saldo incluye esas
 // cuotas futuras.
 function miembroAlDia(cargosDelMiembro, totalPagado, hoyIso) {
-  const activos = cargosDelMiembro.filter((c) => c.estado === "activo");
-  const ordenados = [...activos].sort((a, b) =>
+  const { aPagar, disponible } = separarAFavor(
+    cargosDelMiembro.filter((c) => c.estado === "activo"),
+    totalPagado
+  );
+  const ordenados = [...aPagar].sort((a, b) =>
     a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0
   );
 
-  let restante = totalPagado;
+  let restante = disponible;
   for (const c of ordenados) {
     const importe = Number(c.importe);
     const aplicado = Math.min(restante, importe);

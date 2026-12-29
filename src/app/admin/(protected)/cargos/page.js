@@ -122,7 +122,11 @@ async function Contenido({ searchParams }) {
       )}
 
       <section className="bg-white rounded-2xl shadow-sm p-5">
-        <h2 className="font-bold mb-3">Cargo manual (concepto libre)</h2>
+        <h2 className="font-bold mb-1">Cargo manual (concepto libre)</h2>
+        <p className="text-sm text-slate-500 mb-3">
+          La fecha es también el vencimiento: desde el día siguiente figura vencido. Un importe
+          negativo es dinero a favor y descuenta lo más viejo.
+        </p>
         <form
           action={crearCargoManual}
           className="grid grid-cols-1 sm:grid-cols-4 gap-3"

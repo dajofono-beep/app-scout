@@ -1,3 +1,5 @@
+import { separarAFavor, vencimientoDe } from "@/lib/vencimientos";
+
 // Variante de la cascada que ya usamos en Mi Cuenta
 // (mi-cuenta/proximo-vencimiento.js), pero agrupada por concepto en
 // vez de por miembro: para cada concepto marcado con alerta que vence
@@ -16,16 +18,15 @@ export function calcularProximosVencimientos({
   const familiasPorProducto = new Map();
 
   for (const miembroId of miembroIds) {
-    const activos = cargos
-      .filter((c) => c.miembro_id === miembroId && c.estado === "activo")
-      .map((c) => {
-        const producto = productosPorId.get(c.producto_id);
-        return {
-          ...c,
-          fechaEfectiva: producto?.fecha_vencimiento ?? c.fecha_vencimiento,
-          alerta: producto?.alerta_vencimiento ?? false,
-        };
-      });
+    const totalPagado = pagosAcreditados
+      .filter((p) => p.miembro_id === miembroId)
+      .reduce((acc, p) => acc + Number(p.importe), 0);
+
+    const { aPagar, disponible } = separarAFavor(
+      cargos.filter((c) => c.miembro_id === miembroId && c.estado === "activo"),
+      totalPagado
+    );
+    const activos = aPagar.map((c) => ({ ...c, ...vencimientoDe(c, productosPorId.get(c.producto_id)) }));
 
     const ordenados = [...activos].sort((a, b) => {
       const av = a.fechaEfectiva;
@@ -36,11 +37,7 @@ export function calcularProximosVencimientos({
       return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0;
     });
 
-    const totalPagado = pagosAcreditados
-      .filter((p) => p.miembro_id === miembroId)
-      .reduce((acc, p) => acc + Number(p.importe), 0);
-
-    let restante = totalPagado;
+    let restante = disponible;
     for (const c of ordenados) {
       const importe = Number(c.importe);
       const aplicado = Math.min(restante, importe);

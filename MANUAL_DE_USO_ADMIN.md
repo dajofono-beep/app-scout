@@ -63,6 +63,8 @@ Acá se cargan y gestionan las deudas de los participantes.
 
 - **Asignar cargo**: elegís destinatario (Hermanos / Rama / Participante puntual), el concepto y la fecha, y se genera el cargo. Si el concepto es cuotable, se generan todas las cuotas automáticamente (una por mes); si tiene descuento por hermanos activado, se calcula según el orden de cada uno.
 - **Cargo manual (concepto libre)**: para cobrar algo puntual que no está en Conceptos — miembro, texto libre, importe (puede ser negativo) y fecha.
+  - **Deuda** (importe positivo): la fecha es también el vencimiento. Ese día figura como próximo vencimiento y desde el día siguiente como vencida. Sirve para cargar deudas de años anteriores. Si querés dar más plazo, poné la fecha límite.
+  - **Saldo a favor** (importe negativo, por ejemplo venta de dulce de leche o un evento): cuenta como dinero disponible y descuenta lo más viejo que esté sin pagar, sin importar en qué fecha lo cargues.
 - **Cancelación de Cargos**: cancela de una todos los cargos activos de un concepto para Hermanos, Rama o un Participante (incluye todas las cuotas pendientes). Pide confirmación antes de aplicar. Se puede reactivar de a uno después.
 - **Listado**: filtro por miembro y estado (por defecto Activos), paginación 25/50/Todos.
 

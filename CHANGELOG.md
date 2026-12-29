@@ -628,3 +628,9 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-21 — Exportar los pagos a Excel
 
 - En Pagos (Administración) hay un botón nuevo, **Exportar a Excel**, que descarga los pagos del listado (Miembro, Importe, Fecha, Medio y Estado) respetando los filtros aplicados. Trae todos los resultados, no solo la página visible. Solo lo pueden usar los administradores.
+
+## 2026-12-28 — Cargo manual: vencimiento y saldo a favor
+
+- Un **cargo manual** con importe positivo ahora **vence en su fecha** y genera los avisos de próximo vencimiento y vencido (en Mi Cuenta y en Administración). Si al editarlo se le pone una fecha de vencimiento, vale esa. Está pensado para cargar deudas de años anteriores.
+- Un importe **negativo** (dinero a favor) cuenta como dinero disponible y descuenta lo más viejo, también en los avisos y en "Familias al día". Antes podía quedar un aviso de vencido con el saldo en cero.
+- No cambia ningún importe ni saldo. En el formulario de Cargos se aclara la regla.

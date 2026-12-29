@@ -1,3 +1,5 @@
+import { separarAFavor, vencimientoDe } from "@/lib/vencimientos";
+
 const quitarSufijoCuota = (concepto) =>
   concepto.replace(/\s*\(cuota \d+\/\d+\)$/, "");
 
@@ -17,16 +19,11 @@ const quitarSufijoCuota = (concepto) =>
 //  - null si está al día (nada vencido sin cubrir, y el próximo a
 //    futuro —si hay— ya está cubierto).
 function calcularParaMiembro(cargosDelMiembro, totalPagado, productosPorId, hoyIso) {
-  const activos = cargosDelMiembro
-    .filter((c) => c.estado === "activo")
-    .map((c) => {
-      const producto = productosPorId.get(c.producto_id);
-      return {
-        ...c,
-        fechaEfectiva: producto?.fecha_vencimiento ?? c.fecha_vencimiento,
-        alerta: producto?.alerta_vencimiento ?? false,
-      };
-    });
+  const { aPagar, disponible } = separarAFavor(
+    cargosDelMiembro.filter((c) => c.estado === "activo"),
+    totalPagado
+  );
+  const activos = aPagar.map((c) => ({ ...c, ...vencimientoDe(c, productosPorId.get(c.producto_id)) }));
 
   const ordenados = [...activos].sort((a, b) => {
     const av = a.fechaEfectiva;
@@ -37,7 +34,7 @@ function calcularParaMiembro(cargosDelMiembro, totalPagado, productosPorId, hoyI
     return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0;
   });
 
-  let restante = totalPagado;
+  let restante = disponible;
   let deudaVencida = 0;
   let proximoFuturo = null;
 
