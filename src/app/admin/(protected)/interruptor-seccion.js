@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { cambiarSeccion } from "./actions";
 
 // Enciende o apaga la sección para las familias. Encender pide confirmación.
-export default function InterruptorSeccion({ visible }) {
+// "accion" es el Server Action de la sección; devuelve { ok, error }.
+export default function InterruptorSeccion({ visible, accion, descripcionEncendida, descripcionApagada }) {
   const router = useRouter();
   const [confirmando, setConfirmando] = useState(false);
   const [guardando, setGuardando] = useState(false);
@@ -15,7 +15,7 @@ export default function InterruptorSeccion({ visible }) {
     setGuardando(true);
     setError(null);
     try {
-      const r = await cambiarSeccion(valor);
+      const r = await accion(valor);
       if (!r.ok) setError(r.error);
       else router.refresh();
     } catch {
@@ -34,9 +34,7 @@ export default function InterruptorSeccion({ visible }) {
           <span className={visible ? "text-green-700" : "text-slate-600"}>{visible ? "encendida" : "apagada"}</span>
         </p>
         <p className="text-xs text-slate-600">
-          {visible
-            ? "Las familias ven la Bitácora en Mi Cuenta. Apagala si necesitás ocultarla."
-            : "Las familias no ven la Bitácora. Encendela para mostrarla en Mi Cuenta."}
+          {visible ? descripcionEncendida : descripcionApagada}
         </p>
         {error && <p className="text-sm font-semibold text-red-600 mt-1">{error}</p>}
       </div>

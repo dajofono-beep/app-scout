@@ -90,6 +90,14 @@ export default function EditarAdministradorForm({ administrador, miembros }) {
         />
         Recibir notificaciones de pagos por mail
       </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          name="recibe_avisos_sugerencias"
+          defaultChecked={administrador.recibe_avisos_sugerencias ?? true}
+        />
+        Recibir avisos de sugerencias por mail
+      </label>
 
       {error && <p className="text-sm text-red-500 font-semibold">{error}</p>}
 

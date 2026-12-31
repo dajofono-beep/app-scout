@@ -24,6 +24,7 @@ export async function crearAdministrador(formData) {
   const email = formData.get("email")?.toString().trim();
   const password = formData.get("password")?.toString();
   const recibe_notificaciones_pagos = formData.get("recibe_notificaciones_pagos") === "on";
+  const recibe_avisos_sugerencias = formData.get("recibe_avisos_sugerencias") === "on";
 
   if (!nombre) return { ok: false, error: "Elegí un miembro de la lista" };
   if (!email) return { ok: false, error: "El email es obligatorio" };
@@ -51,6 +52,7 @@ export async function crearAdministrador(formData) {
       auth_user_id: nuevoUsuario.user.id,
       nombre,
       recibe_notificaciones_pagos,
+      recibe_avisos_sugerencias,
     });
   if (error) {
     // Si falla el alta en `administradores`, deshacer el usuario recién
@@ -70,6 +72,7 @@ export async function actualizarAdministrador(formData) {
   const nombre = formData.get("nombre")?.toString().trim();
   const nuevaPassword = formData.get("nueva_password")?.toString().trim();
   const recibe_notificaciones_pagos = formData.get("recibe_notificaciones_pagos") === "on";
+  const recibe_avisos_sugerencias = formData.get("recibe_avisos_sugerencias") === "on";
 
   if (!auth_user_id) return { ok: false, error: "Falta el administrador" };
   if (!nombre) return { ok: false, error: "Elegí un miembro de la lista" };
@@ -81,7 +84,7 @@ export async function actualizarAdministrador(formData) {
 
   const { error } = await admin
     .from("administradores")
-    .update({ nombre, recibe_notificaciones_pagos })
+    .update({ nombre, recibe_notificaciones_pagos, recibe_avisos_sugerencias })
     .eq("auth_user_id", auth_user_id);
   if (error) return { ok: false, error: error.message };
 

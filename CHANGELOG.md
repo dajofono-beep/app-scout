@@ -650,3 +650,10 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-29 — Seguridad en Administración
 
 - Las páginas del panel que muestran datos sensibles verifican por sí mismas que quien las pide sea administrador, además del control general.
+
+## 2026-12-29 — Sugerencias
+
+- Nueva sección **Sugerencias** en Mi Cuenta: las familias envían comentarios sobre la aplicación o sobre el Grupo; los hermanos ven las de los demás.
+- En Administración → Comunicación → Sugerencias se leen y se responden, con contador de sin leer e interruptor para habilitar la sección (arranca apagada).
+- Aviso por mail a los administradores (casilla propia en su ficha) y notificación a la familia cuando se responde.
+- Las sugerencias entran en el respaldo completo y en el cierre de año. Requiere la migración 046.

@@ -110,6 +110,17 @@ export function avisoSaludo(miembro, hoy) {
   };
 }
 
+// Respuesta a una sugerencia: sin el texto, que no tiene que verse en la
+// pantalla bloqueada.
+export function avisoRespuesta(id, nombre) {
+  return {
+    titulo: nombre ? `Respuesta a la sugerencia de ${nombre}` : "Respondieron tu sugerencia",
+    cuerpo: "Entrá a Sugerencias para leerla.",
+    url: "/mi-cuenta?tab=sugerencias",
+    clave: `sugerencia:${id}`,
+  };
+}
+
 export function avisoFecha(fecha) {
   const texto = (fecha.mensaje ?? "").trim();
   return {

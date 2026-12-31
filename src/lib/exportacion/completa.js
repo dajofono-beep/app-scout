@@ -6,6 +6,7 @@ import ExcelJS from "exceljs";
 import JSZip from "jszip";
 import { hoyArgentina } from "@/lib/avisos/hoy";
 import { leerTodo } from "@/lib/supabase/leer-todo";
+import { estadoDe, textoTema } from "@/lib/sugerencias";
 
 const DINERO = "#,##0.00";
 
@@ -18,6 +19,15 @@ async function leer(db, tabla, orden = "id") {
   const { data, error } = await leerTodo(() => db.from(tabla).select("*").order(orden));
   if (error) throw new Error(`No se pudo leer ${tabla}: ${error.message}`);
   return data;
+}
+
+// Sin la migración 046 la tabla no existe y la hoja sale vacía. Cualquier otro
+// error corta, para no perder datos sin avisar.
+async function leerSugerencias(db) {
+  const { data, error } = await leerTodo(() => db.from("sugerencias").select("*").order("id"));
+  if (!error) return data;
+  if (error.code === "PGRST205" || error.code === "42P01") return [];
+  throw new Error(`No se pudo leer sugerencias: ${error.message}`);
 }
 
 // columnas: [titulo, ancho, formato]
@@ -66,7 +76,7 @@ async function agregarComprobantes(db, zip, pagos, nombreDe) {
 // db: cliente con service role. Quien llama ya tiene que haber verificado que
 // es un administrador.
 export async function armarExportacion(db) {
-  const [ramas, familias, miembros, perfiles, productos, cargos, pagos, saldos] = await Promise.all([
+  const [ramas, familias, miembros, perfiles, productos, cargos, pagos, saldos, sugerencias] = await Promise.all([
     leer(db, "ramas"),
     leer(db, "familias"),
     leer(db, "miembros"),
@@ -75,6 +85,7 @@ export async function armarExportacion(db) {
     leer(db, "cargos"),
     leer(db, "estado_pagos"),
     leer(db, "saldos_miembros", "miembro_id"),
+    leerSugerencias(db),
   ]);
 
   const ramaPorId = new Map(ramas.map((r) => [r.id, r.nombre]));
@@ -161,6 +172,15 @@ export async function armarExportacion(db) {
       const s = saldoPorId.get(m.id);
       return [nombreDe(m.id), ramaDe(m.id), siNo(m.activo), Number(s?.total_cargos ?? 0), Number(s?.total_pagos_acreditados ?? 0), Number(s?.total_pagos_pendientes ?? 0), Number(s?.saldo ?? 0)];
     })
+  );
+
+  agregarHoja(
+    libro,
+    "Sugerencias",
+    [["Miembro", 30], ["Rama", 16], ["Fecha", 12, "dd/mm/yyyy"], ["Tema", 16], ["Sugerencia", 70], ["Estado", 12], ["Respuesta", 60]],
+    [...sugerencias]
+      .sort(porMiembroYFecha("created_at"))
+      .map((s) => [nombreDe(s.miembro_id), ramaDe(s.miembro_id), fecha(s.created_at), textoTema(s.tema), s.texto, estadoDe(s), s.respuesta])
   );
 
   const sumar = (lista, valor) => redondear(lista.reduce((acc, x) => acc + Number(valor(x)), 0));

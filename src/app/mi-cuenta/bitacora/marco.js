@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ITEMS, FONDO_MENU } from "../items-cuenta";
+import { itemsDeMenu, FONDO_MENU } from "../items-cuenta";
 import FotoPerfilZoom from "../foto-perfil-zoom";
 import LogoutButton from "../logout-button";
 import IconoDesafio from "../icono-desafio";
@@ -9,7 +9,8 @@ import IconoDesafio from "../icono-desafio";
 // escritorio; en el celular no hay barra superior (esa es solo de
 // Principal) y se vuelve con la flecha. Los ítems llevan a la sección
 // elegida (/mi-cuenta?tab=...).
-export default function MarcoBitacora({ nombreCompleto, ramaNombre, fotoUrl, franja = null, children }) {
+export default function MarcoBitacora({ nombreCompleto, ramaNombre, fotoUrl, franja = null, sugerenciasVisible = false, children }) {
+  const items = itemsDeMenu(sugerenciasVisible);
   const enlace = "flex items-center gap-2.5 text-[17px] font-semibold text-slate-600 hover:text-sky-600";
   const itemMenu = (item) => (
     <Link key={item.id} href={`/mi-cuenta?tab=${item.id}`} className={enlace}>
@@ -38,7 +39,7 @@ export default function MarcoBitacora({ nombreCompleto, ramaNombre, fotoUrl, fra
         </div>
 
         <div className="flex flex-col gap-[18px]">
-          {ITEMS.slice(0, 4).map(itemMenu)}
+          {items.slice(0, 4).map(itemMenu)}
           <Link
             href="/mi-cuenta/bitacora"
             aria-current="page"
@@ -47,7 +48,7 @@ export default function MarcoBitacora({ nombreCompleto, ramaNombre, fotoUrl, fra
             <img src="/bitacora/menu.svg" alt="" className="w-[22px] h-[22px] shrink-0" />
             Bitácora
           </Link>
-          {ITEMS.slice(4).map(itemMenu)}
+          {items.slice(4).map(itemMenu)}
           <Link
             href="/mi-cuenta/perfil"
             className="flex items-center gap-2.5 text-[17px] font-semibold text-slate-600 hover:text-sky-600"

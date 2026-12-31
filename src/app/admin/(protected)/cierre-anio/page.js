@@ -16,8 +16,8 @@ const RESPALDO = (
   <section>
     <h2 className="font-bold mb-1">Respaldo completo</h2>
     <p className="text-sm text-slate-500 mb-3">
-      Descarga un ZIP con un Excel de miembros, familias, conceptos, cargos, pagos y saldos,
-      más los comprobantes de pago. No modifica ningún dato. Puede tardar unos segundos.
+      Descarga un ZIP con un Excel de miembros, familias, conceptos, cargos, pagos, saldos y
+      sugerencias, más los comprobantes de pago. No modifica ningún dato. Puede tardar unos segundos.
     </p>
     <form
       action="/admin/cierre-anio/respaldo"
@@ -63,6 +63,9 @@ export default async function CierreAnioPage() {
     );
   }
 
+  // Aparte: sin la migración 046 la tabla no existe y la pantalla igual abre.
+  const { count: sugerencias } = await db.from("sugerencias").select("id", { count: "exact", head: true });
+
   const [miembros, familias, conceptos, cargos, pagos, mensajes, encuestas, pendientes, porVencer, saldos] =
     await Promise.all([
       contar("miembros"),
@@ -97,7 +100,7 @@ export default async function CierreAnioPage() {
         <p className="text-sm text-slate-500">
           Guarda un respaldo, archiva los datos del año y deja la app limpia para cargar el
           siguiente. Se archivan miembros, familias, conceptos, cargos, pagos, mensajes,
-          encuestas, fechas importantes ya pasadas y el progreso de la Bitácora. Se mantienen
+          encuestas, sugerencias, fechas importantes ya pasadas y el progreso de la Bitácora. Se mantienen
           las ramas, los descuentos, los administradores, los medios de pago, la configuración
           y el contenido de la Bitácora.
         </p>
@@ -116,6 +119,7 @@ export default async function CierreAnioPage() {
                 ["Pagos", pagos],
                 ["Mensajes", mensajes],
                 ["Encuestas", encuestas],
+                ["Sugerencias", sugerencias ?? 0],
               ].map(([titulo, valor]) => (
                 <div key={titulo}>
                   <dt className="text-slate-400">{titulo}</dt>

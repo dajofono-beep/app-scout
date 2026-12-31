@@ -13,6 +13,7 @@ export const ITEMS_COMUNICACION = [
   { href: "/admin/grupos-padres", label: "Grupos de Padres" },
   { href: "/admin/fechas-importantes", label: "Fechas importantes" },
   { href: "/admin/bitacora", label: "Bitácora" },
+  { href: "/admin/sugerencias", label: "Sugerencias" },
 ];
 
 export const ITEMS_ADMINISTRACION = [

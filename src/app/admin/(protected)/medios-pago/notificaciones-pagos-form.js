@@ -37,7 +37,8 @@ export default function NotificacionesPagosForm({ config }) {
         <p className="text-sm text-slate-500 mt-1">
           Cuando una familia registra un pago, se manda un mail de aviso a los
           administradores que tengan activado &quot;Recibir notificaciones de
-          pagos&quot; en su ficha (sección Administradores).
+          pagos&quot; en su ficha (sección Administradores). Con esta misma cuenta
+          se mandan los avisos de sugerencias nuevas.
         </p>
       </div>
 
@@ -79,7 +80,8 @@ export default function NotificacionesPagosForm({ config }) {
       </label>
       <p className="text-xs text-slate-400 -mt-2">
         Si lo desactivás, los pagos se siguen registrando igual — solo se
-        deja de mandar el aviso por mail.
+        deja de mandar el aviso por mail. No afecta a los avisos de
+        sugerencias.
       </p>
 
       <button

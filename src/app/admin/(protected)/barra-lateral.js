@@ -23,7 +23,7 @@ const CLASE_LINK =
 // misma barra angosta con íconos, que se puede expandir/colapsar
 // tocando el ícono de usuario — y arranca colapsada en pantallas de
 // celular para no robarle tanto espacio a la pantalla principal.
-export default function BarraLateral({ nombreAdmin }) {
+export default function BarraLateral({ nombreAdmin, contadores }) {
   const [colapsado, setColapsado] = useState(false);
 
   useEffect(() => {
@@ -87,6 +87,7 @@ export default function BarraLateral({ nombreAdmin }) {
           icono={ICONO_COMUNICACION}
           items={ITEMS_COMUNICACION}
           colapsado={colapsado}
+          contadores={contadores}
         />
         <NavGroup
           titulo="Administración"

@@ -13,11 +13,11 @@ export default async function AdminLayout({ children }) {
     redirect("/admin/login");
   }
 
-  const { data: admin } = await supabase
-    .from("administradores")
-    .select("nombre")
-    .eq("auth_user_id", user.id)
-    .maybeSingle();
+  const [{ data: admin }, { count: sugerenciasNuevas }] = await Promise.all([
+    supabase.from("administradores").select("nombre").eq("auth_user_id", user.id).maybeSingle(),
+    // Para el contador del menú. Si falla queda sin contador.
+    supabase.from("sugerencias").select("id", { count: "exact", head: true }).is("leida_at", null),
+  ]);
 
   if (!admin) {
     redirect("/admin/login");
@@ -25,7 +25,10 @@ export default async function AdminLayout({ children }) {
 
   return (
     <div className="min-h-screen flex bg-sky-50">
-      <BarraLateral nombreAdmin={admin.nombre} />
+      <BarraLateral
+        nombreAdmin={admin.nombre}
+        contadores={{ "/admin/sugerencias": sugerenciasNuevas ?? 0 }}
+      />
       <main
         id="admin-main"
         style={{

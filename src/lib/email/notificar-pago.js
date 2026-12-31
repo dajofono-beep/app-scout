@@ -1,23 +1,11 @@
 import nodemailer from "nodemailer";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { escaparHtml } from "./escapar-html";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://azimut-kappa.vercel.app";
 
 const formatoMoneda = (n) =>
   Number(n).toLocaleString("es-AR", { style: "currency", currency: "ARS" });
-
-// El email se arma con interpolación directa de texto en HTML: cualquier
-// dato que venga de un formulario (medio de pago) o de la base cargado
-// por un admin (nombre de un miembro) tiene que pasar por acá antes de
-// insertarse, para que no se pueda inyectar HTML/JS en el mail que reciben
-// los administradores.
-const escaparHtml = (texto) =>
-  String(texto)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 
 // Avisa por mail a los administradores que optaron por recibirlos
 // cuando se registra un pago (efectivo/transferencia o Mercado Pago).

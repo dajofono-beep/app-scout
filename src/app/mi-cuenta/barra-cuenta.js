@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import LogoutButton from "./logout-button";
 import FotoPerfilZoom from "./foto-perfil-zoom";
-import { ITEMS, FONDO_MENU } from "./items-cuenta";
+import { itemsDeMenu, FONDO_MENU } from "./items-cuenta";
 import IconoDesafio from "./icono-desafio";
 import { Globo } from "./avisos";
 
@@ -39,10 +39,12 @@ export default function BarraCuenta({
   activa,
   onSeleccionar,
   bitacoraVisible = false,
+  sugerenciasVisible = false,
   franja = null,
   globos = {},
 }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const items = itemsDeMenu(sugerenciasVisible);
 
   // Con el menú cerrado, un punto sobre el botón avisa que hay algo adentro.
   const hayNovedades = Object.values(globos).some(Boolean);
@@ -119,7 +121,7 @@ export default function BarraCuenta({
         }`}
       >
         <div className="flex flex-col gap-[18px] p-4">
-          {ITEMS.slice(0, 4).map(renderItem)}
+          {items.slice(0, 4).map(renderItem)}
           {bitacoraVisible && (
             <Link
               href="/mi-cuenta/bitacora"
@@ -130,7 +132,7 @@ export default function BarraCuenta({
               Bitácora
             </Link>
           )}
-          {ITEMS.slice(4).map(renderItem)}
+          {items.slice(4).map(renderItem)}
           <Link
             href="/mi-cuenta/perfil"
             onClick={() => setMenuAbierto(false)}

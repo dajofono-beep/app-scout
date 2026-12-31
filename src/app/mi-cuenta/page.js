@@ -8,12 +8,14 @@ import PagoForm from "./pago-form";
 import Social from "./social";
 import Mensajes from "./mensajes";
 import EncuestasLista from "./encuestas-lista";
+import Sugerencias from "./sugerencias";
 import CuentaNav from "./cuenta-nav";
 import { InvitacionNotificaciones } from "./notificaciones";
 import TarjetaSaldo from "./tarjeta-saldo";
 import { calcularVencimientos } from "./proximo-vencimiento";
 import { resumenPuntaje } from "@/lib/bitacora/puntaje";
 import { hoyArgentina, novedadesSocial } from "@/lib/avisos/hoy";
+import { estadoDe, fechaSugerencia } from "@/lib/sugerencias";
 
 export default async function MiCuentaPage({ searchParams }) {
   const supabase = await createClient();
@@ -49,6 +51,7 @@ export default async function MiCuentaPage({ searchParams }) {
     { data: encuestas },
     { data: respuestasPropias },
     { data: datosPuntaje },
+    { data: sugerencias },
   ] = await Promise.all([
     supabase
       .from("miembros")
@@ -94,9 +97,10 @@ export default async function MiCuentaPage({ searchParams }) {
       .from("mensaje_adjuntos")
       .select("id, mensaje_id, nombre, tamano")
       .order("created_at"),
+    // "*": si falta una columna nueva no se pierden las demás banderas.
     supabase
       .from("configuracion")
-      .select("grupos_padres_visible, bitacora_visible")
+      .select("*")
       .eq("id", 1)
       .maybeSingle(),
     supabase
@@ -107,6 +111,8 @@ export default async function MiCuentaPage({ searchParams }) {
     // Puntaje propio para el ícono del desafío. Si falla, el ícono no se
     // muestra y el resto de la pantalla sigue igual.
     supabase.rpc("bitacora_mi_puntaje"),
+    // La RLS devuelve las propias y las de los hermanos.
+    supabase.from("sugerencias").select("*").order("created_at", { ascending: false }),
   ]);
   if (!miembro) redirect("/");
 
@@ -305,6 +311,22 @@ export default async function MiCuentaPage({ searchParams }) {
 
   const panelEncuestas = <EncuestasLista encuestas={encuestasConEstado} />;
 
+  const sugerenciasVisible = config?.sugerencias_visible ?? false;
+  const nombrePilaPorId = Object.fromEntries((familiares ?? []).map((m) => [m.id, m.nombre]));
+  const panelSugerencias = sugerenciasVisible ? (
+    <Sugerencias
+      sugerencias={(sugerencias ?? []).map((s) => ({
+        id: s.id,
+        tema: s.tema,
+        texto: s.texto,
+        fecha: fechaSugerencia(s.created_at),
+        autor: nombrePilaPorId[s.miembro_id] ?? "",
+        estado: estadoDe(s),
+        respuesta: s.respuesta,
+      }))}
+    />
+  ) : null;
+
   // Indicadores del menú (ver avisos.js).
   const avisos = {
     mensajes: mensajesConDestinatario.filter((m) => !m.leido).map((m) => m.id),
@@ -314,6 +336,9 @@ export default async function MiCuentaPage({ searchParams }) {
       fechas: fechasImportantesTodas,
       hoy: hoyLocal,
     }),
+    sugerencias: sugerenciasVisible
+      ? (sugerencias ?? []).filter((s) => s.respuesta).map((s) => s.id)
+      : [],
   };
 
   const panelPrincipal = (
@@ -346,6 +371,7 @@ export default async function MiCuentaPage({ searchParams }) {
       panelSocial={panelSocial}
       panelMensajes={panelMensajes}
       panelEncuestas={panelEncuestas}
+      panelSugerencias={panelSugerencias}
       bitacoraVisible={config?.bitacora_visible ?? false}
       franja={resumenPuntaje(datosPuntaje)}
     />

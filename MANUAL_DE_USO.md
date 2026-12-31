@@ -16,9 +16,9 @@ Guía rápida para las familias del Grupo Scout Libertador San Martín. Cada sec
 2. Elegí su **nombre** en la lista.
 3. Como contraseña, escribí el **DNI**.
 
-No hace falta crear ningún usuario nuevo — el acceso ya está armado con esos datos. Podés cambiar la contraseña más adelante desde tu Perfil (sección 12).
+No hace falta crear ningún usuario nuevo — el acceso ya está armado con esos datos. Podés cambiar la contraseña más adelante desde tu Perfil (sección 13).
 
-La sesión **queda abierta**: la próxima vez que abras la app vas directo a tu cuenta, sin escribir la contraseña. Si usás un teléfono compartido, o querés ingresar como otro de tus hijos, tocá **Salir** (sección 13).
+La sesión **queda abierta**: la próxima vez que abras la app vas directo a tu cuenta, sin escribir la contraseña. Si usás un teléfono compartido, o querés ingresar como otro de tus hijos, tocá **Salir** (sección 14).
 
 ## 3. Pantalla Principal
 
@@ -109,7 +109,15 @@ Un chat con **SanMa**, el asistente del Grupo. Le podés preguntar dudas sobre e
 - En el celular, también podés tocar el ícono de micrófono y dictarla en vez de escribirla.
 - SanMa puede cometer errores — para algo importante, confirmalo con el Consejo de Grupo.
 
-## 12. Perfil
+## 12. Sugerencias
+
+Un buzón para hacerle llegar al Grupo tus comentarios. La sección aparece en el menú cuando el Grupo la habilita.
+- Elegís el tema (**La aplicación** o **El Grupo**), escribís (hasta 1.000 caracteres) y tocás **Enviar**. La sugerencia va con tu nombre.
+- Debajo quedan las enviadas (de a 5 por página), con su estado: **Enviada**, **Leída** o **Respondida**. Cuando hay respuesta aparece ahí mismo, con un aviso en el menú y, si tenés las notificaciones activadas, también en el teléfono.
+- Tus hermanos ven tus sugerencias y vos las suyas. Las demás familias no.
+- Se pueden enviar hasta 5 por día. Para preguntas sobre el Grupo, usá **Consultas** (sección 11).
+
+## 13. Perfil
 
 Desde el menú, entrás a tu ficha personal:
 - Datos de contacto (teléfono, redes sociales) y foto.
@@ -125,7 +133,7 @@ La app puede avisarte, aunque esté cerrada, de **mensajes y encuestas nuevas**,
 - Los días en que cumple años alguien del Grupo, de cualquier rama, llega un solo aviso: **"Cumpleaños en el grupo"**, sin nombres. El detalle se ve en Social. Si cumple años un hijo de la familia, llega en cambio el saludo "¡Feliz cumpleaños, …!".
 - Tocar **Salir** no corta los avisos: el teléfono sigue recibiéndolos. Para dejar de recibirlos, tocá **Desactivar** en Perfil o quitá el permiso de notificaciones en los ajustes del teléfono.
 
-## 13. Salir
+## 14. Salir
 
 Tocá "Salir" en el menú. La app te va a preguntar si estás seguro antes de cerrar la sesión.
 

@@ -43,19 +43,21 @@ function marcarVistos(clave, seccion, claves) {
   }
 }
 
-// avisos: { mensajes: [ids sin leer], social: [claves de hoy], encuestas: n }
+// avisos: { mensajes: [ids sin leer], social: [claves de hoy], encuestas: n,
+//           sugerencias: [ids con respuesta] }
 // Devuelve lo que hay que mostrar al lado de cada ítem del menú.
 export function useAvisos({ miembroId, avisos, activa }) {
   const clave = `azimut-vistos-${miembroId}`;
   // En el servidor es null: no se muestra nada hasta saber qué se vio.
   const guardado = useSyncExternalStore(suscribir, () => leer(clave), () => null);
-  const { mensajes = [], social = [], encuestas = 0 } = avisos ?? {};
+  const { mensajes = [], social = [], encuestas = 0, sugerencias = [] } = avisos ?? {};
 
   // Al entrar a la sección, lo que hay en ella pasa a estar visto.
   useEffect(() => {
     if (activa === "mensajes") marcarVistos(clave, "mensajes", mensajes);
     if (activa === "social") marcarVistos(clave, "social", social);
-  }, [activa, clave, mensajes, social]);
+    if (activa === "sugerencias") marcarVistos(clave, "sugerencias", sugerencias);
+  }, [activa, clave, mensajes, social, sugerencias]);
 
   if (guardado === null) return {};
   const vistos = interpretar(guardado);
@@ -65,6 +67,7 @@ export function useAvisos({ miembroId, avisos, activa }) {
     mensajes: nuevos(mensajes, "mensajes").length,
     social: nuevos(social, "social").length > 0,
     encuestas,
+    sugerencias: nuevos(sugerencias, "sugerencias").length,
   };
 }
 

@@ -121,6 +121,17 @@ Biblioteca de tarjetas (PDF) con consejos scout, organizadas en cuatro secciones
 - **Si ya hay respuestas**: la tarjeta se puede ocultar, pero no eliminar, y no se puede cambiar la respuesta correcta, borrar preguntas ni vaciar el desafío. Para corregir una respuesta mal cargada, usá **Corregir y recalcular**: elegí la correcta, tocá **Ver qué cambia** y confirmá. A quienes ya la habían elegido se les suman los puntos; a nadie se le quitan.
 - **Puntos e insignias**: las familias suman 10 puntos por acertar al primer intento y 5 en un reintento (desde el día siguiente); un desafío vale hasta 30 puntos y nunca se restan. Al completar todos los desafíos de una categoría ganan su **insignia**, que se conserva aunque después agregues tarjetas. Una tarjeta con desafío que ocultás sigue contando para quienes ya la respondieron. El puntaje aparece en Principal (ícono de la montaña junto al nombre); las cuatro insignias y el puntaje, en **El desafío del Libertador**, dentro de la Bitácora.
 
+### 8.6 Sugerencias
+
+Los comentarios que envían las familias, sobre la aplicación o sobre el Grupo. Los ven todos los administradores.
+
+- **Interruptor de la sección**: muestra u oculta Sugerencias en Mi Cuenta. Arranca apagado.
+- El número al lado de **Sugerencias** en el menú cuenta las que están sin leer (se actualiza al recargar la página o al marcarlas).
+- Se puede filtrar por tema y por estado: **Nueva**, **Leída** o **Respondida**. Se muestran de a 5 por página, de la más nueva a la más vieja.
+- **Marcar como leída** la quita del contador; la familia ve que fue leída.
+- **Responder** (hasta 500 caracteres): la familia la ve debajo de su sugerencia y recibe una notificación en el teléfono. Se puede editar después, sin que se vuelva a notificar.
+- **Correo**: cuando llega una sugerencia se avisa por mail a quienes tengan tildado "Recibir avisos de sugerencias por mail" (ver 9.5). Sale de la misma cuenta que los avisos de pagos (9.4) y no incluye el texto, solo quién la envió, el tema y el enlace.
+
 ## 9. Administración
 
 Sección colapsable con la configuración más de fondo del Grupo.
@@ -152,8 +163,8 @@ Debajo, la tarjeta **Notificaciones Pagos** configura el aviso por mail que se m
 
 ABM de quiénes pueden entrar al panel de administración.
 
-- **+ Nuevo administrador**: se elige el nombre de una lista de miembros activos del Grupo, más email y contraseña (con confirmación), y el checkbox **"Recibir notificaciones de pagos por mail"** (tildado por defecto — ver 9.4).
-- Se puede editar o quitar un administrador existente (no se puede quitar a uno mismo ni dejar el Grupo sin ningún administrador). Desde la edición también se puede destildar el checkbox de notificaciones si alguien no quiere recibirlas.
+- **+ Nuevo administrador**: se elige el nombre de una lista de miembros activos del Grupo, más email y contraseña (con confirmación), y los checkboxes **"Recibir notificaciones de pagos por mail"** (ver 9.4) y **"Recibir avisos de sugerencias por mail"** (ver 8.6), tildados por defecto.
+- Se puede editar o quitar un administrador existente (no se puede quitar a uno mismo ni dejar el Grupo sin ningún administrador). Desde la edición también se pueden destildar si alguien no quiere recibir esos correos.
 - Quitar un administrador solo borra su acceso al panel — si hace falta borrar la cuenta por completo, se hace aparte desde Supabase.
 
 ### 9.6 Archivar Cierre de Año
@@ -170,7 +181,7 @@ Reúne el respaldo completo y el cierre de año.
 Conviene hacerlo entre febrero y marzo, cuando ya vencieron todas las cuotas y antes de empezar el año siguiente.
 
 - La pantalla muestra lo que se va a archivar, las deudas y los saldos a favor, y avisa si quedan cargos sin vencer o pagos pendientes.
-- Al confirmar (escribiendo `CERRAR` y el año) guarda un respaldo ZIP y archiva miembros, familias, conceptos, cargos, pagos, perfiles, mensajes, encuestas, fechas importantes ya pasadas y el progreso de la Bitácora. No se borra nada: queda archivado. Se mantienen ramas, descuentos, administradores, medios de pago, configuración y el contenido de la Bitácora.
+- Al confirmar (escribiendo `CERRAR` y el año) guarda un respaldo ZIP y archiva miembros, familias, conceptos, cargos, pagos, perfiles, mensajes, encuestas, sugerencias, fechas importantes ya pasadas y el progreso de la Bitácora. No se borra nada: queda archivado. Se mantienen ramas, descuentos, administradores, medios de pago, configuración y el contenido de la Bitácora.
 - El respaldo de cada año se descarga desde la misma pantalla.
 - **Deshacer el cierre** solo se puede mientras no se haya cargado ningún miembro, familia, concepto, cargo ni pago nuevo.
 

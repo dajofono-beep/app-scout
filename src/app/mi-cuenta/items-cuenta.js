@@ -6,7 +6,13 @@ export const ITEMS = [
   { id: "encuestas", texto: "Encuestas", icono: "/Barra Lateral Familias/Encuestas.png" },
   { id: "descargas", texto: "Descargas", icono: "/Barra Lateral Familias/Descargas.png" },
   { id: "consultas", texto: "Consultas", icono: "/Barra Lateral Familias/Consultas III.png" },
+  { id: "sugerencias", texto: "Sugerencias", icono: "/Barra Lateral Familias/Sugerencias.png" },
 ];
+
+// Sugerencias se muestra solo si la Administración la encendió. Va al final para
+// no correr los lugares de los demás (la Bitácora se intercala después del 4º).
+export const itemsDeMenu = (sugerenciasVisible) =>
+  sugerenciasVisible ? ITEMS : ITEMS.filter((i) => i.id !== "sugerencias");
 
 // Fondo del menú: el mismo en el cajón del celular y en la barra lateral del
 // escritorio (ilustración de montañas con un velo celeste encima).

@@ -9,17 +9,8 @@ import TituloSeccion from "./titulo-seccion";
 import BarraCuenta from "./barra-cuenta";
 import FotoPerfilZoom from "./foto-perfil-zoom";
 import IconoDesafio from "./icono-desafio";
-import { FONDO_MENU } from "./items-cuenta";
+import { itemsDeMenu, FONDO_MENU } from "./items-cuenta";
 import { Globo, useAvisos, useRefrescarAlVolver } from "./avisos";
-
-const ITEMS = [
-  { id: "principal", texto: "Principal", icono: "/Barra Lateral Familias/Principal.png" },
-  { id: "social", texto: "Social", icono: "/Barra Lateral Familias/Social.png" },
-  { id: "mensajes", texto: "Mensajes", icono: "/Barra Lateral Familias/Mensajes.png" },
-  { id: "encuestas", texto: "Encuestas", icono: "/Barra Lateral Familias/Encuestas.png" },
-  { id: "descargas", texto: "Descargas", icono: "/Barra Lateral Familias/Descargas.png" },
-  { id: "consultas", texto: "Consultas", icono: "/Barra Lateral Familias/Consultas III.png" },
-];
 
 export default function CuentaNav({
   miembroId,
@@ -31,6 +22,7 @@ export default function CuentaNav({
   panelSocial,
   panelMensajes,
   panelEncuestas,
+  panelSugerencias = null,
   bitacoraVisible = false,
   franja = null,
 }) {
@@ -38,6 +30,8 @@ export default function CuentaNav({
   const [avisoSalir, setAvisoSalir] = useState(false);
   const globos = useAvisos({ miembroId, avisos, activa });
   useRefrescarAlVolver();
+  const sugerenciasVisible = Boolean(panelSugerencias);
+  const items = itemsDeMenu(sugerenciasVisible);
 
   // Si se llegó acá con "?tab=encuestas" (p. ej. al tocar "Volver" desde
   // una encuesta puntual), pasa directo a esa pestaña en vez de quedarse
@@ -46,7 +40,9 @@ export default function CuentaNav({
   // parpadeo por una discordancia de hidratación.
   useEffect(() => {
     const tab = new URLSearchParams(window.location.search).get("tab");
-    if (tab) setActiva(tab);
+    if (tab && (tab !== "sugerencias" || sugerenciasVisible)) setActiva(tab);
+    // Solo al entrar: después manda lo que se toque en el menú.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function renderItemDesktop(item) {
@@ -148,6 +144,7 @@ export default function CuentaNav({
           onSeleccionar={setActiva}
           globos={globos}
           bitacoraVisible={bitacoraVisible}
+          sugerenciasVisible={sugerenciasVisible}
           franja={franja}
         />
       )}
@@ -175,7 +172,7 @@ export default function CuentaNav({
         </div>
 
         <div className="hidden md:flex md:flex-col gap-[18px]">
-          {ITEMS.slice(0, 4).map(renderItemDesktop)}
+          {items.slice(0, 4).map(renderItemDesktop)}
           {bitacoraVisible && (
             <Link
               href="/mi-cuenta/bitacora"
@@ -185,7 +182,7 @@ export default function CuentaNav({
               Bitácora
             </Link>
           )}
-          {ITEMS.slice(4).map(renderItemDesktop)}
+          {items.slice(4).map(renderItemDesktop)}
           <Link
             href="/mi-cuenta/perfil"
             className="flex items-center gap-2.5 text-[17px] font-semibold text-slate-600 hover:text-sky-600"
@@ -245,6 +242,16 @@ export default function CuentaNav({
           />
           <Consultas />
         </div>
+        {sugerenciasVisible && (
+          <div className={`max-w-2xl mx-auto ${activa === "sugerencias" ? "" : "hidden"}`}>
+            <TituloSeccion
+              icono="/Barra Lateral Familias/Sugerencias.png"
+              nombre="Sugerencias"
+              onVolver={() => setActiva("principal")}
+            />
+            {panelSugerencias}
+          </div>
+        )}
       </main>
     </div>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import IconoMenu from "./icono-menu";
 import IndicadorEnlace from "./indicador-enlace";
+import { Globo } from "@/app/mi-cuenta/avisos";
 
 // Grupo de links colapsable para el menú del admin (usado para
 // "Comunicación" y "Administración"). Arranca abierto si la página
@@ -12,7 +13,9 @@ import IndicadorEnlace from "./indicador-enlace";
 // (`colapsado`), los links del grupo no tienen ícono propio para
 // mostrarse en la barra angosta — en su lugar, tocar el ícono del
 // grupo abre un menú flotante al lado con las opciones.
-export default function NavGroup({ titulo, icono, items, colapsado }) {
+export default function NavGroup({ titulo, icono, items, colapsado, contadores = {} }) {
+  // Con el grupo cerrado, un punto avisa que adentro hay algo sin ver.
+  const hayNuevas = items.some((item) => contadores[item.href] > 0);
   const pathname = usePathname();
   const activo = items.some((item) => pathname.startsWith(item.href));
   const [abierto, setAbierto] = useState(activo);
@@ -59,7 +62,10 @@ export default function NavGroup({ titulo, icono, items, colapsado }) {
             setFlyoutAbierto((v) => !v);
           }}
         >
-          <IconoMenu src={icono} alt={titulo} />
+          <span className="relative flex">
+            <IconoMenu src={icono} alt={titulo} />
+            <Globo valor={hayNuevas} className="absolute -right-0.5 -top-0.5 ring-2 ring-white" />
+          </span>
         </button>
         {flyoutAbierto && posicionFlyout && (
           <div
@@ -83,6 +89,7 @@ export default function NavGroup({ titulo, icono, items, colapsado }) {
                 className="flex items-center gap-2 text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 rounded-lg px-2 py-1.5"
               >
                 {item.label}
+                <Globo valor={contadores[item.href]} />
                 <IndicadorEnlace />
               </Link>
             ))}
@@ -102,6 +109,7 @@ export default function NavGroup({ titulo, icono, items, colapsado }) {
         <span className="flex items-center gap-2 min-w-0">
           <IconoMenu src={icono} />
           <span className="truncate">{titulo}</span>
+          <Globo valor={!abierto && hayNuevas} />
         </span>
         <span
           className={`inline-block transition-transform shrink-0 ${abierto ? "rotate-90" : ""}`}
@@ -119,6 +127,7 @@ export default function NavGroup({ titulo, icono, items, colapsado }) {
               className="flex items-center gap-2 text-sm font-semibold text-slate-900 [filter:drop-shadow(0_1px_2px_rgba(255,255,255,0.9))] rounded-lg px-2 py-1 -mx-2 transition hover:[filter:drop-shadow(0_0_6px_rgba(14,165,233,0.9))]"
             >
               {item.label}
+              <Globo valor={contadores[item.href]} />
               <IndicadorEnlace />
             </Link>
           ))}

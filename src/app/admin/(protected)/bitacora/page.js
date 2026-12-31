@@ -6,7 +6,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { CATEGORIAS } from "@/lib/bitacora/categorias";
 import { BUCKET_PORTADAS, PUNTOS_POR_TARJETA, estadoDesafio } from "@/lib/bitacora/reglas";
 import Listado from "./listado";
-import InterruptorSeccion from "./interruptor-seccion";
+import InterruptorSeccion from "../interruptor-seccion";
+import { cambiarSeccion } from "./actions";
 
 const AVISOS = {
   creada: "Tarjeta guardada.",
@@ -103,7 +104,12 @@ async function Contenido({ searchParams }) {
           </span>
           <span aria-hidden="true" className="text-xl text-sky-600">›</span>
         </Link>
-        <InterruptorSeccion visible={config?.bitacora_visible ?? false} />
+        <InterruptorSeccion
+          visible={config?.bitacora_visible ?? false}
+          accion={cambiarSeccion}
+          descripcionEncendida="Las familias ven la Bitácora en Mi Cuenta. Apagala si necesitás ocultarla."
+          descripcionApagada="Las familias no ven la Bitácora. Encendela para mostrarla en Mi Cuenta."
+        />
       </div>
 
       {error ? (

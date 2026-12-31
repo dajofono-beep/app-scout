@@ -114,6 +114,41 @@ export async function avisarPublicacion(tipo, id) {
   }
 }
 
+// Avisa a la familia que respondieron su sugerencia. Una sola vez: corregir la
+// respuesta no vuelve a notificar. Con la sección apagada no se avisa, porque
+// no tendrían dónde leerla. Nunca falla hacia afuera.
+export async function avisarRespuesta(id) {
+  if (!pushConfigurado()) return;
+  try {
+    const admin = createAdminClient();
+    const [{ data: sugerencia }, { data: config }] = await Promise.all([
+      admin.from("sugerencias").select("miembro_id, respuesta, miembros(nombre)").eq("id", id).maybeSingle(),
+      admin.from("configuracion").select("sugerencias_visible").eq("id", 1).maybeSingle(),
+    ]);
+    if (!sugerencia?.respuesta || !config?.sugerencias_visible) return;
+
+    const aviso = reglas.avisoRespuesta(id, sugerencia.miembros?.nombre);
+    const nuevas = await reclamar(admin, [aviso.clave]);
+    if (!nuevas.has(aviso.clave)) return;
+
+    const inicio = Date.now();
+    const lista = await dispositivos(admin);
+    const destino = { destinatario_tipo: "miembro", destinatario_id: sugerencia.miembro_id };
+    const envios = paraDestinatarios(lista, destino, aviso);
+    const { enviadas, errores, vencidas } = await enviar(admin, envios);
+    await anotarResultado(admin, aviso.clave, {
+      dispositivos: lista.length,
+      destinatarios: envios.length,
+      enviadas,
+      errores,
+      vencidas,
+      ms: Date.now() - inicio,
+    });
+  } catch (err) {
+    console.error(`No se pudo avisar la respuesta (${id}):`, err.message);
+  }
+}
+
 // Lo que corresponde avisar hoy: publicaciones que empiezan, cumpleaños y
 // fechas importantes. Se puede correr varias veces sin repetir.
 export async function avisosDelDia() {
