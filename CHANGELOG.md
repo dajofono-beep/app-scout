@@ -657,3 +657,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 - En Administración → Comunicación → Sugerencias se leen y se responden, con contador de sin leer e interruptor para habilitar la sección (arranca apagada).
 - Aviso por mail a los administradores (casilla propia en su ficha) y notificación a la familia cuando se responde.
 - Las sugerencias entran en el respaldo completo y en el cierre de año. Requiere la migración 046.
+
+## 2026-12-31 — Borrar sugerencias
+
+- En Administración → Sugerencias, cada una se puede borrar definitivamente, con confirmación. Desaparece también para la familia.

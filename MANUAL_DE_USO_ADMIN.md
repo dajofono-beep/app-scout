@@ -131,6 +131,7 @@ Los comentarios que envían las familias, sobre la aplicación o sobre el Grupo.
 - **Marcar como leída** la quita del contador; la familia ve que fue leída.
 - **Responder** (hasta 500 caracteres): la familia la ve debajo de su sugerencia y recibe una notificación en el teléfono. Se puede editar después, sin que se vuelva a notificar.
 - **Correo**: cuando llega una sugerencia se avisa por mail a quienes tengan tildado "Recibir avisos de sugerencias por mail" (ver 9.5). Sale de la misma cuenta que los avisos de pagos (9.4) y no incluye el texto, solo quién la envió, el tema y el enlace.
+- **Borrar**: elimina la sugerencia y su respuesta, previa confirmación. Desaparece también para la familia y sus hermanos, sin aviso, y **no se puede deshacer**: no queda en los respaldos posteriores ni en el cierre de año. Si cuenta un problema que hay que seguir, guardá antes una copia.
 
 ## 9. Administración
 

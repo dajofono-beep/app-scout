@@ -74,6 +74,15 @@ export async function responderSugerencia(id, respuesta) {
   return { ok: true };
 }
 
+// Borrado definitivo: desaparece también para la familia, con su respuesta.
+export async function borrarSugerencia(id) {
+  if (!(await esAdmin())) return SIN_PERMISO;
+  const { error } = await createAdminClient().from("sugerencias").delete().eq("id", id);
+  if (error) return { ok: false, error: "No se pudo borrar. Intentá de nuevo." };
+  refrescar();
+  return { ok: true };
+}
+
 export async function cambiarSeccion(visible) {
   if (!(await esAdmin())) return SIN_PERMISO;
   const { error } = await createAdminClient()

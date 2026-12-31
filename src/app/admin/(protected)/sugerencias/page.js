@@ -4,6 +4,7 @@ import { leerTodo } from "@/lib/supabase/leer-todo";
 import { exigirAdmin } from "@/lib/supabase/require-admin";
 import InterruptorSeccion from "../interruptor-seccion";
 import { cambiarSeccion } from "./actions";
+import Borrar from "./borrar";
 import Responder from "./responder";
 
 const ESTADOS = {
@@ -151,6 +152,7 @@ export default async function SugerenciasPage({ searchParams }) {
                   </div>
                   <p className="text-sm text-slate-700 mt-2 whitespace-pre-wrap break-words">{s.texto}</p>
                   <Responder id={s.id} respuesta={s.respuesta} leida={Boolean(s.leida_at)} />
+                  <Borrar id={s.id} de={`${s.miembros?.nombre} ${s.miembros?.apellido}`} />
                 </li>
               );
             })}

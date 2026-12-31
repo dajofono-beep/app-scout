@@ -115,6 +115,7 @@ Un buzón para hacerle llegar al Grupo tus comentarios. La sección aparece en e
 - Elegís el tema (**La aplicación** o **El Grupo**), escribís (hasta 1.000 caracteres) y tocás **Enviar**. La sugerencia va con tu nombre.
 - Debajo quedan las enviadas (de a 5 por página), con su estado: **Enviada**, **Leída** o **Respondida**. Cuando hay respuesta aparece ahí mismo, con un aviso en el menú y, si tenés las notificaciones activadas, también en el teléfono.
 - Tus hermanos ven tus sugerencias y vos las suyas. Las demás familias no.
+- Los dirigentes pueden borrar una sugerencia; en ese caso deja de verse, junto con su respuesta.
 - Se pueden enviar hasta 5 por día. Para preguntas sobre el Grupo, usá **Consultas** (sección 11).
 
 ## 13. Perfil
