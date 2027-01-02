@@ -42,6 +42,8 @@ El menú marca lo que tenés sin ver: un **número** en Mensajes (sin leer) y en
 
 **Efectivo o Transferencia:**
 
+Si elegís **Transferencia**, la app te muestra el **alias** y el **titular** de la cuenta del Grupo (si están cargados), con un botón para copiar el alias. Hacé la transferencia desde tu banco o billetera y volvé para adjuntar el comprobante.
+
 4. Completá también la fecha, y adjuntá el comprobante de pago — es obligatorio. Si elegiste Efectivo, el celular abre la cámara directo para sacarle una foto; si elegiste Transferencia, se abre el buscador de archivos (para subir el PDF o la captura del comprobante).
 5. Tocá **"Registrar pago"**.
 

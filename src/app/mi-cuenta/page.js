@@ -80,7 +80,7 @@ export default async function MiCuentaPage({ searchParams }) {
     supabase.from("perfiles_directorio").select("*"),
     supabase
       .from("medios_pago")
-      .select("id, nombre")
+      .select("*")
       .eq("habilitado", true)
       .order("orden"),
     // `productos` es de lectura solo para administradores (RLS), así que

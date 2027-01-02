@@ -60,6 +60,45 @@ async function comprimirImagen(archivo, maxLado = 1600, calidad = 0.75) {
   }
 }
 
+function DatosTransferencia({ alias, titular }) {
+  const [copiado, setCopiado] = useState(false);
+
+  async function copiar() {
+    try {
+      await navigator.clipboard.writeText(alias);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2000);
+    } catch {
+      // Sin permiso para copiar: el alias igual se puede seleccionar a mano.
+    }
+  }
+
+  return (
+    <div className="sm:col-span-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm">
+      <p className="text-xs font-bold text-sky-800">Transferí a esta cuenta</p>
+      {alias && (
+        <div className="mt-1 flex items-center justify-between gap-3">
+          <p className="min-w-0 text-slate-700">
+            Alias: <span className="font-bold break-all select-all">{alias}</span>
+          </p>
+          <button
+            type="button"
+            onClick={copiar}
+            className="shrink-0 rounded-full border border-sky-600 px-3 py-1 text-xs font-bold text-sky-700"
+          >
+            {copiado ? "Copiado" : "Copiar"}
+          </button>
+        </div>
+      )}
+      {titular && (
+        <p className="mt-1 text-slate-700">
+          Titular: <span className="font-bold">{titular}</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function PagoForm({ esFamiliaConVarios, familiares, miembroId, mediosPago }) {
   const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
@@ -69,6 +108,7 @@ export default function PagoForm({ esFamiliaConVarios, familiares, miembroId, me
   const [medioPago, setMedioPago] = useState("");
 
   const esMercadoPago = medioPago === "Mercado Pago";
+  const elegido = (mediosPago ?? []).find((m) => m.nombre === medioPago);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -189,6 +229,9 @@ export default function PagoForm({ esFamiliaConVarios, familiares, miembroId, me
             </option>
           ))}
         </select>
+        {elegido?.id === "transferencia" && (elegido.alias || elegido.titular) && (
+          <DatosTransferencia alias={elegido.alias} titular={elegido.titular} />
+        )}
         {(medioPago === "Efectivo" || medioPago === "Transferencia") && (
           <div className="sm:col-span-3">
             <label className="block text-xs text-slate-500 mb-1">

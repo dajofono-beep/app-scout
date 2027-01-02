@@ -661,3 +661,7 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 ## 2026-12-31 — Borrar sugerencias
 
 - En Administración → Sugerencias, cada una se puede borrar definitivamente, con confirmación. Desaparece también para la familia.
+
+## 2027-01-01 — Datos para transferencias
+
+- En Administración → Medios de Pago → Transferencia se cargan el alias y el titular de la cuenta; las familias los ven al elegir ese medio, con un botón para copiar el alias. Requiere la migración 047.

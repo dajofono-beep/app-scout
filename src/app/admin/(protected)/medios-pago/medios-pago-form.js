@@ -4,6 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { guardarMediosPago } from "./actions";
 
+const CONFIGURABLES = {
+  transferencia: "/admin/medios-pago/transferencia",
+  mercado_pago: "/admin/medios-pago/mercado-pago",
+};
+
 export default function MediosPagoForm({ medios }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -45,9 +50,9 @@ export default function MediosPagoForm({ medios }) {
               />
               <span className="font-semibold text-slate-700">{m.nombre}</span>
             </label>
-            {m.id === "mercado_pago" && (
+            {CONFIGURABLES[m.id] && (
               <Link
-                href="/admin/medios-pago/mercado-pago"
+                href={CONFIGURABLES[m.id]}
                 className="text-xs text-sky-600 font-semibold hover:underline shrink-0"
               >
                 Configurar →
