@@ -666,3 +666,4 @@ Este archivo documenta, en orden cronológico, todas las funcionalidades y cambi
 
 - En Administración → Medios de Pago → Transferencia se cargan el alias y el titular de la cuenta; las familias los ven al elegir ese medio, con un botón para copiar el alias. Requiere la migración 047.
 - Íconos de Sugerencias redibujados para que coincidan con los demás, en el menú y en el encabezado de la sección.
+- La tarjeta con los datos para transferir es más compacta, para que Registrar pago entre en la pantalla del celular.

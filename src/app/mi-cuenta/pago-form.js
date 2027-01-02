@@ -74,26 +74,30 @@ function DatosTransferencia({ alias, titular }) {
   }
 
   return (
-    <div className="sm:col-span-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm">
-      <p className="text-xs font-bold text-sky-800">Transferí a esta cuenta</p>
-      {alias && (
-        <div className="mt-1 flex items-center justify-between gap-3">
-          <p className="min-w-0 text-slate-700">
+    // Compacta a propósito: el botón "Registrar pago" tiene que entrar en la
+    // pantalla del celular sin desplazarse.
+    <div className="sm:col-span-3 flex items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-slate-700">
+      <div className="min-w-0">
+        {alias && (
+          <p>
             Alias: <span className="font-bold break-all select-all">{alias}</span>
           </p>
-          <button
-            type="button"
-            onClick={copiar}
-            className="shrink-0 rounded-full border border-sky-600 px-3 py-1 text-xs font-bold text-sky-700"
-          >
-            {copiado ? "Copiado" : "Copiar"}
-          </button>
-        </div>
-      )}
-      {titular && (
-        <p className="mt-1 text-slate-700">
-          Titular: <span className="font-bold">{titular}</span>
-        </p>
+        )}
+        {titular && (
+          <p>
+            Titular: <span className="font-bold">{titular}</span>
+          </p>
+        )}
+      </div>
+      {alias && (
+        <button
+          type="button"
+          onClick={copiar}
+          aria-label="Copiar alias"
+          className="shrink-0 rounded-full border border-sky-600 px-3 py-1 text-xs font-bold text-sky-700"
+        >
+          {copiado ? "Copiado" : "Copiar"}
+        </button>
       )}
     </div>
   );
