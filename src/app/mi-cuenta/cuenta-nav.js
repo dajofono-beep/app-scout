@@ -245,7 +245,7 @@ export default function CuentaNav({
         {sugerenciasVisible && (
           <div className={`max-w-2xl mx-auto ${activa === "sugerencias" ? "" : "hidden"}`}>
             <TituloSeccion
-              icono="/Barra Lateral Familias/Sugerencias.png"
+              icono="/Sugerencias.png"
               nombre="Sugerencias"
               onVolver={() => setActiva("principal")}
             />
